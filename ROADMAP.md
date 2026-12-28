@@ -42,7 +42,7 @@ O projeto já existe na Vercel, mas o site ainda está fechado ao público.
 - [x] Criar o projeto `aprenda-portugol` na Vercel
 - [x] Configurar `VITE_NEON_URL` e `VITE_NEON_AUTH_URL=/neon-auth`
 - [x] Cadastrar o endereço do site nos *trusted domains* do Neon
-- [ ] Testar a versão fechada: páginas, cadastro, login e sincronização
+- [x] Testar a versão fechada: páginas, cadastro, login e sincronização
 - [ ] Ligar o projeto ao GitHub, para cada envio à `main` atualizar o site
 - [ ] Publicar em produção
 - [ ] Testar o site publicado no Android, no iPhone e no computador: lição,
