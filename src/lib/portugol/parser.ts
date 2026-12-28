@@ -23,6 +23,21 @@ const TYPE_KEYWORDS = new Set<PortugolType>([
   "vazio",
 ]);
 
+/** Palavras que iniciam ou delimitam comandos e, portanto, nunca iniciam uma expressão. */
+const STATEMENT_KEYWORDS = new Set<string>([
+  ...TYPE_KEYWORDS,
+  "const",
+  "se",
+  "senao",
+  "enquanto",
+  "faca",
+  "para",
+  "escolha",
+  "caso",
+  "pare",
+  "retorne",
+]);
+
 export function parse(source: string): Program {
   const tokens = tokenize(source);
   return new Parser(tokens).parseProgram();
@@ -147,6 +162,11 @@ class Parser {
     return stmts;
   }
 
+  /** Corpo de uma estrutura de controle: bloco entre chaves ou um único comando. */
+  private parseBody(): Block {
+    return this.at("{") ? this.parseBlock() : [this.parseStatement()];
+  }
+
   private isTypeKeyword(): boolean {
     const t = this.peek();
     return t.type === "ident" && TYPE_KEYWORDS.has(t.value as PortugolType);
@@ -233,15 +253,11 @@ class Parser {
     this.expect("(");
     const cond = this.parseExpr();
     this.expect(")");
-    const thenBlock = this.parseBlock();
+    const thenBlock = this.parseBody();
     let elseBlock: Block | null = null;
     if (this.at("senao")) {
       this.advance();
-      if (this.at("se")) {
-        elseBlock = [this.parseIf()];
-      } else {
-        elseBlock = this.parseBlock();
-      }
+      elseBlock = this.parseBody();
     }
     return { kind: "If", cond, then: thenBlock, else: elseBlock };
   }
@@ -251,13 +267,13 @@ class Parser {
     this.expect("(");
     const cond = this.parseExpr();
     this.expect(")");
-    const body = this.parseBlock();
+    const body = this.parseBody();
     return { kind: "While", cond, body };
   }
 
   private parseDoWhile(): Stmt {
     this.expect("faca");
-    const body = this.parseBlock();
+    const body = this.parseBody();
     this.expect("enquanto");
     this.expect("(");
     const cond = this.parseExpr();
@@ -274,7 +290,7 @@ class Parser {
     this.expect(";");
     const step = this.at(")") ? null : this.parseForHeaderStmt();
     this.expect(")");
-    const body = this.parseBlock();
+    const body = this.parseBody();
     return { kind: "For", init, cond, step, body };
   }
 
@@ -313,8 +329,9 @@ class Parser {
 
   private parseReturn(): Stmt {
     this.expect("retorne");
-    if (this.at("}")) return { kind: "Return", value: null };
-    return { kind: "Return", value: this.parseExpr() };
+    const next = this.peek();
+    const hasValue = !this.at("}") && !(next.type === "ident" && STATEMENT_KEYWORDS.has(next.value));
+    return { kind: "Return", value: hasValue ? this.parseExpr() : null };
   }
 
   private parseEscreva(): Stmt {
