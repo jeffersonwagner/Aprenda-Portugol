@@ -60,8 +60,9 @@ export default function Privacy() {
 
       <Section title="Quem mais recebe dados">
         <p>
-          As contas e o progresso ficam no Neon, serviço de banco de dados e login. As fontes do texto
-          vêm do Google Fonts, que recebe o endereço IP do seu aparelho ao carregar a página.
+          O site fica hospedado na Vercel, e as contas e o progresso ficam no Neon, serviço de banco de
+          dados e login. As fontes do texto vêm do Google Fonts. A Vercel e o Google recebem o endereço
+          IP do seu aparelho quando você abre a página.
         </p>
       </Section>
 

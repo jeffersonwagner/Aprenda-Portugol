@@ -82,10 +82,11 @@ Ao publicar o site:
 - Cadastre o endereço dele em **trusted domains**, nas configurações do
   Better Auth; o Neon só aceita login a partir de `localhost` e desses endereços.
 - O Safari e os navegadores do iPhone bloqueiam cookies de outro domínio,
-  o que impede o login direto no Neon. Configure na hospedagem um
-  redirecionamento interno (*rewrite*) de `/neon-auth/*` para
-  `https://<host com .neonauth>/<banco>/auth/*` e defina
-  `VITE_NEON_AUTH_URL=/neon-auth`.
+  o que impede o login direto no Neon. Por isso o login passa pelo próprio site,
+  em `/neon-auth/*`: defina `VITE_NEON_AUTH_URL=/neon-auth`. Na Vercel, isso já
+  está pronto em `vercel.json` e `api/neon-auth.ts`. Em outra hospedagem, um
+  redirecionamento interno só funciona se não enviar o cabeçalho
+  `X-Forwarded-Host`, que o Neon recusa.
 - O e-mail de recuperação de senha sai pelo remetente compartilhado do Neon.
   Em **Settings → Better Auth**, defina o nome do app e ligue **Revoke sessions
   on password reset**, para que trocar a senha desconecte os outros aparelhos.

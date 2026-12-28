@@ -35,19 +35,15 @@ definido. Atualizado em 28/12/2026.
 
 ## 3. Hospedagem na Vercel
 
-O projeto ainda não tem hospedagem.
+O projeto já existe na Vercel, mas o site ainda está fechado ao público.
 
-- [ ] Adicionar `vercel.json` com dois redirecionamentos internos (*rewrites*),
-      nesta ordem:
-  - `/neon-auth/*` para o endereço de login do Neon, sem o qual o login falha no
-    Safari e no iPhone
-  - as demais rotas para `/index.html`, para que links como `/praticar` abram
-    direto
-- [ ] Criar o projeto `aprenda-portugol` na Vercel, ligado a este repositório,
-      com `main` como branch de produção
-- [ ] Configurar `VITE_NEON_URL` e `VITE_NEON_AUTH_URL=/neon-auth`
-- [ ] Fazer um deploy de teste (*preview*) e conferir as páginas
-- [ ] Cadastrar o endereço do site nos *trusted domains* do Neon
+- [x] Passar o login pelo próprio site (`/neon-auth`), sem o que ele falha no
+      Safari e no iPhone, e abrir links como `/praticar` direto
+- [x] Criar o projeto `aprenda-portugol` na Vercel
+- [x] Configurar `VITE_NEON_URL` e `VITE_NEON_AUTH_URL=/neon-auth`
+- [x] Cadastrar o endereço do site nos *trusted domains* do Neon
+- [ ] Testar a versão fechada: páginas, cadastro, login e sincronização
+- [ ] Ligar o projeto ao GitHub, para cada envio à `main` atualizar o site
 - [ ] Publicar em produção
 - [ ] Testar o site publicado no Android, no iPhone e no computador: lição,
       flashcards, cadastro, login e sincronização
