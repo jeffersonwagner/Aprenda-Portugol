@@ -7,10 +7,12 @@ import type {
   Program,
   Stmt,
 } from "./ast";
+import { Real } from "./real";
 
 export class RuntimeError extends Error {}
 
-type PortugolValue = number | string | boolean | PortugolArray;
+/** `inteiro` é um number comum; `real` é sempre uma instância de Real. */
+type PortugolValue = number | Real | string | boolean | PortugolArray;
 type PortugolArray = PortugolValue[];
 
 interface VarSlot {
@@ -52,13 +54,29 @@ class ReturnSignal {
 function defaultValue(type: PortugolType): PortugolValue {
   switch (type) {
     case "inteiro":
-    case "real":
       return 0;
+    case "real":
+      return new Real(0);
     case "logico":
       return false;
     default:
       return "";
   }
+}
+
+const INT_MAX = 2147483647;
+const INT_MIN = -2147483648;
+
+/** Conversão implícita entre inteiro e real ao guardar um valor num tipo declarado. */
+function convert(value: PortugolValue, type: PortugolType | null): PortugolValue {
+  if (type === "real" && typeof value === "number") {
+    return new Real(value + 0); // + 0 transforma -0 em 0, que não existe em inteiro
+  }
+  if (type === "inteiro" && value instanceof Real) {
+    if (Number.isNaN(value.value)) return 0;
+    return Math.min(INT_MAX, Math.max(INT_MIN, Math.trunc(value.value))) + 0;
+  }
+  return value;
 }
 
 function makeArray(type: PortugolType, dims: number[]): PortugolValue {
@@ -125,12 +143,14 @@ class Interpreter {
   private callFunction(fn: FuncDecl, args: PortugolValue[]): PortugolValue | null {
     const scope = new Scope(null);
     fn.params.forEach((p, i) => {
-      scope.declare(p.name, { type: p.type, dims: p.dims, value: args[i] });
+      scope.declare(p.name, { type: p.type, dims: p.dims, value: convert(args[i], p.type) });
     });
     try {
       this.execBlock(fn.body, scope);
     } catch (signal) {
-      if (signal instanceof ReturnSignal) return signal.value;
+      if (signal instanceof ReturnSignal) {
+        return signal.value === null ? null : convert(signal.value, fn.returnType);
+      }
       throw signal;
     }
     return null;
@@ -150,7 +170,7 @@ class Interpreter {
           if (dims.length > 0) {
             value = makeArray(stmt.varType, dims);
           } else if (decl.init) {
-            value = this.evalExpr(decl.init, scope);
+            value = convert(this.evalExpr(decl.init, scope), stmt.varType);
           } else {
             value = defaultValue(stmt.varType);
           }
@@ -245,7 +265,7 @@ class Interpreter {
       case "real": {
         const n = parseFloat(raw);
         if (Number.isNaN(n)) throw new RuntimeError(`Entrada inválida para real: '${raw}'`);
-        return n;
+        return new Real(n);
       }
       case "logico":
         return raw.trim().toLowerCase() === "verdadeiro";
@@ -265,7 +285,7 @@ class Interpreter {
   private setAt(target: LValue, value: PortugolValue, scope: Scope) {
     const slot = scope.get(target.name);
     if (target.indices.length === 0) {
-      slot.value = value;
+      slot.value = convert(value, slot.type);
       return;
     }
     let container = slot.value as PortugolArray;
@@ -278,7 +298,7 @@ class Interpreter {
       this.evalExpr(target.indices[target.indices.length - 1], scope)
     );
     this.checkIndex(container, lastIdx, target.name);
-    container[lastIdx] = value;
+    container[lastIdx] = convert(value, slot.type);
   }
 
   private checkIndex(container: PortugolArray, idx: number, name: string) {
@@ -294,7 +314,7 @@ class Interpreter {
   private evalExpr(expr: Expr, scope: Scope): PortugolValue {
     switch (expr.kind) {
       case "NumberLit":
-        return expr.value;
+        return expr.isReal ? new Real(expr.value) : expr.value;
       case "StringLit":
         return expr.value;
       case "CharLit":
@@ -315,7 +335,8 @@ class Interpreter {
       }
       case "Unary": {
         const v = this.evalExpr(expr.expr, scope);
-        return expr.op === "-" ? -this.toNumber(v) : !this.toBool(v);
+        if (expr.op !== "-") return !this.toBool(v);
+        return v instanceof Real ? new Real(-v.value) : -this.toNumber(v);
       }
       case "Binary":
         return this.evalBinary(expr, scope);
@@ -345,22 +366,21 @@ class Interpreter {
         if (typeof left === "string" || typeof right === "string") {
           return this.display(left) + this.display(right);
         }
-        return this.toNumber(left) + this.toNumber(right);
+        return this.arithmetic(left, right, (a, b) => a + b);
       case "-":
-        return this.toNumber(left) - this.toNumber(right);
+        return this.arithmetic(left, right, (a, b) => a - b);
       case "*":
-        return this.toNumber(left) * this.toNumber(right);
+        return this.arithmetic(left, right, (a, b) => a * b);
       case "/": {
-        const r = this.toNumber(right);
-        if (r === 0) throw new RuntimeError("Divisão por zero");
-        const result = this.toNumber(left) / r;
-        const intDivision = this.isIntegerExpr(expr.left, scope) && this.isIntegerExpr(expr.right, scope);
-        return intDivision ? Math.trunc(result) : result;
+        if (typeof left === "number" && typeof right === "number") {
+          if (right === 0) throw new RuntimeError("Divisão por zero");
+          return Math.trunc(left / right);
+        }
+        return this.arithmetic(left, right, (a, b) => a / b);
       }
       case "%": {
-        const r = this.toNumber(right);
-        if (r === 0) throw new RuntimeError("Divisão por zero (módulo)");
-        return this.toNumber(left) % r;
+        if (this.toNumber(right) === 0) throw new RuntimeError("Divisão por zero (módulo)");
+        return this.arithmetic(left, right, (a, b) => a % b);
       }
       case "==":
         return this.equals(left, right);
@@ -379,34 +399,18 @@ class Interpreter {
     }
   }
 
-  /** Inferência leve de tipo, usada só para decidir se '/' trunca (divisão inteira). */
-  private isIntegerExpr(expr: Expr, scope: Scope): boolean {
-    switch (expr.kind) {
-      case "NumberLit":
-        return !expr.isReal;
-      case "Var": {
-        try {
-          return scope.get(expr.name).type === "inteiro";
-        } catch {
-          return false;
-        }
-      }
-      case "Unary":
-        return expr.op === "-" && this.isIntegerExpr(expr.expr, scope);
-      case "Binary":
-        if (["+", "-", "*", "%", "/"].includes(expr.op)) {
-          return this.isIntegerExpr(expr.left, scope) && this.isIntegerExpr(expr.right, scope);
-        }
-        return false;
-      case "Call":
-        return this.functions.get(expr.name)?.returnType === "inteiro";
-      default:
-        return false;
-    }
+  /** O resultado só é inteiro quando os dois operandos são inteiros. */
+  private arithmetic(
+    left: PortugolValue,
+    right: PortugolValue,
+    op: (a: number, b: number) => number
+  ): PortugolValue {
+    const result = op(this.toNumber(left), this.toNumber(right));
+    return typeof left === "number" && typeof right === "number" ? result : new Real(result);
   }
 
   private equals(a: PortugolValue, b: PortugolValue): boolean {
-    if (typeof a === "number" || typeof b === "number") {
+    if (typeof a === "number" || typeof b === "number" || a instanceof Real || b instanceof Real) {
       return this.toNumber(a) === this.toNumber(b);
     }
     return a === b;
@@ -414,6 +418,7 @@ class Interpreter {
 
   private toNumber(v: PortugolValue): number {
     if (typeof v === "number") return v;
+    if (v instanceof Real) return v.value;
     if (typeof v === "boolean") return v ? 1 : 0;
     const n = parseFloat(v as string);
     if (Number.isNaN(n)) throw new RuntimeError(`Valor '${v}' não é um número`);
@@ -422,7 +427,7 @@ class Interpreter {
 
   private toBool(v: PortugolValue): boolean {
     if (typeof v === "boolean") return v;
-    if (typeof v === "number") return v !== 0;
+    if (typeof v === "number" || v instanceof Real) return this.toNumber(v) !== 0;
     return Boolean(v);
   }
 
