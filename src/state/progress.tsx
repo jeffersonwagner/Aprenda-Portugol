@@ -1,12 +1,9 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { lessons } from "../data/lessons";
-import { daysBetween, progressStore } from "../lib/progressSync";
+import { progressStore } from "../lib/progressSync";
+import { dateKey, nextStreak } from "../lib/streak";
 import type { ProgressState } from "../types";
 import { useSyncedStore } from "./useSyncedStore";
-
-function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 export interface LessonResultInput {
   lessonId: string;
@@ -42,14 +39,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }: LessonResultInput): LessonResultOutput {
       const stars: 1 | 2 | 3 = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
       const xpGained = totalExercises * 10 + (stars - 1) * 10;
-      const today = todayKey();
+      const today = dateKey(new Date());
       const { lastActiveDate, streak: previousStreak, lessonProgress } = store.getState();
       const existing = lessonProgress[lessonId];
-
-      let streak = previousStreak;
-      if (lastActiveDate !== today) {
-        streak = lastActiveDate !== null && daysBetween(lastActiveDate, today) === 1 ? previousStreak + 1 : 1;
-      }
+      const streak = nextStreak(previousStreak, lastActiveDate, today);
 
       store.update((prev) => ({
         xp: prev.xp + xpGained,

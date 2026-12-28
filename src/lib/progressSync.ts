@@ -1,12 +1,6 @@
 import type { FlashcardResult, FlashcardsState, LessonProgress, ProgressState } from "../types";
+import { daysBetween } from "./streak";
 import type { StoreConfig } from "./syncedStore";
-
-const DAY_MS = 86_400_000;
-
-/** Dias entre duas datas no formato AAAA-MM-DD. */
-export function daysBetween(from: string, to: string): number {
-  return Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
-}
 
 function mergeStreak(a: ProgressState, b: ProgressState): Pick<ProgressState, "streak" | "lastActiveDate"> {
   const [older, newer] = (a.lastActiveDate ?? "") <= (b.lastActiveDate ?? "") ? [a, b] : [b, a];
