@@ -22,7 +22,7 @@ export const flashcards: Flashcard[] = [
     content: "Como declarar uma variável inteira chamada 'idade' e inicializá-la com valor 25?",
     hint: "Use 'inteiro' para números inteiros e o operador '=' para atribuir valores.",
     answer: "Variável Inteira",
-    solution: "programa {\n    funcao inicio() {\n        inteiro idade = 25\n        // ou\n        inteiro idade\n        idade = 25\n    }\n}",
+    solution: "programa {\n    funcao inicio() {\n        inteiro idade = 25\n\n        // ou, em duas linhas:\n        // inteiro idade\n        // idade = 25\n    }\n}",
     explanation: "Variáveis inteiras armazenam números sem casas decimais. Podem ser inicializadas na declaração ou em linha separada.",
     points: 10,
   },
