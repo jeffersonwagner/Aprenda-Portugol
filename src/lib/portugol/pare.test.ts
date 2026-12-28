@@ -60,6 +60,20 @@ describe("pare e escolha/caso", () => {
   });
 });
 
+describe("comando logo depois de pare", () => {
+  it("é aceito quando o pare é o comando único de um se", () => {
+    expect(roda('para (inteiro i = 0; i < 9; i++) { se (i == 3) pare\nescreva(i) }')).toBe("012");
+    expect(roda('escolha (1) { caso 1: se (falso) pare\nescreva("x") pare }')).toBe("x");
+  });
+
+  it.each([
+    ["num laço", 'enquanto (verdadeiro) { pare\nescreva("x") }'],
+    ["num caso", 'escolha (1) { caso 1: pare\nescreva("x")\ncaso 2: escreva("2") }'],
+  ])("é recusado por nunca ser executado: %s", (_, comandos) => {
+    expect(erro(inicio(comandos))).toContain("nunca será executado");
+  });
+});
+
 describe("pare fora de lugar", () => {
   it.each([
     ["solto na função", inicio('escreva("a")\npare')],

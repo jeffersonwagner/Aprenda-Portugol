@@ -178,11 +178,19 @@ class Parser {
 
   private parseBlock(): Block {
     this.expect("{");
+    const stmts = this.parseStatementsUntil("}");
+    this.expect("}");
+    return stmts;
+  }
+
+  private parseStatementsUntil(...ends: string[]): Block {
     const stmts: Block = [];
-    while (!this.at("}")) {
+    while (!ends.some((end) => this.at(end))) {
+      if (stmts.at(-1)?.kind === "Break") {
+        throw new ParseError(`O comando depois de 'pare' nunca será executado (linha ${this.peek().line})`);
+      }
       stmts.push(this.parseStatement());
     }
-    this.expect("}");
     return stmts;
   }
 
@@ -354,11 +362,7 @@ class Parser {
         value = this.parseExpr();
       }
       this.expect(":");
-      const body: Block = [];
-      while (!this.at("caso") && !this.at("}")) {
-        body.push(this.parseStatement());
-      }
-      cases.push({ value, body });
+      cases.push({ value, body: this.parseStatementsUntil("caso", "}") });
     }
     this.breakableDepth--;
     this.expect("}");
