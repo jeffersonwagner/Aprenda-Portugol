@@ -28,9 +28,16 @@ export type Block = Stmt[];
 
 export interface VarDeclEntry {
   name: string;
-  dims: Expr[]; // array/matrix size expressions, [] for scalar
+  /** Tamanho de cada dimensão, [] para escalar; null quando inferido da inicialização. */
+  dims: (Expr | null)[];
   init: Expr | null;
+  /** Inicialização com chaves de vetor ou matriz. */
+  arrayInit: ArrayInit | null;
 }
+
+export type ArrayInit =
+  | { kind: "Vetor"; items: Expr[] } // {1, 2}
+  | { kind: "Matriz"; rows: Expr[][] }; // {{1, 2}, {3, 4}}
 
 export type Stmt =
   | { kind: "VarDecl"; varType: PortugolType; isConst: boolean; decls: VarDeclEntry[] }

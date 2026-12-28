@@ -1,5 +1,6 @@
 import { tokenize, type Token } from "./lexer";
 import type {
+  ArrayInit,
   Block,
   Expr,
   FuncDecl,
@@ -178,20 +179,53 @@ class Parser {
     const decls: VarDeclEntry[] = [];
     do {
       const name = this.expectIdent();
-      const dims: Expr[] = [];
+      const dims: (Expr | null)[] = [];
       while (this.at("[")) {
         this.advance();
-        dims.push(this.parseExpr());
+        dims.push(this.at("]") ? null : this.parseExpr());
         this.expect("]");
       }
       let init: Expr | null = null;
+      let arrayInit: ArrayInit | null = null;
       if (this.at("=")) {
         this.advance();
-        init = this.parseExpr();
+        if (dims.length === 0) init = this.parseExpr();
+        else arrayInit = this.parseArrayInit(dims.length);
+      } else if (dims.includes(null)) {
+        throw new ParseError(
+          `Informe o tamanho de '${name}' ou inicialize com valores entre chaves (linha ${this.peek().line})`
+        );
       }
-      decls.push({ name, dims, init });
+      decls.push({ name, dims, init, arrayInit });
     } while (this.at(",") && this.advance());
     return { kind: "VarDecl", varType, isConst, decls };
+  }
+
+  /** `{1, 2, 3}` para vetor ou `{{1, 2}, {3, 4}}` para matriz. */
+  private parseArrayInit(dimCount: number): ArrayInit {
+    if (dimCount === 1) return { kind: "Vetor", items: this.parseArrayItems() };
+    if (dimCount > 2) {
+      throw new ParseError(`Matrizes têm no máximo duas dimensões (linha ${this.peek().line})`);
+    }
+    this.expect("{");
+    const rows: Expr[][] = [];
+    do {
+      rows.push(this.parseArrayItems());
+    } while (this.at(",") && this.advance());
+    this.expect("}");
+    return { kind: "Matriz", rows };
+  }
+
+  private parseArrayItems(): Expr[] {
+    this.expect("{");
+    const items: Expr[] = [];
+    if (!this.at("}")) {
+      do {
+        items.push(this.parseExpr());
+      } while (this.at(",") && this.advance());
+    }
+    this.expect("}");
+    return items;
   }
 
   private parseIf(): Stmt {

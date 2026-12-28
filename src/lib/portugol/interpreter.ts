@@ -1,4 +1,5 @@
 import type {
+  ArrayInit,
   Block,
   Expr,
   FuncDecl,
@@ -87,6 +88,20 @@ function makeArray(type: PortugolType, dims: number[]): PortugolValue {
   return arr;
 }
 
+/** Tipo de um valor; null para textos cujo tipo (cadeia ou caracter) não dá para saber. */
+function typeOf(value: PortugolValue, expr: Expr): PortugolType | null {
+  if (typeof value === "number") return "inteiro";
+  if (value instanceof Real) return "real";
+  if (typeof value === "boolean") return "logico";
+  if (expr.kind === "CharLit") return "caracter";
+  if (expr.kind === "StringLit") return "cadeia";
+  return null;
+}
+
+function quantity(n: number, noun: string): string {
+  return `${n} ${noun}${n === 1 ? "" : "s"}`;
+}
+
 const MAX_STEPS = 300000;
 
 export interface RunResult {
@@ -165,10 +180,14 @@ class Interpreter {
     switch (stmt.kind) {
       case "VarDecl": {
         for (const decl of stmt.decls) {
-          const dims = decl.dims.map((d) => this.toNumber(this.evalExpr(d, scope)));
+          const dims = decl.dims.map((d) =>
+            d === null ? null : this.toNumber(this.evalExpr(d, scope))
+          );
           let value: PortugolValue;
-          if (dims.length > 0) {
-            value = makeArray(stmt.varType, dims);
+          if (decl.arrayInit) {
+            value = this.evalArrayInit(decl.name, decl.arrayInit, stmt.varType, dims, scope);
+          } else if (dims.length > 0) {
+            value = makeArray(stmt.varType, dims.map(Number));
           } else if (decl.init) {
             value = convert(this.evalExpr(decl.init, scope), stmt.varType);
           } else {
@@ -253,6 +272,46 @@ class Interpreter {
         return;
       }
     }
+  }
+
+  private evalArrayInit(
+    name: string,
+    init: ArrayInit,
+    type: PortugolType,
+    dims: (number | null)[],
+    scope: Scope
+  ): PortugolValue {
+    const evalItems = (items: Expr[], size: number | null, target: string) => {
+      if (size !== null && items.length !== size) {
+        throw new RuntimeError(
+          `A inicialização ${target} deve possuir ${quantity(size, "elemento")}, mas possui ${items.length}`
+        );
+      }
+      return items.map((item) => {
+        const value = this.evalExpr(item, scope);
+        const found = typeOf(value, item);
+        // Aqui o Portugol Studio não converte: um vetor real exige {1.0, 2.0}, não {1, 2}
+        if (found !== type && !(found === null && (type === "cadeia" || type === "caracter"))) {
+          throw new RuntimeError(
+            `Tipos incompatíveis na inicialização de '${name}': esperava valores do tipo ${type}${
+              found ? `, mas encontrei ${found}` : ""
+            }`
+          );
+        }
+        return value;
+      });
+    };
+
+    if (init.kind === "Vetor") return evalItems(init.items, dims[0], `do vetor '${name}'`);
+
+    const { rows } = init;
+    const [rowCount, columnCount] = dims;
+    if (rowCount !== null && rows.length !== rowCount) {
+      throw new RuntimeError(
+        `A inicialização da matriz '${name}' deve possuir ${quantity(rowCount, "linha")}, mas possui ${rows.length}`
+      );
+    }
+    return rows.map((row, i) => evalItems(row, columnCount, `da linha ${i} da matriz '${name}'`));
   }
 
   private parseInput(raw: string, type: PortugolType): PortugolValue {
