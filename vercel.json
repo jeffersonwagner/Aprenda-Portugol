@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/neon-auth/:path*",
+      "destination": "https://ep-red-rice-b6rcct02.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
