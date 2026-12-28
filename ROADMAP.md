@@ -32,8 +32,7 @@ definido. Atualizado em 28/12/2026.
 - [x] Rodar lint, testes e build no GitHub Actions a cada envio
 - [x] Criar a branch `main` e defini-la como principal
 - [x] Escrever um aviso de privacidade (`/privacidade`)
-- [ ] Definir um contato privado para pedidos sobre dados pessoais, no lugar das
-      issues públicas
+- [x] Definir um contato para pedidos sobre dados pessoais
 
 ## 3. Hospedagem na Vercel
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
-const CONTACT_URL = "https://github.com/jeffersonwagner/Aprenda-Portugol/issues";
+const CONTACT_EMAIL = "jeffersonwagner@gmail.com";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -51,6 +51,13 @@ export default function Privacy() {
         </p>
       </Section>
 
+      <Section title="Idade">
+        <p>
+          O app é voltado a estudantes de cursos técnicos e de graduação, e as contas são para maiores de
+          18 anos. Quem tem menos pode usar o app sem conta.
+        </p>
+      </Section>
+
       <Section title="Quem mais recebe dados">
         <p>
           As contas e o progresso ficam no Neon, serviço de banco de dados e login. As fontes do texto
@@ -71,12 +78,11 @@ export default function Privacy() {
           exclui o progresso guardado na nuvem.
         </p>
         <p>
-          Para pedir, abra uma solicitação na{" "}
-          <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="font-semibold text-brand-indigo underline">
-            página do projeto no GitHub
-          </a>
-          . Ela é pública: não escreva seu e-mail nem outros dados pessoais ali. Combinaremos um meio
-          privado para confirmar que a conta é sua.
+          Para pedir, escreva para{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold break-all text-brand-indigo underline">
+            {CONTACT_EMAIL}
+          </a>{" "}
+          a partir do e-mail da sua conta, para confirmarmos que ela é sua.
         </p>
       </Section>
     </div>
