@@ -1,0 +1,7 @@
+programa {
+ funcao inicio() {
+inteiro i=0
+enquanto(verdadeiro) { i++ se(i==4) { pare } }
+escreva(i)
+ }
+}

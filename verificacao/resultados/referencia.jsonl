@@ -1,0 +1,21 @@
+{"lidos":[],"nome":"cadeia_de_repasse","saida":"22","erros":[]}
+{"lidos":[],"nome":"cadeia_logico","saida":"oi!verdadeiro","erros":[]}
+{"lidos":[],"nome":"matriz_ref","saida":"9","erros":[]}
+{"lidos":[],"nome":"mesma_var","saida":"20 20 20","erros":[]}
+{"lidos":[],"nome":"parenteses","saida":"9","erros":[]}
+{"lidos":[],"nome":"recursao","saida":"10","erros":[]}
+{"lidos":[],"nome":"troca","saida":"2 1","erros":[]}
+{"lidos":[],"nome":"valor_e_ref","saida":"1 5","erros":[]}
+{"nome":"args_a_mais","naoCompila":true,"erros":["ErroNumeroParametrosFuncao: A função \"f\" espera 1 parâmetro, mas foram passados 2 parâmetros.","ErroParametroExcedente: A expressão está sobrando na chamada da função \"f\", pois extrapola o número de parâmetros esperados"]}
+{"nome":"args_a_menos","naoCompila":true,"erros":["ErroNumeroParametrosFuncao: A função \"f\" espera 2 parâmetros, mas foi passado apenas 1 parâmetro."]}
+{"nome":"args_mais_vazio","naoCompila":true,"erros":["ErroNumeroParametrosFuncao: A função \"f\" não espera nenhum parâmetro, mas foi passado 1 parâmetro.","ErroParametroExcedente: A expressão está sobrando na chamada da função \"f\", pois extrapola o número de parâmetros esperados"]}
+{"nome":"chamada","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"codigo_morto","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"constante","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"elemento","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"expressao","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"int_para_real","naoCompila":true,"erros":["ErroTipoParametroIncompativel: Tipos incompatíveis! O parâmetro \"r\" da função \"f\" espera uma expressão do tipo \"real\", mas foi passada uma expressão do tipo \"inteiro\""]}
+{"nome":"leia_ref","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"x\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro x = -22. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(x)","ErroSimboloNaoInicializado: A variável \"x\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro x = -44. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(x)"]}
+{"nome":"literal","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"a\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"real_para_int","naoCompila":true,"erros":["ErroTipoParametroIncompativel: Tipos incompatíveis! O parâmetro \"r\" da função \"f\" espera uma expressão do tipo \"inteiro\", mas foi passada uma expressão do tipo \"real\""]}
+{"nome":"vetor_em_escalar","naoCompila":true,"erros":["ErroQuantificadorParametroFuncao: O parâmetro \"a\" da função \"f\" espera um valor, mas foi passado um vetor"]}

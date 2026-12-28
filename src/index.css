@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../verificacao";
 
 @theme {
   --font-sans: "Poppins", system-ui, "Segoe UI", Roboto, sans-serif;

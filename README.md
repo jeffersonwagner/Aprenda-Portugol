@@ -133,6 +133,7 @@ src/
                    usado para rodar e corrigir os desafios de código aberto
 neon/
   schema.sql       tabelas de progresso + políticas de RLS (rode no SQL Editor do Neon)
+verificacao/       comparação do interpretador com o núcleo oficial do Portugol Studio
 ```
 
 ## Créditos e referências

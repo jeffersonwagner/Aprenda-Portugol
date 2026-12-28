@@ -1,0 +1,82 @@
+{"avisos":["A variável \"a\" está ocultando uma variável do escopo global."],"lidos":[],"nome":"d_localantes","saida":"12","erros":[]}
+{"avisos":["A variável \"a\" está ocultando uma variável do escopo global."],"lidos":[],"nome":"d_paramglobal","saida":"51","erros":[]}
+{"avisos":["A variável \"i\" está ocultando uma variável do escopo global."],"lidos":[],"nome":"d_paraglobal","saida":"015","erros":[]}
+{"avisos":["A variável \"inicio\" está ocultando uma função do escopo global."],"lidos":[],"nome":"d_nomefunc","saida":"1","erros":[]}
+{"avisos":["O valor da expressão passada para o parâmetro \"v\" da função \"f\" será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"p_vetrealint","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492665719.java:49: error: incompatible types: int[] cannot be converted to double[]","ErroAnaliseNaCompilacao:      f(v);","ErroAnaliseNaCompilacao:        ^","ErroAnaliseNaCompilacao: Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valor da expressão passada para o parâmetro \"x\" da função \"f\" será truncado"],"lidos":[],"nome":"p_realint","saida":"2","erros":[]}
+{"avisos":["O valor da expressão retornada na função \"f\" será truncado"],"lidos":[],"nome":"p_ret","saida":"2","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"c_realint","saida":"3.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"p_refreal","saida":"2.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"r_caso","saida":"3.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"r_zero","saida":"0.0 0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será truncado"],"lidos":[],"nome":"c_intreal","saida":"3","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será truncado"],"lidos":[],"nome":"r_condsoma","saida":"2","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será truncado"],"lidos":[],"nome":"r_grande","saida":"2147483647","erros":[]}
+{"avisos":["O valores da matriz à direita da atribuição serão automaticamente convertidos de \"inteiro\" para \"real\""],"nome":"m_real_ints","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492665395.java:24: error: incompatible types: int[][] cannot be converted to double[][]","ErroAnaliseNaCompilacao:      double m[][] = new int[][]{{1, 2},{3, 4}};","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valores do vetor à direita da atribuição serão automaticamente convertidos de \"inteiro\" para \"real\""],"nome":"a_real_ints","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492654831.java:24: error: incompatible types: int[] cannot be converted to double[]","ErroAnaliseNaCompilacao:      double v[] = new int[]{1, 2, 3};","ErroAnaliseNaCompilacao:                   ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valores do vetor à direita da atribuição serão automaticamente convertidos de \"inteiro\" para \"real\""],"nome":"a_real_ints3","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492653047.java:24: error: incompatible types: int[] cannot be converted to double[]","ErroAnaliseNaCompilacao:      double v[] = new int[]{1, 2, 3};","ErroAnaliseNaCompilacao:                   ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valores do vetor à direita da atribuição serão truncados"],"nome":"a_int_reais","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492654780.java:24: error: incompatible types: double[] cannot be converted to int[]","ErroAnaliseNaCompilacao:      int v[] = new double[]{1.5, 2.5};","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"lidos":["7"],"nome":"a_constleia","saida":"7","erros":[]}
+{"lidos":["7"],"nome":"a_leia","saida":"72","erros":[]}
+{"lidos":["7"],"nome":"u_leia","saida":"b","erros":[]}
+{"lidos":[],"erroExecucao":"Você tentou acessar um índice de vetor ou matriz inválido.\n\nNo caso dos vetores, o índice deve ser menor que o número de elementos que o vetor possui.\nPor exemplo, se foi declarado um vetor com 5 elementos (inteiro vetor[5]), o maior índice possível é 4.\n\nNo caso das matrizes, o índice utilizado para acessar a linha da matriz deve ser menor que a quantidade de linhas que ela possui.\nDa mesma forma, o índice utilzado para acessar a coluna da matriz deve ser menor que a quantidade de colunas que ela possui.\n\nPor exemplo, se foi declarada uma matriz com 3 linhas e 8 colunas (inteiro matriz[3][8]), o maior índice possível para a linha é 2 e o maior índice possível para a coluna é 7.\n\nAlém disso, o índice de um vetor ou matriz não pode ser negativo. Portanto, todos os comandos abaixo são inválidos e geram erro na execução do programa:\n\nprograma\n{\n    funcao inicio()\n    {\n        inteiro vetor[6]\n        inteiro matriz[5][4]\n\n        escreva(vetor[-1])\n        escreva(matriz[-1][2])\n        escreva(matriz[3][-1])\n        escreva(matriz[-1][-1])\n    }\n\n}\n","nome":"a_vazio_uso","saida":"","erros":[]}
+{"lidos":[],"nome":"a_func","saida":"4","erros":[]}
+{"lidos":[],"nome":"c_cad","saida":"oiverdadeiroc","erros":[]}
+{"lidos":[],"nome":"c_g_neg","saida":"-1","erros":[]}
+{"lidos":[],"nome":"c_lista","saida":"12","erros":[]}
+{"lidos":[],"nome":"c_neg","saida":"-1","erros":[]}
+{"lidos":[],"nome":"c_paren","saida":"3","erros":[]}
+{"lidos":[],"nome":"c_vetexpr","saida":"2","erros":[]}
+{"lidos":[],"nome":"d_duasfuncs","saida":"12","erros":[]}
+{"lidos":[],"nome":"d_esc","saida":"1","erros":[]}
+{"lidos":[],"nome":"d_faca","saida":"9","erros":[]}
+{"lidos":[],"nome":"d_posfor","saida":"07","erros":[]}
+{"lidos":[],"nome":"e_contr1","saida":"5","erros":[]}
+{"lidos":[],"nome":"e_declcaso","saida":"d","erros":[]}
+{"lidos":[],"nome":"e_nenhum","saida":"f","erros":[]}
+{"lidos":[],"nome":"e_ret","saida":"4","erros":[]}
+{"lidos":[],"nome":"e_vazio","saida":"f","erros":[]}
+{"lidos":[],"nome":"m_tamlin","saida":"k","erros":[]}
+{"lidos":[],"nome":"m_tamlin2","saida":"3","erros":[]}
+{"lidos":[],"nome":"m_vazias","saida":"k","erros":[]}
+{"lidos":[],"nome":"p_ref","saida":"2","erros":[]}
+{"lidos":[],"nome":"p_refglobal","saida":"2","erros":[]}
+{"lidos":[],"nome":"p_vetparam","saida":"9","erros":[]}
+{"lidos":[],"nome":"r_concat","saida":"a1.02","erros":[]}
+{"lidos":[],"nome":"r_concat2","saida":"3.0a","erros":[]}
+{"lidos":[],"nome":"r_decr","saida":"0.0","erros":[]}
+{"lidos":[],"nome":"r_facil13","saida":"7.50.0 100.0 1500000.0 9.999999999E7 5.0E-4","erros":[]}
+{"lidos":[],"nome":"r_intdiv0","saida":"Infinity","erros":[]}
+{"lidos":[],"nome":"r_log","saida":"xtrue","erros":[]}
+{"lidos":[],"nome":"r_nan","saida":"falso","erros":[]}
+{"lidos":[],"nome":"r_neg","saida":"-3.0 3.0 -3.0","erros":[]}
+{"lidos":[],"nome":"u_chama","saida":"0x1","erros":[]}
+{"lidos":[],"nome":"u_incr","saida":"1","erros":[]}
+{"lidos":[],"nome":"u_limpa","saida":"b","erros":[]}
+{"lidos":[],"nome":"u_parapare2","saida":"f","erros":[]}
+{"lidos":[],"nome":"u_retfim","saida":"a","erros":[]}
+{"lidos":[],"nome":"u_retsenao","saida":"ab","erros":[]}
+{"lidos":[],"nome":"u_senaovazio","saida":"b","erros":[]}
+{"nome":"a_cad_car","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"caracter\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"a_cad_int","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"a_constinc","naoCompila":true,"erros":["ErroBlocoInvalido: Esta expressão não faz sentido se estiver sozinha no código. Você pode atribuir a expressão a uma variável, vetor, matriz ou passá-la como parâmetro em uma chamada de função","ErroSimboloNaoDeclarado: A variável \"escreva\" não foi declarada neste escopo.","ErroSimboloNaoDeclarado: A variável \"escreva\" não foi declarada neste escopo.","ErroBlocoInvalido: Esta expressão não faz sentido se estiver sozinha no código. Você pode atribuir a expressão a uma variável, vetor, matriz ou passá-la como parâmetro em uma chamada de função"]}
+{"nome":"a_constsem","naoCompila":true,"erros":["ErroSimboloNaoInicializado: O vetor \"v\" não foi inicializado. Você deve inicializar o vetor antes de poder utilizá-lo no programa. Você pode inicializar o vetor atribuindo valores do tipo \"inteiro\". Exemplo: inteiro v[4] = {12, -16, -33, -26}. Você também pode usar a função \"leia\" para ler valores digitados pelo usuário. Exemplo: leia(v[0])"]}
+{"nome":"a_int_cad","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"cadeia\" à uma expressão do tipo \"inteiro\"."]}
+{"nome":"a_semtam_uso","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroVariavelPodeNaoTerSidoInicializada: Existem trechos de código onde a variável v pode não ter sido inicializada"]}
+{"nome":"c_expr","naoCompila":true,"erros":["ErroInicializacaoConstante: A constante \"K\" deve ser inicializada com um valor ao invés de uma expressão"]}
+{"nome":"c_g_func","naoCompila":true,"erros":["ErroInicializacaoConstante: A constante \"K\" deve ser inicializada com um valor ao invés de uma expressão"]}
+{"nome":"c_local_sem","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"K\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro K = -5. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(K)"]}
+{"nome":"c_nao","naoCompila":true,"erros":["ErroInicializacaoConstante: A constante \"K\" deve ser inicializada com um valor ao invés de uma expressão"]}
+{"nome":"c_ref","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"x\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"c_var","naoCompila":true,"erros":["ErroInicializacaoConstante: A constante \"K\" deve ser inicializada com um valor ao invés de uma expressão"]}
+{"nome":"d_facacond","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"y\" não foi declarada neste escopo."]}
+{"nome":"d_globdupfunc","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"f\" já foi declarado como uma função na linha: 2, coluna: 7.","ErroSemanticoNaoTratado: java.lang.ClassCastException: class br.univali.portugol.nucleo.simbolos.Variavel cannot be cast to class br.univali.portugol.nucleo.simbolos.Funcao (br.univali.portugol.nucleo.simbolos.Variavel and br.univali.portugol.nucleo.simbolos.Funcao are in unnamed module of loader 'app')\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.visitar(AnalisadorSemantico.java:901)\n\tat br.univali.portugol.nucleo.asa.NoDeclaracaoFuncao.aceitar(NoDeclaracaoFuncao.java:133)\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.visitar(AnalisadorSemantico.java:220)\n\tat br.univali.portugol.nucleo.asa.ASAPrograma.aceitar(ASAPrograma.java:72)\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.analisar(AnalisadorSemantico.java:140)\n\tat br.univali.portugol.nucleo.analise.AnalisadorAlgoritmo.analisar(AnalisadorAlgoritmo.java:67)\n\tat br.univali.portugol.nucleo.compilador.Compilador.compilar(Compilador.java:82)\n\tat br.univali.portugol.nucleo.Portugol.compilar(Portugol.java:29)\n\tat br.univali.portugol.nucleo.Portugol.compilarParaExecucao(Portugol.java:48)\n\tat Lote.roda(Lote.java:65)\n\tat Lote.main(Lote.java:54)\n"]}
+{"nome":"e_escopo","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"z\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"m_const","naoCompila":true,"erros":["ErroAtribuirEmConstante: A matriz \"m\" é constante e, portanto, não pode ter seu valor alterado após a inicialização"]}
+{"nome":"m_mista","naoCompila":true,"erros":["ErroDefinirTipoDadoMatrizLiteral: A inicialização da matriz possui mais de um tipo de dado"]}
+{"nome":"m_semtam_uso","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroVariavelPodeNaoTerSidoInicializada: Existem trechos de código onde a variável m pode não ter sido inicializada"]}
+{"nome":"p_naochama","naoCompila":true,"erros":["ErroTipoParametroIncompativel: Você não pode passar uma função sem retorno para a função \"escreva\""]}
+{"nome":"p_refvet","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar uma expressão constante para o parâmetro \"x\" da função \"f\", pois este parâmetro espera uma referência"]}
+{"nome":"r_concatcar","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível somar uma expressão do tipo \"real\" à uma expressão do tipo \"caracter\"."]}
+{"nome":"r_mod","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível obter o módulo entre uma expressão do tipo \"real\" e uma expressão do tipo \"inteiro\"."]}
+{"nome":"u_faltacmd","naoCompila":true,"erros":["ErroComandoEsperado: Esta construção espera um comando. Insira um comando ou inicie um novo escopo utilizando os caracteres '{' e '}'."]}

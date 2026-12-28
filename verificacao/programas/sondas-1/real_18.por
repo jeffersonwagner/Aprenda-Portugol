@@ -1,0 +1,5 @@
+programa {
+ funcao inicio() {
+escreva(1.0*1000000*1000000)
+ }
+}

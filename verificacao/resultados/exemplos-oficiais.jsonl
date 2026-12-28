@@ -1,0 +1,28 @@
+{"lidos":["7","3","10","4","0"],"nome":"lacos_repeticao-eleicao","saida":"Votação encerrada!\n\nTotal de votos: 4\n\nCandidato A: 0 voto(s). 0.0 % do total\nCandidato B: 0 voto(s). 0.0 % do total\nBrancos: 1 voto(s). 25.0 % do total\nNulos: 3 voto(s). 75.0 % do total\n","erros":[]}
+{"lidos":["7","3","10"],"nome":"desvios_condicionais-tipo_triangulo","saida":"Informe o primeiro lado do triângulo: Informe o segundo lado do triângulo: Informe o terceiro lado do triângulo: \nEste triângulo é Escaleno\n","erros":[]}
+{"lidos":["7","3"],"nome":"algoritmos_sequenciais-troca_variaveis","saida":"Variáveis antes da troca: \nA = 7; B = 3\n\nVariáveis após a troca: \nA = 3; B = 7\n","erros":[]}
+{"lidos":["7"],"nome":"algoritmos_sequenciais-maioridade_penal","saida":"Digite sua idade: Falta(m) 11 ano(s) para você atingir a maioridade\n","erros":[]}
+{"lidos":["7"],"nome":"algoritmos_sequenciais-quantos_dias","saida":"Informe o ano atual: Já se passaram 2191 dias desde 01/01/0001\n","erros":[]}
+{"lidos":["7"],"nome":"desvios_condicionais-escolha_caso","saida":"Opção Inválida !\n","erros":[]}
+{"lidos":["7"],"nome":"desvios_condicionais-idade","saida":"Informe sua idade: Você é menor de idade\n","erros":[]}
+{"lidos":["7"],"nome":"desvios_condicionais-multiplo","saida":"O número 7 não é multiplo de 5\n","erros":[]}
+{"lidos":["7"],"nome":"desvios_condicionais-numero_inteiro","saida":"Digite um número inteiro: O número é positivo\n","erros":[]}
+{"lidos":["7"],"nome":"entrada_saida-numero_digitado","saida":"Digite um número inteiro: O número digitado foi: 7\n","erros":[]}
+{"lidos":["7"],"nome":"lacos_repeticao-consistencia","saida":"Informe sua idade (valores aceitos de 5 a 150): \nCorreto!\n","erros":[]}
+{"lidos":["7"],"nome":"lacos_repeticao-fatorial","saida":"Digite um numero: O fatorial de 7 é: 5040\n","erros":[]}
+{"lidos":["7"],"nome":"lacos_repeticao-soma_um_x","saida":"Digite o número até o qual deseja somar: A soma de 1 até 7 é: 28\n","erros":[]}
+{"lidos":["7"],"nome":"lacos_repeticao-tabuada","saida":"7 X 1 = 7\n7 X 2 = 14\n7 X 3 = 21\n7 X 4 = 28\n7 X 5 = 35\n7 X 6 = 42\n7 X 7 = 49\n7 X 8 = 56\n7 X 9 = 63\n7 X 10 = 70\n","erros":[]}
+{"lidos":["7"],"nome":"operacoes_aritmeticas-divisoes_inteiras","saida":"Digite um valor: \nA metade inteira do numero é: 3\nO resto (mod) da divisão por 3 é: 1\n","erros":[]}
+{"lidos":["7"],"nome":"subrotinas-fatorial_recursivo","saida":"O fatorial de 7 é: 5040\n","erros":[]}
+{"lidos":["7"],"nome":"subrotinas-fibonacci_recursivo","saida":"Quantos elementos da sequência de Fibonacci deseja calcular? 0 1 1 2 3 5 8 \n","erros":[]}
+{"lidos":["7"],"nome":"vetores_matrizes-pesquisa_vetor","saida":"Qual número deseja procurar? Encontrado na posição: 3\n","erros":[]}
+{"lidos":["7.5","3.0","10.25","7.5","3.0","10.25","7.5","3.0","10.25","7.5"],"nome":"lacos_repeticao-media_dez_numeros","saida":"A média dos números é: 6.975\n","erros":[]}
+{"lidos":["7.5","3.0","a"],"nome":"desvios_condicionais-mini_calculadora","saida":"Resultado:\n\n7.5 a 3.0 = 0.0\n","erros":[]}
+{"lidos":["7.5","3.0"],"nome":"operacoes_aritmeticas-operacoes_simples","saida":"Digite o primeiro número: Digite o segundo número: \nA soma dos números é igual a: 10.5\nA subtração dos números é igual a: 4.5\nA multiplicação dos números é igual a: 22.5\nA divisão dos números é igual a: 2.5\n","erros":[]}
+{"lidos":["a"],"nome":"desvios_condicionais-vogal","saida":"Digite uma letra: \nA letra 'a' é uma vogal\n","erros":[]}
+{"lidos":["texto","7","3","10"],"nome":"algoritmos_sequenciais-loja_ferramentas","saida":"Cliente: texto\n===============================\nParafusos: 7\nArruelas: 3\nPorcas: 10\n===============================\nTotal a pagar:  R$ 41.5\n","erros":[]}
+{"lidos":["texto"],"nome":"entrada_saida-seu_nome","saida":"Digite seu nome: ","erros":[]}
+{"lidos":[],"nome":"entrada_saida-ola_mundo","saida":"Olá Mundo!\n","erros":[]}
+{"lidos":[],"nome":"operacoes_aritmeticas-prioridades","saida":"Operação: 5 + 4 * 2 = 13.0\nOperação: (5 + 4) * 2 = 18.0\nOperação: 1 + 2 / 3 * 4 = 3.6666666666666665\nOperação: (1 + 2) / (3 * 4) = 0.25\n","erros":[]}
+{"lidos":[],"nome":"subrotinas-procedimento_funcao","saida":"--------------------------------------------------\nBem Vindo\n--------------------------------------------------\nO resultado do primeiro cálculo é: 25.0\nO resultado do segundo cálculo é: 53.0\n--------------------------------------------------\nTchau\n--------------------------------------------------\n","erros":[]}
+{"lidos":[],"nome":"vetores_matrizes-tabela_dados","saida":"--------------------\n       TABELA       \n--------------------\nAndre\t\t1.71\nThiago\t\t1.78\nBruno\t\t1.75\nCarlos\t\t1.87\nCassio\t\t1.71\n","erros":[]}

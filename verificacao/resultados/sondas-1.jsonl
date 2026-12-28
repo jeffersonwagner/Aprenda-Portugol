@@ -1,0 +1,205 @@
+{"avisos":["A matriz m tem tamanho [1][2] e pode ser substituida por um vetor de tamanho [2]"],"nome":"arr_m_linhasup","naoCompila":true,"erros":["ErroQuantidadeLinhasIncializacaoMatriz: A inicialização da matriz \"m\" deve possuir 1 linha. Remova 1 linha para corrigir o problema"]}
+{"avisos":["A variável \"f\" está ocultando uma função do escopo global."],"nome":"glo_nomefuncloc","naoCompila":true,"erros":["ErroReferenciaInvalida: A variável 'f' está sendo utilizada como uma função"]}
+{"avisos":["A variável \"g\" está ocultando uma variável do escopo global."],"lidos":[],"nome":"glo_sombra","saida":"21","erros":[]}
+{"avisos":["A variável \"g\" está ocultando uma variável do escopo global."],"lidos":[],"nome":"glo_sombrap","saida":"51","erros":[]}
+{"avisos":["O valor da expressão retornada na função \"h\" será automaticamente convertido de \"inteiro\" para \"real\"","O valor da expressão passada para o parâmetro \"x\" da função \"f\" será automaticamente convertido de \"inteiro\" para \"real\"","O valor da expressão passada para o parâmetro \"x\" da função \"f\" será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"real_param","saida":"4.0 3.0 0.5","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\"","O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"real_var","saida":"2.5 7.0 14.0 8.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"glo_realint","saida":"5.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"real_vetor","saida":"1.0 2.5 0.0","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será truncado"],"lidos":[],"nome":"real_para_int","saida":"7","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será truncado"],"lidos":[],"nome":"real_para_int2","saida":"7","erros":[]}
+{"lidos":["7"],"nome":"glo_leiaglobal","saida":"7","erros":[]}
+{"lidos":["7.5","3.0"],"nome":"real_leia","saida":"7.5 3.0","erros":[]}
+{"lidos":[],"erroExecucao":"Foi efetuada uma divisão por zero.","nome":"int_div0","saida":"","erros":[]}
+{"lidos":[],"erroExecucao":"Você tentou acessar um índice de vetor ou matriz inválido.\n\nNo caso dos vetores, o índice deve ser menor que o número de elementos que o vetor possui.\nPor exemplo, se foi declarado um vetor com 5 elementos (inteiro vetor[5]), o maior índice possível é 4.\n\nNo caso das matrizes, o índice utilizado para acessar a linha da matriz deve ser menor que a quantidade de linhas que ela possui.\nDa mesma forma, o índice utilzado para acessar a coluna da matriz deve ser menor que a quantidade de colunas que ela possui.\n\nPor exemplo, se foi declarada uma matriz com 3 linhas e 8 colunas (inteiro matriz[3][8]), o maior índice possível para a linha é 2 e o maior índice possível para a coluna é 7.\n\nAlém disso, o índice de um vetor ou matriz não pode ser negativo. Portanto, todos os comandos abaixo são inválidos e geram erro na execução do programa:\n\nprograma\n{\n    funcao inicio()\n    {\n        inteiro vetor[6]\n        inteiro matriz[5][4]\n\n        escreva(vetor[-1])\n        escreva(matriz[-1][2])\n        escreva(matriz[3][-1])\n        escreva(matriz[-1][-1])\n    }\n\n}\n","nome":"arr_v_fora","saida":"a","erros":[]}
+{"lidos":[],"nome":"arr_m1","saida":"23","erros":[]}
+{"lidos":[],"nome":"arr_m2","saida":"6","erros":[]}
+{"lidos":[],"nome":"arr_m3","saida":"4","erros":[]}
+{"lidos":[],"nome":"arr_m4","saida":"4","erros":[]}
+{"lidos":[],"nome":"arr_m_cad","saida":"c","erros":[]}
+{"lidos":[],"nome":"arr_m_irreg","saida":"3","erros":[]}
+{"lidos":[],"nome":"arr_m_semtam","saida":"x","erros":[]}
+{"lidos":[],"nome":"arr_v1","saida":"135","erros":[]}
+{"lidos":[],"nome":"arr_v2","saida":"5","erros":[]}
+{"lidos":[],"nome":"arr_v_cad","saida":"b","erros":[]}
+{"lidos":[],"nome":"arr_v_car","saida":"b","erros":[]}
+{"lidos":[],"nome":"arr_v_const","saida":"2","erros":[]}
+{"lidos":[],"nome":"arr_v_consttam","saida":"2","erros":[]}
+{"lidos":[],"nome":"arr_v_expr","saida":"2 4 7","erros":[]}
+{"lidos":[],"nome":"arr_v_exprtam","saida":"2","erros":[]}
+{"lidos":[],"nome":"arr_v_laco","saida":"01 11 ","erros":[]}
+{"lidos":[],"nome":"arr_v_lista","saida":"152","erros":[]}
+{"lidos":[],"nome":"arr_v_log","saida":"falso","erros":[]}
+{"lidos":[],"nome":"arr_v_neg","saida":"-1","erros":[]}
+{"lidos":[],"nome":"arr_v_semtam","saida":"x","erros":[]}
+{"lidos":[],"nome":"arr_v_tam1","saida":"9","erros":[]}
+{"lidos":[],"nome":"arr_v_vazio","saida":"x","erros":[]}
+{"lidos":[],"nome":"glo_basico","saida":"3","erros":[]}
+{"lidos":[],"nome":"glo_chama","saida":"5","erros":[]}
+{"lidos":[],"nome":"glo_cons","saida":"6.28","erros":[]}
+{"lidos":[],"nome":"glo_dep","saida":"6","erros":[]}
+{"lidos":[],"nome":"glo_depois","saida":"7","erros":[]}
+{"lidos":[],"nome":"glo_inclua","saida":"4","erros":[]}
+{"lidos":[],"nome":"glo_lista","saida":"123","erros":[]}
+{"lidos":[],"nome":"glo_para","saida":"0123","erros":[]}
+{"lidos":[],"nome":"glo_recurs","saida":"5","erros":[]}
+{"lidos":[],"nome":"glo_tamconst","saida":"1","erros":[]}
+{"lidos":[],"nome":"glo_vet","saida":"8","erros":[]}
+{"lidos":[],"nome":"glo_vetini","saida":"3","erros":[]}
+{"lidos":[],"nome":"limpa1","saida":"b","erros":[]}
+{"lidos":[],"nome":"limpa_em_funcao","saida":"fb","erros":[]}
+{"lidos":[],"nome":"limpa_fim","saida":"","erros":[]}
+{"lidos":[],"nome":"par_aninh","saida":"00 01 10 11 ","erros":[]}
+{"lidos":[],"nome":"par_bloco","saida":"ab","erros":[]}
+{"lidos":[],"nome":"par_blocopare","saida":"a","erros":[]}
+{"lidos":[],"nome":"par_car","saida":"B","erros":[]}
+{"lidos":[],"nome":"par_contrmeio","saida":"c2","erros":[]}
+{"lidos":[],"nome":"par_enq","saida":"4","erros":[]}
+{"lidos":[],"nome":"par_esc_laco","saida":"ouo","erros":[]}
+{"lidos":[],"nome":"par_esc_se","saida":"f","erros":[]}
+{"lidos":[],"nome":"par_exprcaso","saida":"a","erros":[]}
+{"lidos":[],"nome":"par_faca","saida":"4","erros":[]}
+{"lidos":[],"nome":"par_fall","saida":"12","erros":[]}
+{"lidos":[],"nome":"par_fallcontr","saida":"1c","erros":[]}
+{"lidos":[],"nome":"par_fallvazio","saida":"12","erros":[]}
+{"lidos":[],"nome":"par_funcpare","saida":"ok","erros":[]}
+{"lidos":[],"nome":"par_laco_esc","saida":"01z","erros":[]}
+{"lidos":[],"nome":"par_para","saida":"012","erros":[]}
+{"lidos":[],"nome":"par_var","saida":"a","erros":[]}
+{"lidos":[],"nome":"real_00","saida":"13.0","erros":[]}
+{"lidos":[],"nome":"real_01","saida":"0.30000000000000004","erros":[]}
+{"lidos":[],"nome":"real_02","saida":"0.3333333333333333","erros":[]}
+{"lidos":[],"nome":"real_03","saida":"2.5","erros":[]}
+{"lidos":[],"nome":"real_04","saida":"3","erros":[]}
+{"lidos":[],"nome":"real_05","saida":"3.5","erros":[]}
+{"lidos":[],"nome":"real_06","saida":"110.00000000000001","erros":[]}
+{"lidos":[],"nome":"real_07","saida":"Infinity","erros":[]}
+{"lidos":[],"nome":"real_08","saida":"0.0","erros":[]}
+{"lidos":[],"nome":"real_09","saida":"-0.0","erros":[]}
+{"lidos":[],"nome":"real_10","saida":"1.0E7","erros":[]}
+{"lidos":[],"nome":"real_11","saida":"9999999.0","erros":[]}
+{"lidos":[],"nome":"real_12","saida":"1.0E7","erros":[]}
+{"lidos":[],"nome":"real_13","saida":"1.23456789E8","erros":[]}
+{"lidos":[],"nome":"real_14","saida":"0.001","erros":[]}
+{"lidos":[],"nome":"real_15","saida":"1.0E-4","erros":[]}
+{"lidos":[],"nome":"real_16","saida":"1.2345E-4","erros":[]}
+{"lidos":[],"nome":"real_17","saida":"1.23456789E7","erros":[]}
+{"lidos":[],"nome":"real_18","saida":"1.0E12","erros":[]}
+{"lidos":[],"nome":"real_20","saida":"5.0","erros":[]}
+{"lidos":[],"nome":"real_21","saida":"0.5","erros":[]}
+{"lidos":[],"nome":"real_22","saida":"2","erros":[]}
+{"lidos":[],"nome":"real_24","saida":"5.0","erros":[]}
+{"lidos":[],"nome":"real_25","saida":"1234567.125","erros":[]}
+{"lidos":[],"nome":"real_26","saida":"0.30000000000000004","erros":[]}
+{"lidos":[],"nome":"real_27","saida":"0.09999999999999998","erros":[]}
+{"lidos":[],"nome":"real_28","saida":"6.0","erros":[]}
+{"lidos":[],"nome":"real_29","saida":"-3","erros":[]}
+{"lidos":[],"nome":"real_30","saida":"-1","erros":[]}
+{"lidos":[],"nome":"real_31","saida":"-2147483648","erros":[]}
+{"lidos":[],"nome":"real_32","saida":"-2","erros":[]}
+{"lidos":[],"nome":"real_33","saida":"0.0","erros":[]}
+{"lidos":[],"nome":"real_cmp","saida":"verdadeiro verdadeiro","erros":[]}
+{"lidos":[],"nome":"real_concat","saida":"v=2.0","erros":[]}
+{"lidos":[],"nome":"real_div0","saida":"Infinity -Infinity NaN","erros":[]}
+{"lidos":[],"nome":"real_incr","saida":"2.5","erros":[]}
+{"lidos":[],"nome":"real_se_int","saida":"7.0 2.0 1.5","erros":[]}
+{"lidos":[],"nome":"real_vetor_ini2","saida":"1.0 2.5 3.0","erros":[]}
+{"lidos":[],"nome":"red_depoisdobloco","saida":"23","erros":[]}
+{"lidos":[],"nome":"red_irma","saida":"23","erros":[]}
+{"lidos":[],"nome":"red_laco","saida":"01","erros":[]}
+{"lidos":[],"nome":"red_maiusc","saida":"12","erros":[]}
+{"lidos":[],"nome":"red_para2","saida":"01","erros":[]}
+{"lidos":[],"nome":"uni_aninh","saida":"00 01 10 11 ","erros":[]}
+{"lidos":[],"nome":"uni_atrib","saida":"5","erros":[]}
+{"lidos":[],"nome":"uni_decl","saida":"ok","erros":[]}
+{"lidos":[],"nome":"uni_declpara","saida":"ok","erros":[]}
+{"lidos":[],"nome":"uni_elseif","saida":"b","erros":[]}
+{"lidos":[],"nome":"uni_enq","saida":"3","erros":[]}
+{"lidos":[],"nome":"uni_escolhauni","saida":"u","erros":[]}
+{"lidos":[],"nome":"uni_faca","saida":"3","erros":[]}
+{"lidos":[],"nome":"uni_faca_bl","saida":"3","erros":[]}
+{"lidos":[],"nome":"uni_misto","saida":"bc","erros":[]}
+{"lidos":[],"nome":"uni_para","saida":"012","erros":[]}
+{"lidos":[],"nome":"uni_para2","saida":"012f","erros":[]}
+{"lidos":[],"nome":"uni_parapare","saida":"012","erros":[]}
+{"lidos":[],"nome":"uni_pend","saida":"b","erros":[]}
+{"lidos":[],"nome":"uni_se","saida":" x ","erros":[]}
+{"lidos":[],"nome":"uni_se_else","saida":"b","erros":[]}
+{"lidos":[],"nome":"uni_vazio","saida":"ok","erros":[]}
+{"lidos":[],"nome":"vet_default","saida":"0","erros":[]}
+{"lidos":[],"nome":"vet_default_cad","saida":"[]","erros":[]}
+{"lidos":[],"nome":"vet_default_car","saida":"[\u0000]","erros":[]}
+{"lidos":[],"nome":"vet_default_log","saida":"[falso]","erros":[]}
+{"lidos":[],"nome":"vet_default_real","saida":"[0.0]","erros":[]}
+{"nome":"arr_m_3d","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão '[' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"arr_m_irreg2","naoCompila":true,"erros":["ErroQuantidadeElementosColunaInicializacaoMatriz: A linha [1] na inicialização da matriz \"m\" deve possuir 2 elementos. Insira mais 1 elemento para corrigir o problema"]}
+{"nome":"arr_m_menoslin","naoCompila":true,"erros":["ErroQuantidadeLinhasIncializacaoMatriz: A inicialização da matriz \"m\" deve possuir 3 linhas. Insira mais 1 linha para corrigir o problema"]}
+{"nome":"arr_m_plana","naoCompila":true,"erros":["ErroParsingNaoTratado: missing '{' at '1'"]}
+{"nome":"arr_m_real","naoCompila":true,"erros":["ErroDefinirTipoDadoMatrizLiteral: A inicialização da matriz possui mais de um tipo de dado"]}
+{"nome":"arr_m_vazia","naoCompila":true,"erros":["ErroQuantidadeElementosColunaInicializacaoMatriz: A linha [0] na inicialização da matriz \"m\" deve possuir 2 elementos. Insira mais 2 elementos para corrigir o problema","ErroQuantidadeElementosColunaInicializacaoMatriz: A linha [1] na inicialização da matriz \"m\" deve possuir 2 elementos. Insira mais 2 elementos para corrigir o problema"]}
+{"nome":"arr_m_vazia2","naoCompila":true,"erros":["ErroParsingNaoTratado: missing '{' at '}'"]}
+{"nome":"arr_v_aninhado","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão '{' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"arr_v_atrib","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão '{' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"arr_v_constatr","naoCompila":true,"erros":["ErroAtribuirEmConstante: O vetor \"v\" é constante e, portanto, não pode ter seus valores alterados após a inicialização"]}
+{"nome":"arr_v_mais","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"v\" deve possuir 3 elementos. Remova 1 elemento para corrigir o problema"]}
+{"nome":"arr_v_menos","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"v\" deve possuir 3 elementos. Insira mais 1 elemento para corrigir o problema"]}
+{"nome":"arr_v_semchave","naoCompila":true,"erros":["ErroParsingNaoTratado: missing '{' at '5'"]}
+{"nome":"arr_v_tipo","naoCompila":true,"erros":["ErroDefinirTipoDadoVetorLiteral: A inicialização do vetor possui mais de um tipo de dado"]}
+{"nome":"arr_v_tipo2","naoCompila":true,"erros":["ErroDefinirTipoDadoVetorLiteral: A inicialização do vetor possui mais de um tipo de dado"]}
+{"nome":"arr_v_vartam","naoCompila":true,"erros":["ErroTamanhoVetorMatriz: O tamanho do vetor 'v' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"arr_v_vazio3","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"v\" deve possuir 3 elementos. Insira mais 3 elementos para corrigir o problema"]}
+{"nome":"arr_v_virg","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão '}' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"arr_v_zero","naoCompila":true,"erros":["ErroTamanhoVetorMatriz: O tamanho do vetor 'v' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"default_int","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"x\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro x = 5. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(x)"]}
+{"nome":"default_real","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"x\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"real\". Exemplo: real x = 29.34. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(x)"]}
+{"nome":"glo_cmdfora","naoCompila":true,"erros":["ErroEscopo: O escopo do programa não foi fechado corretamente. Insira o caracter '}' para corrigir o problema"]}
+{"nome":"glo_consatr","naoCompila":true,"erros":["ErroAtribuirEmConstante: \"K\" é uma constante, e portanto, não pode ter seu valor alterado após a inicialização"]}
+{"nome":"glo_consatrloc","naoCompila":true,"erros":["ErroAtribuirEmConstante: \"K\" é uma constante, e portanto, não pode ter seu valor alterado após a inicialização"]}
+{"nome":"glo_consinc","naoCompila":true,"erros":["ErroAtribuirEmConstante: \"K\" é uma constante, e portanto, não pode ter seu valor alterado após a inicialização"]}
+{"nome":"glo_consleia","naoCompila":true,"erros":["ErroPassagemParametroInvalida: Não é possível passar um valor literal, constante ou expressão para o parâmetro na posição \"1\" da função \"leia\". Tente passar uma variável, vetor ou matriz que não tenha sido declarada como constante"]}
+{"nome":"glo_conssem","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"K\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro K = -19. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(K)"]}
+{"nome":"glo_constdep","naoCompila":true,"erros":["ErroInicializacaoConstante: A constante \"B\" deve ser inicializada com um valor ao invés de uma expressão"]}
+{"nome":"glo_depfrente","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"a\" não foi declarada neste escopo.","ErroSimboloNaoInicializado: A variável \"b\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro b = 49. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(b)"]}
+{"nome":"glo_dup","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 2, coluna: 8."]}
+{"nome":"glo_incluameio","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão 'inclua' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"glo_naoini","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"g\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro g = -41. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(g)"]}
+{"nome":"glo_naoinir","naoCompila":true,"erros":["ErroSimboloNaoInicializado: A variável \"g\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"real\". Exemplo: real g = 32.44. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(g)","ErroSimboloNaoInicializado: A variável \"s\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"cadeia\". Exemplo: cadeia s = \"amarelo\". Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(s)","ErroSimboloNaoInicializado: A variável \"l\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"logico\". Exemplo: logico l = verdadeiro. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(l)","ErroSimboloNaoInicializado: A variável \"c\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"caracter\". Exemplo: caracter c = 'Y'. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(c)"]}
+{"nome":"glo_nomefunc","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"f\" já foi declarado como uma função na linha: 3, coluna: 7.","ErroSemanticoNaoTratado: java.lang.ClassCastException: class br.univali.portugol.nucleo.simbolos.Variavel cannot be cast to class br.univali.portugol.nucleo.simbolos.Funcao (br.univali.portugol.nucleo.simbolos.Variavel and br.univali.portugol.nucleo.simbolos.Funcao are in unnamed module of loader 'app')\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.visitar(AnalisadorSemantico.java:901)\n\tat br.univali.portugol.nucleo.asa.NoDeclaracaoFuncao.aceitar(NoDeclaracaoFuncao.java:133)\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.visitar(AnalisadorSemantico.java:220)\n\tat br.univali.portugol.nucleo.asa.ASAPrograma.aceitar(ASAPrograma.java:72)\n\tat br.univali.portugol.nucleo.analise.semantica.AnalisadorSemantico.analisar(AnalisadorSemantico.java:140)\n\tat br.univali.portugol.nucleo.analise.AnalisadorAlgoritmo.analisar(AnalisadorAlgoritmo.java:67)\n\tat br.univali.portugol.nucleo.compilador.Compilador.compilar(Compilador.java:82)\n\tat br.univali.portugol.nucleo.Portugol.compilar(Portugol.java:29)\n\tat br.univali.portugol.nucleo.Portugol.compilarParaExecucao(Portugol.java:48)\n\tat Lote.roda(Lote.java:65)\n\tat Lote.main(Lote.java:54)\n"]}
+{"nome":"glo_usoantes","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"x\" não foi declarada neste escopo."]}
+{"nome":"glo_vazio","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492686206.java:10: error: '(' expected","ErroAnaliseNaCompilacao:      private void g;","ErroAnaliseNaCompilacao:                    ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"limpa_arg","naoCompila":true,"erros":["ErroNumeroParametrosFuncao: A função \"limpa\" não espera nenhum parâmetro, mas foi passado 1 parâmetro.","ErroParametroExcedente: A expressão está sobrando na chamada da função \"limpa\", pois extrapola o número de parâmetros esperados"]}
+{"nome":"limpa_escreva","naoCompila":true,"erros":["ErroTipoParametroIncompativel: Você não pode passar uma função sem retorno para a função \"escreva\""]}
+{"nome":"limpa_expr","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"vazio\" à uma expressão do tipo \"inteiro\".","ErroSimboloNaoInicializado: A variável \"x\" não foi inicializada. Você deve inicializar a variável antes de poder utilizá-la no programa. Você pode inicializar a variável atribuindo um valor do tipo \"inteiro\". Exemplo: inteiro x = -12. Você também pode usar a função \"leia\" para ler um valor digitado pelo usuário. Exemplo: leia(x)"]}
+{"nome":"limpa_func","naoCompila":true,"erros":[": A função limpa é reservada para a linguagem"]}
+{"nome":"limpa_var","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"limpa\" já foi declarado como uma função","ErroSimboloNaoDeclarado: A variável \"limpa\" não foi declarada neste escopo."]}
+{"nome":"par_apos","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroCodigoNaoAlcancavel: Existem trechos de código que não são alcançáveis. Verifique se existe algum código após um laço de repetição infinito ou um retorne"]}
+{"nome":"par_cadeia","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! O comando \"escolha\" espera uma expressão do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"cadeia\".","ErroTiposIncompativeis: Tipos incompatíveis! A expressão esperada para esse caso deveria ser do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"cadeia\".","ErroTiposIncompativeis: Tipos incompatíveis! A expressão esperada para esse caso deveria ser do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"cadeia\"."]}
+{"nome":"par_continue","naoCompila":true,"erros":["ErroBlocoInvalido: Esta expressão não faz sentido se estiver sozinha no código. Você pode atribuir a expressão a uma variável, vetor, matriz ou passá-la como parâmetro em uma chamada de função","ErroSimboloNaoDeclarado: A variável \"continue\" não foi declarada neste escopo."]}
+{"nome":"par_decl","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492689740.java:44: error: variable z is already defined in method executar(String[])","ErroAnaliseNaCompilacao:      int z = 2;","ErroAnaliseNaCompilacao:          ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"par_dupcaso","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798492696982.java:37: error: duplicate case label","ErroAnaliseNaCompilacao:      case 1:","ErroAnaliseNaCompilacao:      ^","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"par_emfuncao","naoCompila":true,"erros":["ErroPareForaDeLoopOuSwitch: O comando 'pare' apenas pode ser utilizado dentro de Loops (como para, enquanto e faça enquanto) ou dentro de um escolha-caso"]}
+{"nome":"par_fora","naoCompila":true,"erros":["ErroPareForaDeLoopOuSwitch: O comando 'pare' apenas pode ser utilizado dentro de Loops (como para, enquanto e faça enquanto) ou dentro de um escolha-caso"]}
+{"nome":"par_forase","naoCompila":true,"erros":["ErroPareForaDeLoopOuSwitch: O comando 'pare' apenas pode ser utilizado dentro de Loops (como para, enquanto e faça enquanto) ou dentro de um escolha-caso"]}
+{"nome":"par_logico","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! O comando \"escolha\" espera uma expressão do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"lógico\".","ErroTiposIncompativeis: Tipos incompatíveis! A expressão esperada para esse caso deveria ser do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"lógico\"."]}
+{"nome":"par_real","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! O comando \"escolha\" espera uma expressão do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"real\".","ErroTiposIncompativeis: Tipos incompatíveis! A expressão esperada para esse caso deveria ser do tipo \"inteiro\" ou \"caracter\" mas foi passada uma expressão do tipo \"real\"."]}
+{"nome":"real_19","naoCompila":true,"erros":["ErroParentesis: A expressão não foi iniciada corretamente. Insira o caracter '(' para corrigir o problema."]}
+{"nome":"real_23","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível obter o módulo entre uma expressão do tipo \"real\" e uma expressão do tipo \"inteiro\"."]}
+{"nome":"real_vetor_ini","naoCompila":true,"erros":["ErroDefinirTipoDadoVetorLiteral: A inicialização do vetor possui mais de um tipo de dado"]}
+{"nome":"red_foraescopo","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"a\" não foi declarada neste escopo."]}
+{"nome":"red_func","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"f\" já foi declarado como uma função na linha: 1, coluna: 18."]}
+{"nome":"red_interna","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"red_lista","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"red_mesma","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"red_naodecl","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"x\" não foi declarada neste escopo.","ErroSimboloNaoDeclarado: A variável \"x\" não foi declarada neste escopo."]}
+{"nome":"red_paradentro","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"i\" já foi declarado como uma variável na linha: 3, coluna: 13."]}
+{"nome":"red_parafora","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"i\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"red_param","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável"]}
+{"nome":"red_param2","naoCompila":true,"erros":["ErroParametroRedeclarado: O parâmetro \"a\" já foi declarado na função \"f\"."]}
+{"nome":"red_tipo","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"red_vet","naoCompila":true,"erros":["ErroSimboloRedeclarado: O símbolo \"a\" já foi declarado como uma variável na linha: 3, coluna: 8."]}
+{"nome":"uni_bloco","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão '{' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"uni_decl2","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"x\" não foi declarada neste escopo."]}
+{"nome":"uni_pv","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão ';' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"uni_pv2","naoCompila":true,"erros":["ErroExpressaoInesperada: A expressão ';' não era esperada neste local, remova a expressão para corrigir o problema"]}
+{"nome":"uni_retorne","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! O retorno da função \"inicio\" é do tipo \"vazio\" mas foi retornada uma expressão do tipo \"vazio\"."]}
+{"nome":"uni_semparen","naoCompila":true,"erros":["ErroParentesis: A expressão não foi iniciada corretamente. Insira o caracter '(' para corrigir o problema."]}

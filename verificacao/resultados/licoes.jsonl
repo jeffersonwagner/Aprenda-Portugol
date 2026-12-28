@@ -1,0 +1,33 @@
+{"lidos":["7"],"nome":"es-2-5","saida":"Sua idade é: 7","erros":[]}
+{"lidos":["texto"],"nome":"es-2-2","saida":"Digite seu nome: ","erros":[]}
+{"lidos":[],"nome":"ar-1-4","saida":"","erros":[]}
+{"lidos":[],"nome":"ar-2-2","saida":"3","erros":[]}
+{"lidos":[],"nome":"ar-2-5","saida":"2","erros":[]}
+{"lidos":[],"nome":"es-1-3","saida":"","erros":[]}
+{"lidos":[],"nome":"es-1-5","saida":"Ana","erros":[]}
+{"lidos":[],"nome":"es-2-4","saida":"10","erros":[]}
+{"lidos":[],"nome":"fun-1-2","saida":"","erros":[]}
+{"lidos":[],"nome":"fun-1-4","saida":"","erros":[]}
+{"lidos":[],"nome":"fun-2-2","saida":"","erros":[]}
+{"lidos":[],"nome":"fun-2-4","saida":"","erros":[]}
+{"lidos":[],"nome":"mat-1-3","saida":"","erros":[]}
+{"lidos":[],"nome":"mat-1-5","saida":"","erros":[]}
+{"lidos":[],"nome":"mat-2-4","saida":"","erros":[]}
+{"lidos":[],"nome":"pp-1-3","saida":"Olá, mundo!","erros":[]}
+{"lidos":[],"nome":"pp-1-4","saida":"Olá!","erros":[]}
+{"lidos":[],"nome":"pp-2-2","saida":"Bom dia!","erros":[]}
+{"lidos":[],"nome":"pp-2-4","saida":"Olá!","erros":[]}
+{"lidos":[],"nome":"rep-1-2","saida":"12345678910","erros":[]}
+{"lidos":[],"nome":"rep-1-4","saida":"12345","erros":[]}
+{"lidos":[],"nome":"rep-2-3","saida":"12345","erros":[]}
+{"lidos":[],"nome":"rep-2-5","saida":"123","erros":[]}
+{"lidos":[],"nome":"vet-1-2","saida":"","erros":[]}
+{"lidos":[],"nome":"vet-1-4","saida":"","erros":[]}
+{"nome":"dec-1-2","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"idade\" não foi declarada neste escopo."]}
+{"nome":"dec-1-4","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"nota\" não foi declarada neste escopo."]}
+{"nome":"dec-2-3","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"idade\" não foi declarada neste escopo.","ErroSimboloNaoDeclarado: A variável \"possuiCarteira\" não foi declarada neste escopo."]}
+{"nome":"esc-1-2","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"opcao\" não foi declarada neste escopo."]}
+{"nome":"esc-1-4","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A variável \"nota\" não foi declarada neste escopo."]}
+{"nome":"mat-2-2","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A matriz \"m\" não foi declarada neste escopo."]}
+{"nome":"vet-2-2","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: O vetor \"n\" não foi declarado neste escopo."]}
+{"nome":"vet-2-4","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: O vetor \"n\" não foi declarado neste escopo."]}

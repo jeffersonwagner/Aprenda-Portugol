@@ -9,6 +9,7 @@ definido. Atualizado em 28/12/2026.
 - [x] 40 flashcards na aba Praticar
 - [x] Interpretador próprio, comparado com o núcleo oficial do Portugol Studio:
       saída idêntica nos 28 exemplos sem biblioteca, 40 flashcards e 9 desafios
+- [x] Scripts e programas da comparação publicados em `verificacao/`
 - [x] Parâmetros por referência (`&`) em variáveis simples
 - [x] Código de login e sincronização com o Neon
 - [x] Licença MIT
