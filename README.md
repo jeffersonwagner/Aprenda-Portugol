@@ -1,10 +1,12 @@
 # Aprenda Portugol
 
+**Use agora: [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app)**
+
 Uma trilha gamificada de lições para aprender lógica de programação com
 **Portugol**, na sintaxe do [Portugol Studio](https://github.com/UNIVALI-LITE/Portugol-Studio)
 (UNIVALI) — a mesma linguagem do Portugol Web Studio. Exercícios curtos e
-interativos, corações (vidas), XP e sequência de dias — tudo salvo
-localmente no navegador.
+interativos, corações (vidas), XP e sequência de dias. O progresso fica no
+navegador e, com uma conta opcional, também na nuvem.
 
 A sintaxe de cada exercício foi conferida contra exemplos reais do
 repositório oficial do Portugol Studio, para ficar fiel ao que é ensinado
