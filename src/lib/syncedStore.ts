@@ -7,6 +7,9 @@ export interface Cloud {
 
 export type LocalStorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
+/** "off" quando não há conta conectada: o progresso fica só neste navegador. */
+export type SyncStatus = "off" | "syncing" | "synced" | "error";
+
 export interface StoreConfig<S extends object> {
   storageKey: string;
   table: string;
@@ -35,6 +38,7 @@ export class SyncedStore<S extends object> {
   private listeners = new Set<() => void>();
   private running: Promise<void> | null = null;
   private pending = false;
+  private status: SyncStatus = "off";
   private config: StoreConfig<S>;
   private storage: LocalStorageLike;
   private cloud: Cloud;
@@ -47,6 +51,8 @@ export class SyncedStore<S extends object> {
   }
 
   getState = (): S => this.state;
+
+  getStatus = (): SyncStatus => this.status;
 
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
@@ -64,6 +70,7 @@ export class SyncedStore<S extends object> {
     this.userId = userId;
     this.base = null;
     if (userId === null) {
+      this.setStatus("off");
       this.setState(this.load(null));
       return;
     }
@@ -77,6 +84,7 @@ export class SyncedStore<S extends object> {
   sync(): Promise<void> {
     if (this.userId === null) return Promise.resolve();
     this.pending = true;
+    this.setStatus("syncing");
     this.running ??= this.runSync();
     return this.running;
   }
@@ -87,15 +95,19 @@ export class SyncedStore<S extends object> {
   }
 
   private async runSync() {
+    let failed = false;
     while (this.pending && this.userId !== null) {
       this.pending = false;
       try {
         await this.syncOnce(this.userId);
+        failed = false;
       } catch (error) {
+        failed = true;
         console.error(`Erro ao sincronizar ${this.config.table}:`, error);
       }
     }
     this.running = null;
+    if (this.userId !== null) this.setStatus(failed ? "error" : "synced");
   }
 
   private async syncOnce(userId: string) {
@@ -120,8 +132,18 @@ export class SyncedStore<S extends object> {
     } catch {
       saved = false; // navegação privada ou armazenamento cheio
     }
-    for (const listener of this.listeners) listener();
+    this.notify();
     return saved;
+  }
+
+  private setStatus(status: SyncStatus) {
+    if (status === this.status) return;
+    this.status = status;
+    this.notify();
+  }
+
+  private notify() {
+    for (const listener of this.listeners) listener();
   }
 
   private load(userId: string | null): S {

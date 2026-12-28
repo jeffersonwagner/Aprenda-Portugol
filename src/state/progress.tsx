@@ -3,7 +3,7 @@ import { lessons } from "../data/lessons";
 import { progressStore } from "../lib/progressSync";
 import { dateKey, nextStreak } from "../lib/streak";
 import type { ProgressState } from "../types";
-import { useSyncedStore } from "./useSyncedStore";
+import { useSyncedStore, type SyncInfo } from "./useSyncedStore";
 
 export interface LessonResultInput {
   lessonId: string;
@@ -21,6 +21,7 @@ export interface LessonResultOutput {
 
 interface ProgressContextValue {
   state: ProgressState;
+  sync: SyncInfo;
   recordLessonResult: (input: LessonResultInput) => LessonResultOutput;
   isLessonUnlocked: (lessonId: string) => boolean;
 }
@@ -28,7 +29,7 @@ interface ProgressContextValue {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const { state, store } = useSyncedStore(progressStore);
+  const { state, store, sync } = useSyncedStore(progressStore);
 
   const value = useMemo<ProgressContextValue>(() => {
     function recordLessonResult({
@@ -68,8 +69,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return Boolean(state.lessonProgress[previous.id]?.completed);
     }
 
-    return { state, recordLessonResult, isLessonUnlocked };
-  }, [state, store]);
+    return { state, sync, recordLessonResult, isLessonUnlocked };
+  }, [state, store, sync]);
 
   return (
     <ProgressContext.Provider value={value}>

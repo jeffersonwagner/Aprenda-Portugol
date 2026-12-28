@@ -280,3 +280,58 @@ describe("como os flashcards são juntados", () => {
     expect(row("ana")?.results).toEqual({ a: "wrong" });
   });
 });
+
+describe("situação da sincronização", () => {
+  it("sem conta não há o que sincronizar", async () => {
+    const store = newProgress();
+    store.update(() => progress(40, ["a"]));
+    await store.settled();
+    expect(store.getStatus()).toBe("off");
+  });
+
+  it("mostra que está salvando até a nuvem confirmar", async () => {
+    let abrir = () => {};
+    cloud.gate = new Promise((resolve) => (abrir = resolve));
+    const store = newProgress();
+    store.setUser("ana");
+    expect(store.getStatus()).toBe("syncing");
+    abrir();
+    await store.settled();
+    expect(store.getStatus()).toBe("synced");
+  });
+
+  it("mostra a falha e se recupera na próxima tentativa", async () => {
+    const store = newProgress();
+    cloud.offline = true;
+    store.setUser("ana");
+    await store.settled();
+    expect(store.getStatus()).toBe("error");
+    cloud.offline = false;
+    await store.sync();
+    expect(store.getStatus()).toBe("synced");
+  });
+
+  it("avisa a tela quando a situação muda sem o progresso mudar", async () => {
+    seedCloud("ana", progress(100, ["a"]));
+    const store = newProgress();
+    store.setUser("ana");
+    await store.settled();
+    const vistos: string[] = [];
+    store.subscribe(() => vistos.push(store.getStatus()));
+    cloud.offline = true;
+    await store.sync();
+    expect(vistos).toEqual(["syncing", "error"]);
+  });
+
+  it("sair da conta no meio de uma gravação não deixa a situação da conta anterior", async () => {
+    let abrir = () => {};
+    cloud.gate = new Promise((resolve) => (abrir = resolve));
+    const store = newProgress();
+    store.setUser("ana");
+    const fim = store.settled();
+    store.setUser(null);
+    abrir();
+    await fim;
+    expect(store.getStatus()).toBe("off");
+  });
+});

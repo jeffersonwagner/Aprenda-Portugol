@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import SyncNotice from "../components/SyncNotice";
 import { useAuth } from "../state/auth";
 import { accentShadow } from "../lib/style";
 
@@ -50,10 +51,10 @@ export default function Account() {
       {user ? (
         <div>
           <h1 className="mb-2 text-2xl font-extrabold text-slate-800">Sua conta</h1>
-          <p className="mb-6 text-slate-500">
-            Conectado como <span className="font-semibold">{user.email}</span>. Seu
-            progresso é salvo automaticamente na nuvem.
+          <p className="mb-4 text-slate-500">
+            Conectado como <span className="font-semibold">{user.email}</span>.
           </p>
+          <SyncNotice />
           <button
             type="button"
             onClick={handleSignOut}

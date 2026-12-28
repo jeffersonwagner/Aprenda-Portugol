@@ -1,10 +1,11 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { flashcardsStore } from "../lib/progressSync";
 import type { FlashcardLevel, FlashcardResult, FlashcardsState } from "../types";
-import { useSyncedStore } from "./useSyncedStore";
+import { useSyncedStore, type SyncInfo } from "./useSyncedStore";
 
 interface FlashcardsProgressContextValue {
   state: FlashcardsState;
+  sync: SyncInfo;
   recordResult: (cardId: string, result: FlashcardResult, pointsEarned: number) => void;
   masteredCount: (cardIds: string[]) => number;
 }
@@ -14,7 +15,7 @@ const FlashcardsProgressContext = createContext<FlashcardsProgressContextValue |
 );
 
 export function FlashcardsProgressProvider({ children }: { children: ReactNode }) {
-  const { state, store } = useSyncedStore(flashcardsStore);
+  const { state, store, sync } = useSyncedStore(flashcardsStore);
 
   const value = useMemo<FlashcardsProgressContextValue>(() => {
     function recordResult(cardId: string, result: FlashcardResult, pointsEarned: number) {
@@ -28,8 +29,8 @@ export function FlashcardsProgressProvider({ children }: { children: ReactNode }
       return cardIds.filter((id) => state.results[id] === "correct").length;
     }
 
-    return { state, recordResult, masteredCount };
-  }, [state, store]);
+    return { state, sync, recordResult, masteredCount };
+  }, [state, store, sync]);
 
   return (
     <FlashcardsProgressContext.Provider value={value}>
