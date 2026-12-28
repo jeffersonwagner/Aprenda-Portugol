@@ -161,12 +161,6 @@ interface e ao sistema de progresso deste app.
 
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
-## Possíveis próximos passos
+## Próximos passos
 
-- Suporte a mais bibliotecas do Portugol Studio no interpretador (`Util`, `Texto`, `Matematica`)
-- Mais unidades (registros/`tipo`, recursão, biblioteca de texto/cadeia)
-- Sistema de conquistas/badges
-- Recuperação de senha e login social (Google)
-- Indicador de status de sincronização (hoje ela é "melhor esforço" e silenciosa)
-- Efeitos sonoros e animações de acerto/erro
-- Deploy público
+Veja o [ROADMAP](ROADMAP.md).
