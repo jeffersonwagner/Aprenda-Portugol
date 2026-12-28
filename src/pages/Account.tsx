@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../state/auth";
 import { accentShadow } from "../lib/style";
 
@@ -137,6 +137,13 @@ export default function Account() {
           </button>
         </div>
       )}
+
+      <Link
+        to="/privacidade"
+        className="mt-6 text-center text-sm text-slate-400 underline hover:text-slate-600"
+      >
+        Como cuidamos dos seus dados
+      </Link>
     </div>
   );
 }

@@ -118,7 +118,7 @@ npm run preview  # serve o build de produção localmente
 src/
   data/            conteúdo das unidades/lições e dos flashcards
   components/      trilha, nós de lição, tab bar, barra de corações/progresso, exercícios
-  pages/           Home (trilha), Praticar (hub), Flashcards, Lição e Conta
+  pages/           Home (trilha), Praticar (hub), Flashcards, Lição, Conta e Privacidade
   state/           auth, progresso da trilha e dos flashcards (localStorage + Neon)
   lib/             cliente Neon, sincronização de progresso, correção de exercícios
   lib/portugol/    interpretador de Portugol Studio (lexer, parser, avaliador),

@@ -25,14 +25,15 @@ definido. Atualizado em 28/12/2026.
 
 ## 2. Preparar a publicação
 
-- [ ] Virar a sequência de dias à meia-noite local (hoje vira às 21h de Brasília,
-      porque a data usada é UTC)
-- [ ] Marcar a página como português (`lang="pt-BR"` no `index.html`)
-- [ ] Atualizar `vite` e `react-router`, que têm avisos no `npm audit`
-- [ ] Rodar testes, lint e build no GitHub Actions a cada envio
-- [ ] Criar a branch `main` e defini-la como principal
-- [ ] Escrever um aviso de privacidade (LGPD): quais dados a conta guarda, onde
-      e como pedir a exclusão
+- [x] Virar a sequência de dias à meia-noite local (antes virava às 21h de
+      Brasília)
+- [x] Marcar a página como português
+- [x] Atualizar `vite` e `react-router`, que tinham avisos no `npm audit`
+- [x] Rodar lint, testes e build no GitHub Actions a cada envio
+- [x] Criar a branch `main` e defini-la como principal
+- [x] Escrever um aviso de privacidade (`/privacidade`)
+- [ ] Definir um contato privado para pedidos sobre dados pessoais, no lugar das
+      issues públicas
 
 ## 3. Hospedagem na Vercel
 
