@@ -58,6 +58,7 @@ export type Stmt =
   | { kind: "DoWhile"; body: Block; cond: Expr }
   | { kind: "For"; init: Stmt | null; cond: Expr | null; step: Stmt | null; body: Block }
   | { kind: "Switch"; expr: Expr; cases: { value: Expr | null; body: Block }[] }
+  | { kind: "Break" }
   | { kind: "Return"; value: Expr | null }
   | { kind: "ExprStmt"; expr: Expr }
   | { kind: "Escreva"; args: Expr[] }

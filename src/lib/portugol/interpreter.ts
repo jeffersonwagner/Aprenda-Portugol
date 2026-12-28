@@ -52,6 +52,8 @@ class ReturnSignal {
   }
 }
 
+class BreakSignal {}
+
 function defaultValue(type: PortugolType): PortugolValue {
   switch (type) {
     case "inteiro":
@@ -179,6 +181,17 @@ class Interpreter {
     for (const stmt of block) this.execStmt(stmt, scope);
   }
 
+  /** Executa um corpo de laço ou escolha; devolve false se ele foi encerrado por `pare`. */
+  private execBreakable(block: Block, scope: Scope): boolean {
+    try {
+      this.execBlock(block, scope);
+      return true;
+    } catch (signal) {
+      if (signal instanceof BreakSignal) return false;
+      throw signal;
+    }
+  }
+
   private execStmt(stmt: Stmt, scope: Scope) {
     this.tick();
     switch (stmt.kind) {
@@ -217,14 +230,14 @@ class Interpreter {
       case "While": {
         while (this.toBool(this.evalExpr(stmt.cond, scope))) {
           this.tick();
-          this.execBlock(stmt.body, new Scope(scope));
+          if (!this.execBreakable(stmt.body, new Scope(scope))) break;
         }
         return;
       }
       case "DoWhile": {
         do {
           this.tick();
-          this.execBlock(stmt.body, new Scope(scope));
+          if (!this.execBreakable(stmt.body, new Scope(scope))) break;
         } while (this.toBool(this.evalExpr(stmt.cond, scope)));
         return;
       }
@@ -233,20 +246,25 @@ class Interpreter {
         if (stmt.init) this.execStmt(stmt.init, forScope);
         while (stmt.cond === null || this.toBool(this.evalExpr(stmt.cond, forScope))) {
           this.tick();
-          this.execBlock(stmt.body, new Scope(forScope));
+          if (!this.execBreakable(stmt.body, new Scope(forScope))) break;
           if (stmt.step) this.execStmt(stmt.step, forScope);
         }
         return;
       }
       case "Switch": {
         const value = this.evalExpr(stmt.expr, scope);
-        const match = stmt.cases.find(
+        const match = stmt.cases.findIndex(
           (c) => c.value !== null && this.equals(this.evalExpr(c.value, scope), value)
         );
-        const chosen = match ?? stmt.cases.find((c) => c.value === null);
-        if (chosen) this.execBlock(chosen.body, new Scope(scope));
+        const first = match >= 0 ? match : stmt.cases.findIndex((c) => c.value === null);
+        if (first < 0) return;
+        // Sem `pare`, a execução segue pelos casos seguintes
+        const body = stmt.cases.slice(first).flatMap((c) => c.body);
+        this.execBreakable(body, new Scope(scope));
         return;
       }
+      case "Break":
+        throw new BreakSignal();
       case "Return": {
         throw new ReturnSignal(stmt.value ? this.evalExpr(stmt.value, scope) : null);
       }

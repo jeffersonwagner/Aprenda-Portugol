@@ -59,6 +59,8 @@ function checkConstInit(name: string, init: Expr | null, line: number) {
 
 class Parser {
   private pos = 0;
+  /** Quantos laços e escolhas envolvem o comando atual; `pare` exige pelo menos um. */
+  private breakableDepth = 0;
   private tokens: Token[];
   constructor(tokens: Token[]) {
     this.tokens = tokens;
@@ -189,6 +191,13 @@ class Parser {
     return this.at("{") ? this.parseBlock() : [this.parseStatement()];
   }
 
+  private parseLoopBody(): Block {
+    this.breakableDepth++;
+    const body = this.parseBody();
+    this.breakableDepth--;
+    return body;
+  }
+
   private isTypeKeyword(): boolean {
     const t = this.peek();
     return t.type === "ident" && TYPE_KEYWORDS.has(t.value as PortugolType);
@@ -201,6 +210,7 @@ class Parser {
     if (this.at("faca")) return this.parseDoWhile();
     if (this.at("para")) return this.parseFor();
     if (this.at("escolha")) return this.parseSwitch();
+    if (this.at("pare")) return this.parseBreak();
     if (this.at("retorne")) return this.parseReturn();
     if (this.at("escreva")) return this.parseEscreva();
     if (this.at("leia")) return this.parseLeia();
@@ -294,13 +304,13 @@ class Parser {
     this.expect("(");
     const cond = this.parseExpr();
     this.expect(")");
-    const body = this.parseBody();
+    const body = this.parseLoopBody();
     return { kind: "While", cond, body };
   }
 
   private parseDoWhile(): Stmt {
     this.expect("faca");
-    const body = this.parseBody();
+    const body = this.parseLoopBody();
     this.expect("enquanto");
     this.expect("(");
     const cond = this.parseExpr();
@@ -317,7 +327,7 @@ class Parser {
     this.expect(";");
     const step = this.at(")") ? null : this.parseForHeaderStmt();
     this.expect(")");
-    const body = this.parseBody();
+    const body = this.parseLoopBody();
     return { kind: "For", init, cond, step, body };
   }
 
@@ -334,6 +344,7 @@ class Parser {
     this.expect(")");
     this.expect("{");
     const cases: { value: Expr | null; body: Block }[] = [];
+    this.breakableDepth++;
     while (this.at("caso")) {
       this.advance();
       let value: Expr | null = null;
@@ -344,14 +355,24 @@ class Parser {
       }
       this.expect(":");
       const body: Block = [];
-      while (!this.at("caso") && !this.at("pare") && !this.at("}")) {
+      while (!this.at("caso") && !this.at("}")) {
         body.push(this.parseStatement());
       }
-      if (this.at("pare")) this.advance();
       cases.push({ value, body });
     }
+    this.breakableDepth--;
     this.expect("}");
     return { kind: "Switch", expr, cases };
+  }
+
+  private parseBreak(): Stmt {
+    const line = this.expect("pare").line;
+    if (this.breakableDepth === 0) {
+      throw new ParseError(
+        `O comando 'pare' só pode ser usado dentro de enquanto, faca-enquanto, para ou escolha (linha ${line})`
+      );
+    }
+    return { kind: "Break" };
   }
 
   private parseReturn(): Stmt {
