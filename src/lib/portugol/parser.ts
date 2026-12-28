@@ -100,6 +100,9 @@ class Parser {
       this.advance();
     }
     const name = this.expectIdent();
+    if (name === "limpa") {
+      throw new ParseError(`A função 'limpa' é reservada para a linguagem (linha ${cur.line})`);
+    }
     this.expect("(");
     const params: Param[] = [];
     if (!this.at(")")) {
@@ -158,6 +161,7 @@ class Parser {
     if (this.at("retorne")) return this.parseReturn();
     if (this.at("escreva")) return this.parseEscreva();
     if (this.at("leia")) return this.parseLeia();
+    if (this.at("limpa")) return this.parseLimpa();
     if (this.peek().type === "ident") return this.parseIdentStatement();
 
     const t = this.peek();
@@ -298,6 +302,16 @@ class Parser {
     const target = this.parseLValue();
     this.expect(")");
     return { kind: "Leia", target };
+  }
+
+  private parseLimpa(): Stmt {
+    const line = this.advance().line;
+    this.expect("(");
+    if (!this.at(")")) {
+      throw new ParseError(`A função 'limpa' não espera nenhum parâmetro (linha ${line})`);
+    }
+    this.expect(")");
+    return { kind: "Limpa" };
   }
 
   private parseLValue(): LValue {

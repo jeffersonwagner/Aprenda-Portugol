@@ -215,6 +215,10 @@ class Interpreter {
         this.output += stmt.args.map((a) => this.display(this.evalExpr(a, scope))).join("");
         return;
       }
+      case "Limpa": {
+        this.output = "";
+        return;
+      }
       case "Leia": {
         const raw = this.inputs[this.inputIndex];
         if (raw === undefined) {

@@ -43,6 +43,7 @@ export type Stmt =
   | { kind: "Return"; value: Expr | null }
   | { kind: "ExprStmt"; expr: Expr }
   | { kind: "Escreva"; args: Expr[] }
+  | { kind: "Limpa" }
   | { kind: "Leia"; target: LValue };
 
 export interface LValue {
