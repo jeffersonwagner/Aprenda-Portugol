@@ -161,11 +161,9 @@ class Interpreter {
     }
   }
 
-  private callFunction(fn: FuncDecl, args: PortugolValue[]): PortugolValue | null {
+  private callFunction(fn: FuncDecl, args: VarSlot[]): PortugolValue | null {
     const scope = new Scope(this.globals);
-    fn.params.forEach((p, i) => {
-      scope.declare(p.name, { type: p.type, dims: p.dims, value: convert(args[i], p.type) });
-    });
+    fn.params.forEach((p, i) => scope.declare(p.name, args[i]));
     try {
       this.execBlock(fn.body, scope);
     } catch (signal) {
@@ -424,7 +422,12 @@ class Interpreter {
       case "Call": {
         const fn = this.functions.get(expr.name);
         if (!fn) throw new RuntimeError(`Função '${expr.name}' não foi declarada`);
-        const args = expr.args.map((a) => this.evalExpr(a, scope));
+        const args = fn.params.map(({ type, dims, byRef }, i): VarSlot => {
+          const arg = expr.args[i];
+          // Com &, o parâmetro é a própria variável de quem chamou
+          if (byRef && dims === 0 && arg.kind === "Var") return scope.get(arg.name);
+          return { type, dims, value: convert(this.evalExpr(arg, scope), type) };
+        });
         const result = this.callFunction(fn, args);
         return result ?? 0;
       }
