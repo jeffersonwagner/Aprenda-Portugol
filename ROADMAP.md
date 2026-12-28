@@ -10,18 +10,17 @@ definido. Atualizado em 28/12/2026.
 - [x] Interpretador próprio, comparado com o núcleo oficial do Portugol Studio:
       saída idêntica nos 28 exemplos sem biblioteca, 40 flashcards e 9 desafios
 - [x] Parâmetros por referência (`&`) em variáveis simples
-- [x] Código de login e sincronização com o Neon, testado em uma cópia local
+- [x] Código de login e sincronização com o Neon
 - [x] Licença MIT
 
 ## 1. Conta na nuvem
 
-- [ ] Criar o banco `aprenda-portugol` no Neon (pelo painel da Vercel, plano
-      Free, região São Paulo, com Auth ligado)
-- [ ] Ativar a Data API e rodar `neon/schema.sql`
-- [ ] Testar no Neon real: cadastro, login, sincronização e isolamento entre
+- [x] Criar o banco `aprenda-portugol` no Neon (São Paulo, plano Free)
+- [x] Ativar a Data API e rodar `neon/schema.sql`
+- [x] Testar no Neon real: cadastro, login, sincronização e isolamento entre
       dois usuários
-- [ ] Recuperação de senha
-- [ ] Mostrar na tela se o progresso foi sincronizado ou se houve falha
+- [x] Recuperação de senha
+- [x] Mostrar na tela se o progresso foi sincronizado ou se houve falha
 
 ## 2. Preparar a publicação
 
@@ -52,6 +51,8 @@ O projeto ainda não tem hospedagem.
 - [ ] Publicar em produção
 - [ ] Testar o site publicado no Android, no iPhone e no computador: lição,
       flashcards, cadastro, login e sincronização
+- [ ] Receber de verdade o e-mail de recuperação de senha e conferir se não cai
+      no spam
 - [ ] Desligar o acesso por `localhost` no login de produção
 - [ ] Colocar o link do site no README
 - [ ] Opcional: domínio próprio

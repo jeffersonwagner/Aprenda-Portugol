@@ -36,6 +36,10 @@ interface AuthContextValue {
   signUp: (email: string, password: string) => Promise<AuthResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signOut: () => Promise<AuthResult>;
+  /** Envia o link de redefinição, se o e-mail tiver conta. O servidor não diz se tem. */
+  requestPasswordReset: (email: string) => Promise<AuthResult>;
+  /** Troca a senha com o token do link. Todas as sessões da conta são encerradas. */
+  resetPassword: (token: string, password: string) => Promise<AuthResult>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -89,6 +93,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         } catch (error) {
           return { error: translateAuthError(error as Error) };
         }
+      },
+      async requestPasswordReset(email) {
+        if (!neon) return { error: NOT_CONFIGURED };
+        try {
+          const redirectTo = `${window.location.origin}/redefinir-senha`;
+          const { error } = await neon.auth.getBetterAuthInstance().requestPasswordReset({ email, redirectTo });
+          return { error: error ? translateAuthError(error) : null };
+        } catch (error) {
+          return { error: translateAuthError(error as Error) };
+        }
+      },
+      async resetPassword(token, newPassword) {
+        if (!neon) return { error: NOT_CONFIGURED };
+        try {
+          const { error } = await neon.auth.getBetterAuthInstance().resetPassword({ token, newPassword });
+          if (error) return { error: translateAuthError(error) };
+        } catch (error) {
+          return { error: translateAuthError(error as Error) };
+        }
+        // Se havia uma conta aberta aqui, a sessão pode ter acabado de ser encerrada no servidor
+        await neon.auth.signOut().catch(() => {});
+        setUser(null);
+        return { error: null };
       },
     };
   }, [user, loading]);

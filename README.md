@@ -74,6 +74,8 @@ Como a sincronização funciona:
 - O progresso feito como visitante passa para a primeira conta que entrar
   naquele navegador. Ao sair, o progresso da conta não aparece para o
   próximo usuário.
+- A tela de conta mostra se o progresso já está na nuvem. Se houver falha, um
+  ponto vermelho aparece no botão da conta.
 
 Ao publicar o site:
 
@@ -84,7 +86,10 @@ Ao publicar o site:
   redirecionamento interno (*rewrite*) de `/neon-auth/*` para
   `https://<host com .neonauth>/<banco>/auth/*` e defina
   `VITE_NEON_AUTH_URL=/neon-auth`.
-- Não há confirmação de e-mail nem recuperação de senha no app.
+- O e-mail de recuperação de senha sai pelo remetente compartilhado do Neon.
+  Em **Settings → Better Auth**, defina o nome do app e ligue **Revoke sessions
+  on password reset**, para que trocar a senha desconecte os outros aparelhos.
+- Não há confirmação de e-mail no cadastro.
 
 ## Rodando localmente
 
