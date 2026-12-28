@@ -11,13 +11,11 @@ export default function Account() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    setInfo(null);
     setSubmitting(true);
     const result =
       mode === "login" ? await signIn(email, password) : await signUp(email, password);
@@ -27,11 +25,15 @@ export default function Account() {
       setError(result.error);
       return;
     }
-    if (result.needsEmailConfirmation) {
-      setInfo("Conta criada! Confirme seu e-mail para poder entrar.");
-      return;
-    }
     navigate("/");
+  }
+
+  async function handleSignOut() {
+    setError(null);
+    setSubmitting(true);
+    const result = await signOut();
+    setSubmitting(false);
+    setError(result.error);
   }
 
   return (
@@ -54,11 +56,13 @@ export default function Account() {
           </p>
           <button
             type="button"
-            onClick={() => signOut()}
-            className="w-full rounded-2xl border-2 border-slate-300 py-3 font-bold text-slate-600 hover:bg-slate-100"
+            onClick={handleSignOut}
+            disabled={submitting}
+            className="w-full rounded-2xl border-2 border-slate-300 py-3 font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-60"
           >
             Sair da conta
           </button>
+          {error && <p className="mt-3 text-sm font-semibold text-brand-rose">{error}</p>}
         </div>
       ) : !cloudEnabled ? (
         <div>
@@ -83,6 +87,7 @@ export default function Account() {
               type="email"
               required
               placeholder="E-mail"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="rounded-xl border-2 border-slate-200 px-4 py-3 outline-none focus:border-brand-teal"
@@ -90,15 +95,15 @@ export default function Account() {
             <input
               type="password"
               required
-              minLength={6}
-              placeholder="Senha (mín. 6 caracteres)"
+              minLength={mode === "signup" ? 8 : undefined}
+              placeholder={mode === "signup" ? "Senha (mín. 8 caracteres)" : "Senha"}
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="rounded-xl border-2 border-slate-200 px-4 py-3 outline-none focus:border-brand-teal"
             />
 
             {error && <p className="text-sm font-semibold text-brand-rose">{error}</p>}
-            {info && <p className="text-sm font-semibold text-brand-teal">{info}</p>}
 
             <button
               type="submit"
@@ -115,7 +120,6 @@ export default function Account() {
             onClick={() => {
               setMode(mode === "login" ? "signup" : "login");
               setError(null);
-              setInfo(null);
             }}
             className="mt-4 w-full text-center text-sm font-semibold text-brand-indigo"
           >

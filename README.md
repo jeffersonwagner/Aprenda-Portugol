@@ -48,24 +48,43 @@ sem afetar XP/streak/corações da trilha:
 Sem nenhuma configuração, o app já funciona completo em **modo visitante**:
 todo o progresso (trilha e flashcards) fica salvo em `localStorage`, só
 neste navegador. Se você quiser criar uma conta para acessar seu progresso
-de qualquer aparelho, o app usa [Supabase](https://supabase.com) (Postgres +
-autenticação) como backend — não existe um servidor próprio deste projeto.
+de qualquer aparelho, o app usa o [Neon](https://neon.com) (Postgres, login e
+API de dados) como backend — não existe um servidor próprio deste projeto.
 
 Para habilitar:
 
-1. Crie um projeto gratuito em [supabase.com](https://supabase.com).
-2. No **SQL Editor** do painel, rode o conteúdo de `supabase/schema.sql`
-   deste repositório — cria as tabelas de progresso e as políticas de RLS
-   (cada usuário só acessa os próprios dados).
-3. Em **Project Settings → API**, copie a **Project URL** e a chave
-   **anon public** (ou **publishable**, nos projetos mais novos).
-4. Copie `.env.example` para `.env.local` e cole os dois valores.
+1. Crie um projeto gratuito no [Neon](https://neon.com) com o **Better Auth**
+   e a **Data API** ativados.
+2. No **SQL Editor** do painel, rode o conteúdo de `neon/schema.sql` deste
+   repositório: ele cria as tabelas de progresso e as políticas de RLS (cada
+   usuário só acessa os próprios dados). Depois, na página **Data API**,
+   clique em **Refresh schema cache**.
+3. Copie `.env.example` para `.env.local` e preencha `VITE_NEON_URL` com o
+   host e o nome do banco, sem usuário e senha:
+   `https://ep-exemplo.sa-east-1.aws.neon.tech/neondb`.
 
-Sem essas variáveis, a tela de conta simplesmente avisa que a
-sincronização não está configurada e o app segue em modo visitante — nada
-quebra. Ao logar pela primeira vez, o progresso local é mesclado com o
-que já existir na nuvem (nunca sobrescreve, só soma/mantém o melhor de
-cada lado).
+Sem essa variável, a tela de conta simplesmente avisa que a sincronização
+não está configurada e o app segue em modo visitante — nada quebra.
+
+Como a sincronização funciona:
+
+- Antes de gravar, o app lê o que está na nuvem e junta com o que há no
+  navegador: fica o melhor resultado de cada lição, o maior XP e a maior
+  pontuação. Se a leitura falhar, nada é gravado, e a mudança sobe depois.
+- O progresso feito como visitante passa para a primeira conta que entrar
+  naquele navegador. Ao sair, o progresso da conta não aparece para o
+  próximo usuário.
+
+Ao publicar o site:
+
+- Cadastre o endereço dele em **trusted domains**, nas configurações do
+  Better Auth; o Neon só aceita login a partir de `localhost` e desses endereços.
+- O Safari e os navegadores do iPhone bloqueiam cookies de outro domínio,
+  o que impede o login direto no Neon. Configure na hospedagem um
+  redirecionamento interno (*rewrite*) de `/neon-auth/*` para
+  `https://<host com .neonauth>/<banco>/auth/*` e defina
+  `VITE_NEON_AUTH_URL=/neon-auth`.
+- Não há confirmação de e-mail nem recuperação de senha no app.
 
 ## Rodando localmente
 
@@ -80,7 +99,7 @@ Outros comandos:
 
 ```bash
 npm run build    # build de produção em dist/
-npm test         # testes do interpretador e do conteúdo (vitest)
+npm test         # testes do interpretador, do conteúdo e da sincronização (vitest)
 npm run lint     # oxlint
 npm run preview  # serve o build de produção localmente
 ```
@@ -90,7 +109,7 @@ npm run preview  # serve o build de produção localmente
 - React + TypeScript + Vite
 - Tailwind CSS v4
 - React Router
-- Supabase (Postgres + Auth) para conta e sincronização de progresso na
+- Neon (Postgres, Better Auth e Data API) para conta e sincronização de progresso na
   nuvem — opcional; sem configurar, tudo funciona só com `localStorage`.
 
 ## Estrutura
@@ -100,12 +119,12 @@ src/
   data/            conteúdo das unidades/lições e dos flashcards
   components/      trilha, nós de lição, tab bar, barra de corações/progresso, exercícios
   pages/           Home (trilha), Praticar (hub), Flashcards, Lição e Conta
-  state/           auth, progresso da trilha e dos flashcards (localStorage + Supabase)
-  lib/             cliente Supabase, sincronização de progresso, correção de exercícios
+  state/           auth, progresso da trilha e dos flashcards (localStorage + Neon)
+  lib/             cliente Neon, sincronização de progresso, correção de exercícios
   lib/portugol/    interpretador de Portugol Studio (lexer, parser, avaliador),
                    usado para rodar e corrigir os desafios de código aberto
-supabase/
-  schema.sql       tabelas de progresso + políticas de RLS (rode no SQL Editor do Supabase)
+neon/
+  schema.sql       tabelas de progresso + políticas de RLS (rode no SQL Editor do Neon)
 ```
 
 ## Créditos e referências
@@ -147,7 +166,7 @@ Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 - Suporte a mais bibliotecas do Portugol Studio no interpretador (`Util`, `Texto`, `Matematica`)
 - Mais unidades (registros/`tipo`, recursão, biblioteca de texto/cadeia)
 - Sistema de conquistas/badges
-- Login social (Google) além de e-mail/senha
+- Recuperação de senha e login social (Google)
 - Indicador de status de sincronização (hoje ela é "melhor esforço" e silenciosa)
 - Efeitos sonoros e animações de acerto/erro
 - Deploy público

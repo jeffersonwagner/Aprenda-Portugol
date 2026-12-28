@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useAuth } from "../state/auth";
 
 /**
- * Waits for the initial Supabase session check before mounting the app, so
+ * Waits for the initial session check before mounting the app, so
  * the progress contexts always know whether there's a logged-in user before
  * they load or sync any state (avoids a guest-data flash / spurious writes).
  */

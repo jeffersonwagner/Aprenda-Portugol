@@ -6,27 +6,27 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { User } from "@supabase/supabase-js";
-import { isCloudSyncEnabled, supabase } from "../lib/supabase";
+import { translateAuthError } from "../lib/authErrors";
+import { isCloudSyncEnabled, neon } from "../lib/neon";
 
-const ERROR_MESSAGES: Record<string, string> = {
-  "Invalid login credentials": "E-mail ou senha incorretos.",
-  "User already registered": "Este e-mail já está cadastrado.",
-  "Email not confirmed":
-    "Confirme seu e-mail antes de entrar (verifique sua caixa de entrada).",
-};
+export interface User {
+  id: string;
+  email: string;
+}
 
-function translateError(message: string): string {
-  if (ERROR_MESSAGES[message]) return ERROR_MESSAGES[message];
-  if (message.toLowerCase().includes("password")) {
-    return "A senha precisa ter pelo menos 6 caracteres.";
-  }
-  return message;
+const NOT_CONFIGURED = "A sincronização na nuvem não está configurada neste app.";
+
+/** Só o que o app usa, para que renovar a sessão não pareça uma troca de usuário. */
+function toUser(user: { id: string; email?: string } | null | undefined): User | null {
+  return user ? { id: user.id, email: user.email ?? "" } : null;
+}
+
+function sameUser(next: User | null) {
+  return (current: User | null) => (current?.id === next?.id && current?.email === next?.email ? current : next);
 }
 
 interface AuthResult {
   error: string | null;
-  needsEmailConfirmation?: boolean;
 }
 
 interface AuthContextValue {
@@ -35,7 +35,7 @@ interface AuthContextValue {
   cloudEnabled: boolean;
   signUp: (email: string, password: string) => Promise<AuthResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
-  signOut: () => Promise<void>;
+  signOut: () => Promise<AuthResult>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -45,59 +45,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(isCloudSyncEnabled);
 
   useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
+    if (!neon) return;
+    // Avisa a sessão inicial e o que acontecer em outras abas; login e logout desta aba
+    // não geram aviso, por isso signUp, signIn e signOut atualizam o usuário diretamente.
+    const { data } = neon.auth.onAuthStateChange((_event, session) => {
+      setUser(sameUser(toUser(session?.user)));
       setLoading(false);
     });
-    const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => subscription.subscription.unsubscribe();
+    // Se o servidor não responder, o app abre em modo visitante e muda para a conta quando der
+    const timeout = setTimeout(() => setLoading(false), 5000);
+    return () => {
+      clearTimeout(timeout);
+      data.subscription.unsubscribe();
+    };
   }, []);
 
-  const value = useMemo<AuthContextValue>(
-    () => ({
+  const value = useMemo<AuthContextValue>(() => {
+    async function enter(method: "signUp" | "signInWithPassword", email: string, password: string) {
+      if (!neon) return { error: NOT_CONFIGURED };
+      try {
+        const { data, error } = await neon.auth[method]({ email, password });
+        if (error) return { error: translateAuthError(error) };
+        setUser(sameUser(toUser(data.user)));
+        return { error: null };
+      } catch (error) {
+        return { error: translateAuthError(error as Error) };
+      }
+    }
+
+    return {
       user,
       loading,
       cloudEnabled: isCloudSyncEnabled,
-      async signUp(email, password) {
-        if (!supabase) {
-          return { error: "Sincronização na nuvem não está configurada neste app." };
-        }
-        try {
-          const { data, error } = await supabase.auth.signUp({ email, password });
-          if (error) return { error: translateError(error.message) };
-          return { error: null, needsEmailConfirmation: !data.session };
-        } catch {
-          return {
-            error: "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.",
-          };
-        }
-      },
-      async signIn(email, password) {
-        if (!supabase) {
-          return { error: "Sincronização na nuvem não está configurada neste app." };
-        }
-        try {
-          const { error } = await supabase.auth.signInWithPassword({ email, password });
-          return { error: error ? translateError(error.message) : null };
-        } catch {
-          return {
-            error: "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.",
-          };
-        }
-      },
+      signUp: (email, password) => enter("signUp", email, password),
+      signIn: (email, password) => enter("signInWithPassword", email, password),
       async signOut() {
-        if (!supabase) return;
-        await supabase.auth.signOut();
+        if (!neon) return { error: NOT_CONFIGURED };
+        try {
+          const { error } = await neon.auth.signOut();
+          if (error) return { error: translateAuthError(error) };
+          setUser(null);
+          return { error: null };
+        } catch (error) {
+          return { error: translateAuthError(error as Error) };
+        }
       },
-    }),
-    [user, loading]
-  );
+    };
+  }, [user, loading]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
