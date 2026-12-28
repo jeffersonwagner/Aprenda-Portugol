@@ -80,6 +80,7 @@ Outros comandos:
 
 ```bash
 npm run build    # build de produção em dist/
+npm test         # testes do interpretador e do conteúdo (vitest)
 npm run lint     # oxlint
 npm run preview  # serve o build de produção localmente
 ```
@@ -136,6 +137,10 @@ Os 40 flashcards da aba Praticar têm origem no projeto
 [Portugol Flash Cards](https://github.com/jeffersonwagner/portugol-flash-cards),
 do mesmo autor deste repositório, com conteúdo revisado e integrado à
 interface e ao sistema de progresso deste app.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
 ## Possíveis próximos passos
 
