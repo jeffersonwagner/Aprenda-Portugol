@@ -16,11 +16,19 @@ class Names {
   }
 
   declare(name: string, declaration: Declaration, line: number) {
-    const previous = this.names.get(name);
+    const previous = this.findInFunction(name);
     if (previous) {
       throw new SemanticError(`O símbolo '${name}' já foi declarado como ${previous.what} (linha ${line})`);
     }
     this.names.set(name, declaration);
+  }
+
+  /** Um nome só pode ser reaproveitado para ocultar uma global, nunca um bloco externo da função. */
+  private findInFunction(name: string): Declaration | undefined {
+    const own = this.names.get(name);
+    if (own) return own;
+    const parentIsGlobal = this.parent !== null && this.parent.parent === null;
+    return parentIsGlobal ? undefined : this.parent?.findInFunction(name);
   }
 
   find(name: string): Declaration | null {
@@ -82,9 +90,11 @@ function checkStmt(stmt: Stmt, scope: Names) {
       checkBlock(stmt.body, new Names(forScope));
       return;
     }
-    case "Switch":
-      for (const { body } of stmt.cases) checkBlock(body, new Names(scope));
+    case "Switch": {
+      const casesScope = new Names(scope); // os casos compartilham o mesmo escopo
+      for (const { body } of stmt.cases) checkBlock(body, casesScope);
       return;
+    }
   }
 }
 
