@@ -18,9 +18,12 @@ export interface FuncDecl {
   returnType: PortugolType | null;
   params: Param[];
   body: Block;
+  line: number;
 }
 
 export interface Program {
+  /** Variáveis e constantes declaradas fora das funções, na ordem do código. */
+  globals: VarDecl[];
   functions: FuncDecl[];
 }
 
@@ -33,6 +36,14 @@ export interface VarDeclEntry {
   init: Expr | null;
   /** Inicialização com chaves de vetor ou matriz. */
   arrayInit: ArrayInit | null;
+  line: number;
+}
+
+export interface VarDecl {
+  kind: "VarDecl";
+  varType: PortugolType;
+  isConst: boolean;
+  decls: VarDeclEntry[];
 }
 
 export type ArrayInit =
@@ -40,7 +51,7 @@ export type ArrayInit =
   | { kind: "Matriz"; rows: Expr[][] }; // {{1, 2}, {3, 4}}
 
 export type Stmt =
-  | { kind: "VarDecl"; varType: PortugolType; isConst: boolean; decls: VarDeclEntry[] }
+  | VarDecl
   | { kind: "Assign"; target: LValue; value: Expr }
   | { kind: "If"; cond: Expr; then: Block; else: Block | null }
   | { kind: "While"; cond: Expr; body: Block }
@@ -56,6 +67,7 @@ export type Stmt =
 export interface LValue {
   name: string;
   indices: Expr[];
+  line: number;
 }
 
 export type Expr =

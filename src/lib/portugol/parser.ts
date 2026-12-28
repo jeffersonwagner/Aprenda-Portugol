@@ -9,6 +9,7 @@ import type {
   PortugolType,
   Program,
   Stmt,
+  VarDecl,
   VarDeclEntry,
 } from "./ast";
 
@@ -41,6 +42,19 @@ const STATEMENT_KEYWORDS = new Set<string>([
 export function parse(source: string): Program {
   const tokens = tokenize(source);
   return new Parser(tokens).parseProgram();
+}
+
+/** Constantes simples só aceitam um valor literal (com ou sem sinal), como no Portugol Studio. */
+function checkConstInit(name: string, init: Expr | null, line: number) {
+  if (init === null) {
+    throw new ParseError(`A constante '${name}' deve ser inicializada na declaração (linha ${line})`);
+  }
+  const value = init.kind === "Unary" && init.op === "-" ? init.expr : init;
+  if (!["NumberLit", "StringLit", "CharLit", "BoolLit"].includes(value.kind)) {
+    throw new ParseError(
+      `A constante '${name}' deve ser inicializada com um valor ao invés de uma expressão (linha ${line})`
+    );
+  }
 }
 
 class Parser {
@@ -88,23 +102,31 @@ class Parser {
   parseProgram(): Program {
     this.expect("programa");
     this.expect("{");
+    while (this.at("inclua")) this.skipInclude();
+    const globals: VarDecl[] = [];
     const functions: FuncDecl[] = [];
     while (!this.at("}")) {
-      if (this.at("inclua")) {
-        // inclua biblioteca Nome --> alias  (ignorado — sem suporte a bibliotecas)
-        while (!this.at("}") && this.peek().type !== "eof" && !this.at("funcao")) {
-          this.advance();
-        }
-        continue;
-      }
-      functions.push(this.parseFuncDecl());
+      if (this.at("const") || this.isTypeKeyword()) globals.push(this.parseVarDecl());
+      else functions.push(this.parseFuncDecl());
     }
     this.expect("}");
-    return { functions };
+    return { globals, functions };
+  }
+
+  /** `inclua biblioteca Nome --> alias` (ignorado — sem suporte a bibliotecas) */
+  private skipInclude() {
+    this.expect("inclua");
+    this.expect("biblioteca");
+    this.expectIdent();
+    if (this.at("--")) {
+      this.advance();
+      this.expect(">");
+      this.expectIdent();
+    }
   }
 
   private parseFuncDecl(): FuncDecl {
-    this.expect("funcao");
+    const line = this.expect("funcao").line;
     let returnType: PortugolType | null = null;
     const cur = this.peek();
     if (
@@ -128,7 +150,7 @@ class Parser {
     }
     this.expect(")");
     const body = this.parseBlock();
-    return { name, returnType, params, body };
+    return { name, returnType, params, body, line };
   }
 
   private parseParam(): Param {
@@ -189,15 +211,19 @@ class Parser {
     throw new ParseError(`Comando inesperado '${t.value}' (linha ${t.line})`);
   }
 
-  private parseVarDecl(): Stmt {
+  private parseVarDecl(): VarDecl {
     let isConst = false;
     if (this.at("const")) {
       isConst = true;
       this.advance();
     }
     const varType = this.advance().value as PortugolType;
+    if (varType === "vazio") {
+      throw new ParseError(`Não existem variáveis do tipo 'vazio' (linha ${this.peek().line})`);
+    }
     const decls: VarDeclEntry[] = [];
     do {
+      const line = this.peek().line;
       const name = this.expectIdent();
       const dims: (Expr | null)[] = [];
       while (this.at("[")) {
@@ -216,7 +242,8 @@ class Parser {
           `Informe o tamanho de '${name}' ou inicialize com valores entre chaves (linha ${this.peek().line})`
         );
       }
-      decls.push({ name, dims, init, arrayInit });
+      if (isConst && !arrayInit) checkConstInit(name, init, line);
+      decls.push({ name, dims, init, arrayInit, line });
     } while (this.at(",") && this.advance());
     return { kind: "VarDecl", varType, isConst, decls };
   }
@@ -366,6 +393,7 @@ class Parser {
   }
 
   private parseLValue(): LValue {
+    const line = this.peek().line;
     const name = this.expectIdent();
     const indices: Expr[] = [];
     while (this.at("[")) {
@@ -373,7 +401,7 @@ class Parser {
       indices.push(this.parseExpr());
       this.expect("]");
     }
-    return { name, indices };
+    return { name, indices, line };
   }
 
   private parseIdentStatement(): Stmt {

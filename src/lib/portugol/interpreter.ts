@@ -128,12 +128,15 @@ export function runProgram(program: Program, inputs: string[]): RunResult {
 class Interpreter {
   output = "";
   private functions = new Map<string, FuncDecl>();
+  private globals = new Scope();
+  private program: Program;
   private steps = 0;
   private inputIndex = 0;
 
   private inputs: string[];
 
   constructor(program: Program, inputs: string[]) {
+    this.program = program;
     this.inputs = inputs;
     for (const fn of program.functions) this.functions.set(fn.name, fn);
   }
@@ -143,6 +146,7 @@ class Interpreter {
     if (!inicio) {
       throw new RuntimeError("Função 'inicio' não encontrada — todo programa precisa dela.");
     }
+    for (const decl of this.program.globals) this.execStmt(decl, this.globals);
     this.callFunction(inicio, []);
   }
 
@@ -156,7 +160,7 @@ class Interpreter {
   }
 
   private callFunction(fn: FuncDecl, args: PortugolValue[]): PortugolValue | null {
-    const scope = new Scope(null);
+    const scope = new Scope(this.globals);
     fn.params.forEach((p, i) => {
       scope.declare(p.name, { type: p.type, dims: p.dims, value: convert(args[i], p.type) });
     });
