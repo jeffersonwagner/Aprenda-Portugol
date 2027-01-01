@@ -116,110 +116,115 @@ export default function LessonPage() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col bg-slate-50">
-      <header className="flex items-center gap-4 px-4 py-4 sm:px-6">
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          aria-label="Sair da lição"
-          className="text-2xl text-slate-400 hover:text-slate-600"
+    <div className="bg-slate-50">
+      <div className="flex min-h-svh flex-col">
+        <header className="flex items-center gap-4 px-4 py-4 sm:px-6">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            aria-label="Sair da lição"
+            className="text-2xl text-slate-400 hover:text-slate-600"
+          >
+            ✕
+          </button>
+          <ProgressBar value={currentIndex} max={lesson.exercises.length} />
+          <HeartsBar hearts={hearts} maxHearts={MAX_HEARTS} />
+        </header>
+
+        <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-32 sm:px-6">
+          {exercise.type === "multiple-choice" && (
+            <MultipleChoice
+              key={exercise.id}
+              exercise={exercise}
+              answer={typeof answer === "number" ? answer : null}
+              submitted={submitted}
+              onChange={setAnswer}
+            />
+          )}
+          {exercise.type === "fill-blank" && (
+            <FillBlank
+              key={exercise.id}
+              exercise={exercise}
+              answer={typeof answer === "string" ? answer : null}
+              submitted={submitted}
+              onChange={setAnswer}
+            />
+          )}
+          {exercise.type === "order-blocks" && (
+            <OrderBlocks
+              key={exercise.id}
+              exercise={exercise}
+              submitted={submitted}
+              onChange={setAnswer}
+            />
+          )}
+          {exercise.type === "code" && (
+            <CodeEditor
+              key={exercise.id}
+              exercise={exercise}
+              answer={typeof answer === "string" ? answer : null}
+              submitted={submitted}
+              onChange={setAnswer}
+            />
+          )}
+        </main>
+      </div>
+
+      {/* Ocupa o pb-32 de main. Um rodapé mais alto que isso aumenta a rolagem em vez de cobrir as opções. */}
+      <div className="pointer-events-none sticky bottom-0 -mt-32 flex min-h-32 flex-col justify-end">
+        <footer
+          className={`pointer-events-auto border-t px-4 py-4 sm:px-6 ${
+            submitted
+              ? lastCorrect
+                ? "border-green-200 bg-green-50"
+                : "border-red-200 bg-red-50"
+              : "border-slate-200 bg-white"
+          }`}
         >
-          ✕
-        </button>
-        <ProgressBar value={currentIndex} max={lesson.exercises.length} />
-        <HeartsBar hearts={hearts} maxHearts={MAX_HEARTS} />
-      </header>
-
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-32 sm:px-6">
-        {exercise.type === "multiple-choice" && (
-          <MultipleChoice
-            key={exercise.id}
-            exercise={exercise}
-            answer={typeof answer === "number" ? answer : null}
-            submitted={submitted}
-            onChange={setAnswer}
-          />
-        )}
-        {exercise.type === "fill-blank" && (
-          <FillBlank
-            key={exercise.id}
-            exercise={exercise}
-            answer={typeof answer === "string" ? answer : null}
-            submitted={submitted}
-            onChange={setAnswer}
-          />
-        )}
-        {exercise.type === "order-blocks" && (
-          <OrderBlocks
-            key={exercise.id}
-            exercise={exercise}
-            submitted={submitted}
-            onChange={setAnswer}
-          />
-        )}
-        {exercise.type === "code" && (
-          <CodeEditor
-            key={exercise.id}
-            exercise={exercise}
-            answer={typeof answer === "string" ? answer : null}
-            submitted={submitted}
-            onChange={setAnswer}
-          />
-        )}
-      </main>
-
-      <footer
-        className={`fixed inset-x-0 bottom-0 border-t px-4 py-4 sm:px-6 ${
-          submitted
-            ? lastCorrect
-              ? "border-green-200 bg-green-50"
-              : "border-red-200 bg-red-50"
-            : "border-slate-200 bg-white"
-        }`}
-      >
-        <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-4">
-          {submitted ? (
-            <div className="flex-1">
-              <p
-                className={`text-lg font-extrabold ${
-                  lastCorrect ? "text-green-700" : "text-red-700"
+          <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-4">
+            {submitted ? (
+              <div className="flex-1">
+                <p
+                  className={`text-lg font-extrabold ${
+                    lastCorrect ? "text-green-700" : "text-red-700"
+                  }`}
+                >
+                  {lastCorrect ? "Certinho! 🎉" : "Não foi dessa vez"}
+                </p>
+                {exercise.explanation && (
+                  <p className="text-sm text-slate-500">
+                    {exercise.explanation}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="flex-1" />
+            )}
+            {submitted ? (
+              <button
+                type="button"
+                onClick={handleContinue}
+                style={accentShadow(lastCorrect ? "#0f766e" : "#be123c")}
+                className={`btn-3d rounded-2xl px-8 py-3 text-base font-extrabold text-white ${
+                  lastCorrect ? "bg-brand-teal" : "bg-brand-rose"
                 }`}
               >
-                {lastCorrect ? "Certinho! 🎉" : "Não foi dessa vez"}
-              </p>
-              {exercise.explanation && (
-                <p className="text-sm text-slate-500">
-                  {exercise.explanation}
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="flex-1" />
-          )}
-          {submitted ? (
-            <button
-              type="button"
-              onClick={handleContinue}
-              style={accentShadow(lastCorrect ? "#0f766e" : "#be123c")}
-              className={`btn-3d rounded-2xl px-8 py-3 text-base font-extrabold text-white ${
-                lastCorrect ? "bg-brand-teal" : "bg-brand-rose"
-              }`}
-            >
-              Continuar
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={!isAnswerComplete(exercise, answer)}
-              style={accentShadow("#0f766e")}
-              className="btn-3d rounded-2xl bg-brand-teal px-8 py-3 text-base font-extrabold text-white"
-            >
-              Verificar
-            </button>
-          )}
-        </div>
-      </footer>
+                Continuar
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!isAnswerComplete(exercise, answer)}
+                style={accentShadow("#0f766e")}
+                className="btn-3d rounded-2xl bg-brand-teal px-8 py-3 text-base font-extrabold text-white"
+              >
+                Verificar
+              </button>
+            )}
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
