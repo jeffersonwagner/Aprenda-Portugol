@@ -55,4 +55,10 @@ export const units: Unit[] = [
     description: "Vetores bidimensionais",
     color: "brand-rose",
   },
+  {
+    id: "textos",
+    title: "Textos",
+    description: "Medindo, percorrendo e transformando cadeias",
+    color: "brand-violet",
+  },
 ];
