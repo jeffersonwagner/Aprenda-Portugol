@@ -522,7 +522,7 @@ export const lessons: Lesson[] = [
         id: "rep-2-4",
         type: "multiple-choice",
         prompt:
-          "Qual é a saída deste trecho?\n\ninteiro x = 1\nfaca\n{\n  escreva(x)\n  x = x + 1\n}\nenquanto(x <= 3)",
+          'Qual é a saída deste trecho?\n\ninteiro x = 1\nfaca\n{\n  escreva(x, " ")\n  x = x + 1\n}\nenquanto(x <= 3)',
         options: ["1 2 3", "1 2 3 4", "0 1 2", "Nunca para"],
         correctIndex: 0,
         explanation:
