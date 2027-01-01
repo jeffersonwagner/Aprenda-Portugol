@@ -221,7 +221,8 @@ export default function Flashcards() {
         <NewAchievements achievements={earned} />
       </div>
 
-      <div className="flip-scene mb-4">
+      {/* Com key, a próxima carta já entra de frente; sem ela, a atual desviraria mostrando a resposta nova */}
+      <div key={card.id} className="flip-scene mb-4 motion-safe:animate-rise">
         <div
           className={`flip-card cursor-pointer rounded-2xl shadow-md ${flipped ? "flipped" : ""}`}
           onClick={() => setFlipped((f) => !f)}
