@@ -1,4 +1,4 @@
-import { testsCasesInOrder } from "./ast";
+import { INT_MAX, INT_MIN, testsCasesInOrder } from "./ast";
 import type {
   ArrayInit,
   Block,
@@ -69,6 +69,27 @@ function makeArray(type: PortugolType, dims: number[]): PortugolValue {
   const arr: PortugolArray = [];
   for (let i = 0; i < first; i++) arr.push(makeArray(type, rest));
   return arr;
+}
+
+/** Lê o que foi digitado, aceitando só o que o Portugol Studio aceita para o tipo. */
+function parseInput(raw: string, type: PortugolType): PortugolValue {
+  switch (type) {
+    case "inteiro":
+      if (/^[+-]?\d+$/.test(raw) && Number(raw) >= INT_MIN && Number(raw) <= INT_MAX) return Number(raw) + 0;
+      break;
+    case "real":
+      if (/^\s*[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?\s*$/i.test(raw)) return new Real(Number(raw));
+      break;
+    case "logico":
+      if (raw === "verdadeiro" || raw === "falso") return raw === "verdadeiro";
+      break;
+    case "caracter":
+      if (raw !== "") return raw[0];
+      break;
+    default:
+      return raw;
+  }
+  throw new RuntimeError(`Entrada inválida para ${type}: '${raw}'`);
 }
 
 const MAX_STEPS = 300000;
@@ -275,7 +296,7 @@ class Interpreter {
             );
           }
           this.inputIndex++;
-          this.setAt(target, this.parseInput(raw, scope.get(target.name).type), scope);
+          this.setAt(target, parseInput(raw, scope.get(target.name).type), scope);
         }
         return;
       }
@@ -285,25 +306,6 @@ class Interpreter {
   private evalArrayInit(init: ArrayInit, scope: Scope): PortugolValue {
     const evalItems = (items: Expr[]) => items.map((item) => this.evalExpr(item, scope));
     return init.kind === "Vetor" ? evalItems(init.items) : init.rows.map(evalItems);
-  }
-
-  private parseInput(raw: string, type: PortugolType): PortugolValue {
-    switch (type) {
-      case "inteiro": {
-        const n = parseInt(raw, 10);
-        if (Number.isNaN(n)) throw new RuntimeError(`Entrada inválida para inteiro: '${raw}'`);
-        return n;
-      }
-      case "real": {
-        const n = parseFloat(raw);
-        if (Number.isNaN(n)) throw new RuntimeError(`Entrada inválida para real: '${raw}'`);
-        return new Real(n);
-      }
-      case "logico":
-        return raw.trim().toLowerCase() === "verdadeiro";
-      default:
-        return raw;
-    }
   }
 
   /** Guarda o valor, convertido para o tipo da variável, e o devolve. */

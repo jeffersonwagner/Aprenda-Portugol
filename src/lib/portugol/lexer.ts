@@ -12,6 +12,9 @@ export interface Token {
 
 export class LexError extends Error {}
 
+/** Sequências aceitas numa cadeia. O Portugol Studio aceita \f, mas não o converte. */
+const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\\f", '"': '"', "\\": "\\" };
+
 const PUNCT_2 = ["==", "!=", "<=", ">=", "++", "--", "->", "+=", "-=", "*=", "/="];
 const PUNCT_1 = "+-*/%=<>(){}[],;:&".split("");
 
@@ -59,13 +62,16 @@ export function tokenize(source: string): Token[] {
       i++;
       while (i < n && source[i] !== '"') {
         if (source[i] === "\\") {
-          const next = source[i + 1];
-          if (next === "n") value += "\n";
-          else if (next === "t") value += "\t";
-          else if (next === '"') value += '"';
-          else if (next === "\\") value += "\\";
-          else value += next ?? "";
+          const escaped = ESCAPES[peekChar(1)];
+          if (escaped === undefined) {
+            throw new LexError(
+              `'\\${peekChar(1)}' não é válido: para mostrar uma barra invertida, escreva \\\\ (linha ${line})`
+            );
+          }
+          value += escaped;
           i += 2;
+        } else if (source[i] === "\n") {
+          throw new LexError(`A cadeia precisa terminar na mesma linha; use \\n para pular linha (linha ${line})`);
         } else {
           value += source[i];
           i++;
@@ -82,10 +88,7 @@ export function tokenize(source: string): Token[] {
       let value = "";
       i++;
       if (source[i] === "\\") {
-        const next = source[i + 1];
-        if (next === "n") value = "\n";
-        else if (next === "'") value = "'";
-        else value = next ?? "";
+        value = "\\"; // no Portugol Studio, '\n' e '\'' também viram só a barra
         i += 2;
       } else {
         value = source[i] ?? "";
@@ -121,9 +124,13 @@ export function tokenize(source: string): Token[] {
 
     // identifiers / keywords
     if (/[A-Za-z_À-ÿ]/.test(c)) {
-      let start = i;
+      const start = i;
       while (i < n && /[A-Za-z0-9_À-ÿ]/.test(source[i])) i++;
-      tokens.push({ type: "ident", value: source.slice(start, i), line });
+      const value = source.slice(start, i);
+      if (/[À-ÿ]/.test(value)) {
+        throw new LexError(`'${value}' tem acento ou cedilha, que não podem ser usados em nomes (linha ${line})`);
+      }
+      tokens.push({ type: "ident", value, line });
       continue;
     }
 
