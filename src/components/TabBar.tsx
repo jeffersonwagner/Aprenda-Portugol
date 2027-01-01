@@ -4,6 +4,7 @@ const TABS = [
   { path: "/", label: "Mural" },
   { path: "/praticar", label: "Praticar" },
   { path: "/conquistas", label: "Conquistas" },
+  { path: "/sobre", label: "Sobre" },
 ];
 
 /** Seções do app: no cabeçalho em telas largas, embaixo no celular. */
