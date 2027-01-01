@@ -35,6 +35,17 @@ escreve o programa do zero e ele é executado por um interpretador de
 Portugol Studio implementado neste projeto (`src/lib/portugol/`), com
 saída de console e mensagens de erro reais.
 
+## Boas-vindas
+
+No primeiro acesso, antes do mural, uma tela de boas-vindas apresenta o app: para
+que serve, para quem é, como funciona o mural de 34 azulejos e qual é a relação com
+o Portugol Studio, que o app não substitui, com o link para o site oficial.
+**Começar** leva à primeira lição, e **Pular**, ao mural.
+
+A tela não pede cadastro e não altera o progresso. O navegador guarda que ela já foi
+vista, e o item **Sobre** do menu a abre de novo. Ela não aparece para quem já tem
+progresso salvo ou está conectado à conta.
+
 ## Praticar
 
 Além das lições, a aba **Praticar** reúne modos de estudo livre,
@@ -81,7 +92,7 @@ reproduções de azulejos históricos.
   fixa.
 - Há foco visível no teclado, nomes para leitores de tela e menos movimento para
   quem pede isso no aparelho. Uma auditoria automática com o axe-core 4.14.1,
-  pelas regras WCAG 2.2 A e AA, não encontrou violações em 19 telas, cada uma nos
+  pelas regras WCAG 2.2 A e AA, não encontrou violações em 21 telas, cada uma nos
   tamanhos de celular e de computador. Ela não substitui um teste com pessoas com
   deficiência, que não foi feito.
 
@@ -185,7 +196,7 @@ Outros comandos:
 
 ```bash
 npm run build    # build de produção em dist/
-npm test         # testes do interpretador, do conteúdo e da sincronização (vitest)
+npm test         # 732 testes: interpretador, conteúdo, sincronização e boas-vindas (vitest)
 npm run lint     # oxlint
 npm run preview  # serve o build de produção localmente
 ```
@@ -204,7 +215,7 @@ npm run preview  # serve o build de produção localmente
 src/
   data/            conteúdo das unidades/lições e dos flashcards
   components/      mural, azulejos, lista de lições, navegação, exercícios
-  pages/           Home (mural e lições), Praticar (hub), Flashcards, Lição, Conta e Privacidade
+  pages/           Boas-vindas, Home (mural e lições), Praticar (hub), Flashcards, Lição, Conta e Privacidade
   state/           auth, progresso das lições e dos flashcards (localStorage + Neon)
   lib/             cliente Neon, sincronização de progresso, correção de exercícios
   lib/portugol/    interpretador de Portugol Studio (lexer, parser, avaliador),
