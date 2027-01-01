@@ -2,10 +2,10 @@
 
 **Use agora: [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app)**
 
-Uma trilha gamificada de lições para aprender lógica de programação com
+Um curso gamificado, em lições curtas, para aprender lógica de programação com
 **Portugol**, na sintaxe do [Portugol Studio](https://github.com/UNIVALI-LITE/Portugol-Studio)
 (UNIVALI) — a mesma linguagem do Portugol Web Studio. Exercícios curtos e
-interativos, corações (vidas), XP e sequência de dias. O progresso fica no
+interativos, tentativas limitadas, XP e sequência de dias. O progresso fica no
 navegador e, com uma conta opcional, também na nuvem.
 
 A sintaxe de cada exercício foi conferida contra exemplos reais do
@@ -37,8 +37,8 @@ saída de console e mensagens de erro reais.
 
 ## Praticar
 
-Além da trilha principal, a aba **Praticar** reúne modos de estudo livre,
-sem afetar XP/streak/corações da trilha:
+Além das lições, a aba **Praticar** reúne modos de estudo livre,
+sem afetar XP, sequência e tentativas das lições:
 
 - **Flashcards** — 40 cards (fácil/médio/difícil) com enunciado, dica
   opcional, solução comentada e explicação. Vire a carta, avalie se
@@ -46,6 +46,13 @@ sem afetar XP/streak/corações da trilha:
   cards você já domina — tudo persistido em `localStorage`, então seu
   progresso sobrevive a um F5. Suporta teclado (espaço/enter vira, ← → 
   navega, 1/2 marca acertei/errei, H mostra a dica).
+
+## Identidade visual
+
+O curso é um mural de azulejos: cada lição concluída assenta uma peça, e cada
+unidade tem um desenho ligado ao seu assunto, como o losango da condição em
+Decisões e as peças uma dentro da outra em Recursão. Os desenhos ficam em
+`src/data/mural.ts`, e as cores e letras, em `src/index.css`.
 
 ## Sons e animações
 
@@ -65,7 +72,7 @@ qualquer aparelho com a mesma conta. Ficam em `src/data/achievements.ts`.
 ## Conta e progresso na nuvem
 
 Sem nenhuma configuração, o app já funciona completo em **modo visitante**:
-todo o progresso (trilha e flashcards) fica salvo em `localStorage`, só
+todo o progresso (lições e flashcards) fica salvo em `localStorage`, só
 neste navegador. Se você quiser criar uma conta para acessar seu progresso
 de qualquer aparelho, o app usa o [Neon](https://neon.com) (Postgres, login e
 API de dados) como backend — não existe um servidor próprio deste projeto.
@@ -142,9 +149,9 @@ npm run preview  # serve o build de produção localmente
 ```
 src/
   data/            conteúdo das unidades/lições e dos flashcards
-  components/      trilha, nós de lição, tab bar, barra de corações/progresso, exercícios
-  pages/           Home (trilha), Praticar (hub), Flashcards, Lição, Conta e Privacidade
-  state/           auth, progresso da trilha e dos flashcards (localStorage + Neon)
+  components/      mural, azulejos, lista de lições, navegação, exercícios
+  pages/           Home (mural e lições), Praticar (hub), Flashcards, Lição, Conta e Privacidade
+  state/           auth, progresso das lições e dos flashcards (localStorage + Neon)
   lib/             cliente Neon, sincronização de progresso, correção de exercícios
   lib/portugol/    interpretador de Portugol Studio (lexer, parser, avaliador),
                    usado para rodar e corrigir os desafios de código aberto
