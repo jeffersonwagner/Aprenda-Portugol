@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
-const CONTACT_EMAIL = "jeffersonwagner@gmail.com";
+const CONTACT_EMAIL = "aprendaportugol@gmail.com";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -26,7 +26,7 @@ export default function Privacy() {
         ✕
       </button>
       <h1 className="mb-1 text-3xl leading-tight font-extrabold">Privacidade</h1>
-      <p className="mb-6 text-base text-soft">Atualizado em 28/12/2026.</p>
+      <p className="mb-6 text-base text-soft">Atualizado em 01/01/2027.</p>
 
       <Section title="Sem conta">
         <p>
