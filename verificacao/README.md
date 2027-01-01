@@ -20,6 +20,12 @@ mudanças.
 critério que corrige os desafios no app. Em todos os casos acima, a saída também
 é igual caractere por caractere.
 
+Com as bibliotecas `Matematica`, `Texto` e `Util`, a versão `f7b5e14` também roda
+os outros 12 exemplos oficiais das mesmas pastas. Em 7 deles a saída é igual,
+caractere por caractere. Os 5 que sorteiam números mudam a cada execução e não
+entram na comparação automática; numa conferência à parte, a saída teve o mesmo
+formato, trocando só os números.
+
 Nos flashcards, os programas são as soluções atuais. A solução original do
 `facil-2` não compilava no Portugol Studio e foi corrigida. Com as soluções da
 época, o resultado do `e24cd32` é 29 iguais em 39, mais essa que não compilava.
@@ -30,7 +36,7 @@ resolvidas, e não é uma medida independente de fidelidade.
 
 Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 
-| Conjunto | Programas | O que testa | Diferenças em `8d45c14` | Diferenças em `ee66e97` |
+| Conjunto | Programas | O que testa | Diferenças em `8d45c14` | Diferenças em `f7b5e14` |
 |---|---|---|---|---|
 | `licoes` | 33 | Códigos que aparecem nos exercícios | 0 | 0 |
 | `referencia` | 21 | Parâmetros com `&` | 0 | 0 |
@@ -39,17 +45,19 @@ Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 | `sondas-3` | 280 | Tipos, inteiros de 32 bits, variável sem valor, `escolha`, tamanho de vetor | 167 | 0 |
 | `sondas-4` | 264 | Caminhos sem valor ou sem `retorne`, cadeias, caracteres, `&`, operadores compostos | 119 | 4 |
 | `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
+| `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 17 | 0 |
+| `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
 
 Aqui, "sem diferença" é mostrar a mesma saída ou recusar o programa junto com o
 Portugol Studio. O texto das mensagens de erro não é comparado.
 
-Os conjuntos `sondas-3` a `sondas-5` foram escritos para procurar diferenças e
+Os conjuntos de `sondas-3` em diante foram escritos para procurar diferenças e
 depois guiaram as correções. Por isso, o número alto em `8d45c14` não representa
-programas comuns, e o zero em `ee66e97` não é uma medida independente.
+programas comuns, e o zero em `f7b5e14` não é uma medida independente.
 
 As quatro diferenças que restam são os operadores bit a bit (`&`, `|`, `^`, `~`,
-`<<`, `>>`) e os números em hexadecimal (`0xFF`), que o app não tem. Com as
-bibliotecas, estão na etapa 5 do [roadmap](../ROADMAP.md).
+`<<`, `>>`) e os números em hexadecimal (`0xFF`), que o app não tem. Estão na etapa 5 do
+[roadmap](../ROADMAP.md).
 
 ### Comportamentos do Portugol Studio que surpreendem
 
@@ -61,6 +69,8 @@ O app repete estes casos de propósito, para dar o mesmo resultado:
 - `"b: " + verdadeiro` resulta em `b: true`.
 - `'\n'` é só uma barra invertida. Para pular linha, use `"\n"`.
 - `inteiro v[5 - 2]` é recusado, mas `inteiro v[5 + 2]` funciona.
+- Numa função `inteiro`, `retorne x * 3` com `x = 2.5` devolve 6, porque só o `x`
+  é convertido. Para devolver 7, use `retorne (x * 3)`.
 - Uma variável passada por `&` é uma só para todas as chamadas da função, o que
   muda o resultado em funções recursivas.
 
@@ -102,8 +112,13 @@ sorteado, então o texto delas muda a cada execução.
 
 ## Limites
 
-- Programas que usam `inclua biblioteca` ficam de fora: 12 dos 40 exemplos
-  oficiais das sete pastas dedicadas à linguagem.
+- As outras bibliotecas, como `Graficos` e `Tipos`, não existem no app. Um programa
+  pode incluí-las, mas não usá-las.
+- Em `potencia`, `raiz`, `logaritmo`, `seno`, `cosseno` e `tangente`, o último dos
+  16 ou 17 dígitos pode ser diferente, porque o navegador e o Java calculam de
+  formas diferentes. Num teste com valores variados, isso aconteceu em cerca de 6%
+  das contas, mas não na raiz quadrada. `arredondar` esconde a diferença.
+- `aguarde` não faz o app esperar; o tempo só é somado a `tempo_decorrido`.
 - Cada programa roda com um só conjunto de entradas.
 - `programas/flashcards` e `programas/desafios` são cópias. Se o conteúdo do app
   mudar, elas precisam ser atualizadas.

@@ -1,0 +1,7 @@
+{"lidos":["7.5","3.0","10.25"],"nome":"algoritmos_sequenciais-altura_media","saida":"Digite a altura da primeira pessoa: Digite a altura da segunda pessoa: Digite a altura da terceira pessoa: \nA média das alturas é: 6.92 metros\n","erros":[]}
+{"lidos":["7.5","3.0","10.25"],"nome":"desvios_condicionais-medias","saida":"A média final é: 6.92\n\nA média 2 é menor que a média final\n","erros":[]}
+{"lidos":["7.5"],"nome":"operacoes_aritmeticas-potencia_raiz","saida":"Digite um valor: \nO número ao cubo é: 421.875\nA raiz quadrada do número é: 2.7386127875258306\n","erros":[]}
+{"lidos":["texto","7.5","3.0","10.25"],"nome":"desvios_condicionais-media_final","saida":"Parabéns texto!\nVocê foi aprovado com a média 6.92\n","erros":[]}
+{"lidos":[],"nome":"lacos_repeticao-contagem_regressiva","saida":"Booom!\n","erros":[]}
+{"lidos":[],"nome":"subrotinas-lagarta","saida":"                                            \\ /\n                              ( )( )( )( )( 0.0 )\n","erros":[]}
+{"lidos":[],"nome":"vetores_matrizes-diagonal_principal","saida":"[*][ ][ ][ ][ ]\n[ ][*][ ][ ][ ]\n[ ][ ][*][ ][ ]\n[ ][ ][ ][*][ ]\n[ ][ ][ ][ ][*]\n","erros":[]}

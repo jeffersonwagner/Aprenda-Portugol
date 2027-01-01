@@ -8,7 +8,7 @@ definido. Atualizado em 28/12/2026.
 - [x] Trilha com 9 unidades, 26 lições e 94 exercícios
 - [x] 40 flashcards na aba Praticar
 - [x] Interpretador próprio, comparado com o núcleo oficial do Portugol Studio:
-      saída idêntica nos 28 exemplos sem biblioteca, 40 flashcards e 9 desafios
+      saída idêntica em 35 exemplos oficiais, 40 flashcards e 9 desafios
 - [x] Scripts e programas da comparação publicados em `verificacao/`
 - [x] Parâmetros por referência (`&`) em variáveis simples
 - [x] Código de login e sincronização com o Neon
@@ -65,7 +65,8 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 
 ## 5. Interpretador mais fiel ao Portugol Studio
 
-- [ ] Bibliotecas `Util`, `Texto` e `Matematica` (`inclua biblioteca`)
+- [x] Bibliotecas `Util`, `Texto` e `Matematica` (`inclua biblioteca`)
+- [ ] Biblioteca `Tipos` (conversões, como `cadeia_para_inteiro`)
 - [ ] Operadores bit a bit e números em hexadecimal (`0xFF`)
 - [x] Recusar o que o Portugol Studio recusa: variável não inicializada, `%` com
       `real`, `escolha` com tipos além de `inteiro` e `caracter`, tamanho de
@@ -77,7 +78,7 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 ## 6. Conteúdo e experiência
 
 - [ ] Unidade de recursão
-- [ ] Unidade de textos, depois da biblioteca `Texto`
+- [ ] Unidade de textos, com a biblioteca `Texto`
 - [ ] Conquistas
 - [ ] Sons e animações de acerto e erro
 - [ ] Login com Google

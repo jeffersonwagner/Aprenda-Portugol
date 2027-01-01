@@ -33,20 +33,25 @@ mkdir -p "$CACHE/classes"
 )
 javac -encoding UTF-8 -d "$CACHE/classes" -cp "$CACHE/classes:$CACHE/lib/*" Lote.java
 
-# As sete pastas de exemplos dedicadas à linguagem, sem os programas que usam
-# biblioteca, que o app não suporta. Os arquivos misturam UTF-8 e ISO-8859-1.
-rm -rf programas/exemplos-oficiais
-mkdir -p programas/exemplos-oficiais
+# As sete pastas de exemplos dedicadas à linguagem, em dois conjuntos: sem e com
+# biblioteca. Os que sorteiam números mudam a cada execução e ficam de fora. Os
+# arquivos misturam UTF-8 e ISO-8859-1.
+rm -rf programas/exemplos-oficiais programas/exemplos-bibliotecas
+mkdir -p programas/exemplos-oficiais programas/exemplos-bibliotecas
 for pasta in algoritmos_sequenciais desvios_condicionais entrada_saida lacos_repeticao \
   operacoes_aritmeticas subrotinas vetores_matrizes; do
   find "$STUDIO/ide/src/main/assets/exemplos/$pasta" -name '*.por' | while read -r arquivo; do
-    destino=programas/exemplos-oficiais/$pasta-$(basename "$arquivo")
+    nome=$pasta-$(basename "$arquivo")
+    destino=programas/exemplos-oficiais/$nome
     iconv -f utf-8 -t utf-8 "$arquivo" > "$destino" 2>/dev/null ||
       iconv -f iso-8859-1 -t utf-8 "$arquivo" > "$destino"
-    if grep -qE '^\s*inclua' "$destino"; then
+    if grep -q 'sorteia' "$destino"; then
       rm "$destino"
-      echo "Fora do escopo, usa biblioteca: $(basename "$destino")"
+      echo "Fora da comparação, sorteia números: $nome"
+    elif grep -qE '^\s*inclua' "$destino"; then
+      mv "$destino" programas/exemplos-bibliotecas/
     fi
   done
 done
-echo "Pronto: $(ls programas/exemplos-oficiais | wc -l) exemplos oficiais."
+echo "Pronto: $(ls programas/exemplos-oficiais | wc -l) exemplos sem biblioteca e" \
+  "$(ls programas/exemplos-bibliotecas | wc -l) com biblioteca."

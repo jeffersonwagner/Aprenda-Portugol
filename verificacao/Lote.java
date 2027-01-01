@@ -37,7 +37,7 @@ public class Lote {
   private static final int[] INTEIROS = {7, 3, 10, 4, 0, -1};
   private static final String[] REAIS = {"7.5", "3.0", "10.25"};
   private static final int MAX_LEITURAS = 40;
-  private static final int SEGUNDOS = 8;
+  private static final int SEGUNDOS = 20;
   private static final int MAX_SAIDA = 200000;
 
   public static void main(String[] args) throws Exception {
