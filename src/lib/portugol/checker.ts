@@ -104,6 +104,8 @@ class Checker {
   private line = 0;
   /** O Portugol Studio só compila as funções chamadas em algum lugar; as outras escapam de parte das regras. */
   private compiled = true;
+  /** Dentro de um `caso` ou de uma matriz entre chaves, onde o Portugol Studio não percebe as chamadas. */
+  private callsAreMissed = false;
 
   constructor(program: Program) {
     this.program = program;
@@ -200,7 +202,12 @@ class Checker {
         node: entry,
       };
       this.scope.declare(name, declaration, line);
-      if (init) this.checkValue(init, stmt.varType, `a variável '${name}'`);
+      if (init) {
+        this.checkValue(init, stmt.varType, `a variável '${name}'`);
+        if (isGlobal && !stmt.isConst && stmt.varType === "inteiro" && this.typeOf(init).type === "real") {
+          this.fail(`A variável global '${name}' é do tipo inteiro e não pode começar com um valor real`);
+        }
+      }
       if (init) declaration.hasValue = true;
       const startsEmpty = !init && !arrayInit && (dims.length === 0 || dims.includes(null));
       if (startsEmpty && !isGlobal) this.declarationOf.set(entry, declaration);
@@ -273,7 +280,19 @@ class Checker {
       return;
     }
     if (!value) this.fail(`A função '${fn.name}' deve devolver um valor do tipo ${expected}`);
-    this.checkValue(value, expected, `o retorno da função '${fn.name}'`);
+    const { atoms, ops } = this.checkValue(value, expected, `o retorno da função '${fn.name}'`);
+    if (expected !== "inteiro" || this.typeOf(value).type !== "real") return;
+
+    // A conversão para inteiro só alcança o primeiro valor da conta: x * 3 vira inteiro(x) * 3
+    const [first, ...rest] = atoms;
+    if (first.assigned) this.failIfCompiled(STEP_INSIDE_EXPRESSION);
+    if (rest.length === 0) return; // o interpretador já converte o valor devolvido
+    const converted: Atom = { expr: { kind: "ToInteger", expr: first.expr }, actual: "inteiro" };
+    const { expr, actual } = this.assemble({ type: expected, atoms: [converted, ...rest], ops });
+    if (actual !== "inteiro") {
+      this.failIfCompiled(`A função '${fn.name}' devolve inteiro: coloque entre parênteses a conta com real`);
+    }
+    if (value.kind === "Binary") value.exec = expr;
   }
 
   private checkCondition(cond: Expr, command: string) {
@@ -298,7 +317,7 @@ class Checker {
     const declaredBefore = new Set<string>();
     for (const { value, body } of cases) {
       if (value) {
-        const found = this.typeOf(value).type;
+        const found = this.withMissedCalls(() => this.typeOf(value).type);
         if (found !== type) this.fail(`Este 'caso' deveria ser do tipo ${type}, mas é do tipo ${found}`);
       }
       this.nested(() => this.checkBlock(body, fn));
@@ -392,7 +411,16 @@ class Checker {
         `A inicialização da matriz '${name}' deve possuir ${quantity(rowCount, "linha")}, mas possui ${rows.length}`
       );
     }
-    rows.forEach((row, i) => checkItems(row, columnCount, `da linha ${i} da matriz '${name}'`));
+    this.withMissedCalls(() =>
+      rows.forEach((row, i) => checkItems(row, columnCount, `da linha ${i} da matriz '${name}'`))
+    );
+  }
+
+  private withMissedCalls<T>(body: () => T): T {
+    this.callsAreMissed = true;
+    const result = body();
+    this.callsAreMissed = false;
+    return result;
   }
 
   // ── Variáveis ───────────────────────────────────────────────────────
@@ -486,7 +514,7 @@ class Checker {
         return single("caracter");
       case "BoolLit":
         return single("logico");
-      case "CharCode":
+      case "ToInteger":
         return single("inteiro");
       case "Var": {
         const declaration = this.findForReading(expr);
@@ -527,6 +555,9 @@ class Checker {
     }
     if (declaration.what !== "uma função") this.fail(`'${name}' é uma variável e não pode ser chamada como função`);
 
+    if (this.callsAreMissed && !this.called.has(name)) {
+      this.failIfCompiled(`Guarde o valor de '${name}' numa variável: o Portugol Studio não aceita a chamada direto aqui`);
+    }
     const expected = fn.params.length;
     if (args.length !== expected) {
       this.fail(`A função '${name}' espera ${quantity(expected, "parâmetro")}, mas recebeu ${args.length}`);
@@ -619,7 +650,7 @@ class Checker {
     if (types.some((type) => type === "logico" || type === "cadeia")) {
       this.failIfCompiled(op === "+" ? "Não é possível somar valores do tipo logico" : MIXED_COMPARISON);
     }
-    const number = ({ expr, actual }: Atom): Expr => (actual === "caracter" ? { kind: "CharCode", expr } : expr);
+    const number = ({ expr, actual }: Atom): Expr => (actual === "caracter" ? { kind: "ToInteger", expr } : expr);
     const actual = PRECEDENCE[op] <= PRECEDENCE["<"] ? "logico" : types.includes("real") ? "real" : "inteiro";
     return binary(actual, number(left), number(right));
   }
@@ -717,10 +748,18 @@ function declaredNames(block: Block, deep: boolean): Set<string> {
   return names;
 }
 
-/** Nomes de todas as funções chamadas em algum lugar do programa. */
+/** Nomes das funções chamadas no programa, menos onde o Portugol Studio não percebe a chamada. */
 function collectCalls(node: unknown, called: Set<string>) {
   if (typeof node !== "object" || node === null) return;
-  if ("kind" in node && node.kind === "Call" && "name" in node) called.add(String(node.name));
+  if ("kind" in node) {
+    if (node.kind === "Call" && "name" in node) called.add(String(node.name));
+    if (node.kind === "Matriz") return;
+    if (node.kind === "Switch") {
+      const { expr, cases } = node as Extract<Stmt, { kind: "Switch" }>;
+      collectCalls([expr, ...cases.map(({ body }) => body)], called);
+      return;
+    }
+  }
   for (const child of Object.values(node)) collectCalls(child, called);
 }
 

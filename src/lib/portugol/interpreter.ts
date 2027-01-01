@@ -21,6 +21,7 @@ import {
   display,
   equals,
   RuntimeError,
+  toInteger,
   toNumber,
   type PortugolArray,
   type PortugolValue,
@@ -366,8 +367,8 @@ class Interpreter {
         return applyUnary(expr.op, this.evalExpr(expr.expr, scope));
       case "Binary":
         return expr.exec ? this.evalExpr(expr.exec, scope) : this.evalBinary(expr, scope);
-      case "CharCode":
-        return String(this.evalExpr(expr.expr, scope)).charCodeAt(0);
+      case "ToInteger":
+        return toInteger(this.evalExpr(expr.expr, scope));
       case "AssignExpr":
         return this.setAt(expr.target, this.evalExpr(expr.value, scope), scope);
       case "Call": {

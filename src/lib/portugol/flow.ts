@@ -1,7 +1,7 @@
 import { testsCasesInOrder } from "./ast";
 import { Real } from "./real";
 import type { Block, Expr, FuncDecl, LValue, Stmt } from "./ast";
-import { applyBinary, applyUnary, RuntimeError, type PortugolValue } from "./values";
+import { applyBinary, applyUnary, RuntimeError, toInteger, type PortugolValue } from "./values";
 
 /**
  * O Portugol Studio traduz o programa para Java, e o compilador Java recusa o que não consegue garantir:
@@ -52,7 +52,7 @@ export function checkFlow<T extends object>(
         return;
       }
       case "Unary":
-      case "CharCode":
+      case "ToInteger":
         read(expr.expr);
         return;
       case "Binary": {
@@ -250,8 +250,10 @@ function constantValue(expr: Expr): PortugolValue | undefined {
     case "CharLit":
     case "BoolLit":
       return expr.value;
-    case "CharCode":
-      return expr.expr.kind === "CharLit" ? expr.expr.value.charCodeAt(0) : undefined;
+    case "ToInteger": {
+      const value = constantValue(expr.expr);
+      return value === undefined ? undefined : toInteger(value);
+    }
     case "Unary": {
       const value = constantValue(expr.expr);
       return value === undefined ? undefined : applyUnary(expr.op, value);

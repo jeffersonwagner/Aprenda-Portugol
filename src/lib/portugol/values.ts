@@ -36,6 +36,11 @@ export function convert(value: PortugolValue, type: PortugolType | null): Portug
   return value;
 }
 
+/** Código de um caracter ou parte inteira de um real. */
+export function toInteger(value: PortugolValue): PortugolValue {
+  return typeof value === "string" ? value.charCodeAt(0) : convert(value, "inteiro");
+}
+
 /** Como `escreva` mostra um valor. */
 export function display(value: PortugolValue): string {
   if (value === null) return "";

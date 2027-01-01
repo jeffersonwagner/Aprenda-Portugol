@@ -98,8 +98,8 @@ export type Expr =
     }
   /** Atribuição no meio de uma expressão, como em v[i++] ou f(x = 2). Vale o novo valor. */
   | { kind: "AssignExpr"; target: LValue; value: Expr }
-  /** Código numérico de um caracter, que entra no lugar dele em contas e comparações de ordem. */
-  | { kind: "CharCode"; expr: Expr }
+  /** Conversão feita no meio de uma conta: um caracter vira seu código e um real perde as casas decimais. */
+  | { kind: "ToInteger"; expr: Expr }
   | { kind: "Call"; name: string; args: Expr[] };
 
 /** O tipo inteiro tem 32 bits, com sinal. */

@@ -93,7 +93,7 @@ describe("conversão entre inteiro e real", () => {
   it("vale para parâmetros e retornos de função", () => {
     expect(
       saida(
-        'programa {\nfuncao real f(real x) { retorne x }\nfuncao real h() { retorne 3 }\nfuncao inteiro t(inteiro x) { retorne x + 0.5 }\nfuncao inicio() { escreva(f(4), " ", h(), " ", f(2) / 4, " ", t(2.7)) }\n}'
+        'programa {\nfuncao real f(real x) { retorne x }\nfuncao real h() { retorne 3 }\nfuncao inteiro t(inteiro x) { retorne (x + 0.5) }\nfuncao inicio() { escreva(f(4), " ", h(), " ", f(2) / 4, " ", t(2.7)) }\n}'
       )
     ).toBe("4.0 3.0 0.5 2");
   });
