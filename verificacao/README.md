@@ -63,9 +63,31 @@ Os conjuntos de `sondas-3` em diante foram escritos para procurar diferenças e
 depois guiaram as correções. Por isso, o número alto em `8d45c14` não representa
 programas comuns, e o zero em `8bc2794` não é uma medida independente.
 
-Depois de prontos os operadores bit a bit, 500 programas aleatórios, que os misturam
-com as outras contas e comandos, também deram o mesmo resultado nos dois. Eles não
-ficam guardados aqui.
+### Programas aleatórios
+
+O conjunto `aleatorios-bits` tem 500 programas gerados por
+[`gerar-aleatorios.mjs`](gerar-aleatorios.mjs), que mistura os operadores bit a bit com
+contas, comparações, atribuições, `se`, `escolha`, vetores, textos e funções. São 100
+programas para cada semente: 11, 62, 93, 124 e 155.
+
+| Resultado | Programas |
+|---|---|
+| Mesma saída, caractere por caractere | 356 |
+| Recusados pelos dois | 144 |
+| Diferentes | 0 |
+
+Dos 356, 4 param nos dois com erro durante a execução, como divisão por zero. Os
+recusados são esperados: o gerador cria de propósito algumas expressões inválidas, como
+`a & 1 == 0`.
+
+Estes programas foram gerados depois que os operadores ficaram prontos e não guiaram
+nenhuma correção. Mesmo assim, cobrem só as construções que o gerador conhece.
+
+```bash
+node verificacao/gerar-aleatorios.mjs            # gera os mesmos 500 programas
+./verificacao/oficial.sh aleatorios-bits         # opcional: saídas do Portugol Studio (uns 4 minutos)
+node verificacao/comparar.mjs aleatorios-bits    # compara com o app
+```
 
 Não resta diferença conhecida nestes conjuntos. As que o app ainda tem estão em
 [Limites](#limites).
@@ -111,7 +133,7 @@ Precisa de git, Java (JDK) e Maven. Foi testado no Linux com Java 21.
 
 ```bash
 ./verificacao/preparar.sh   # baixa e compila o Portugol Studio, copia os exemplos
-./verificacao/oficial.sh    # roda todos os programas (cerca de 5 minutos)
+./verificacao/oficial.sh    # roda todos os programas (cerca de 10 minutos)
 ```
 
 Algumas mensagens de erro do Portugol Studio trazem um valor de exemplo
@@ -125,6 +147,7 @@ sorteado, então o texto delas muda a cada execução.
 - `resultados/`: uma linha por programa, com a saída do núcleo oficial (`saida`),
   as entradas lidas (`lidos`) e os erros de compilação (`erros`).
 - `Lote.java`: roda uma pasta de programas no núcleo oficial.
+- `gerar-aleatorios.mjs`: gera os programas de `aleatorios-bits`.
 - `comparar.mjs`: roda os mesmos programas no app e compara.
 
 ## Limites

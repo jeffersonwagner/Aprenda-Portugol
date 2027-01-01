@@ -49,10 +49,43 @@ sem afetar XP, sequência e tentativas das lições:
 
 ## Identidade visual
 
-O curso é um mural de azulejos: cada lição concluída assenta uma peça, e cada
-unidade tem um desenho ligado ao seu assunto, como o losango da condição em
-Decisões e as peças uma dentro da outra em Recursão. Os desenhos ficam em
-`src/data/mural.ts`, e as cores e letras, em `src/index.css`.
+O app usa mecânicas de gamificação conhecidas, como lições curtas, pontos e
+sequência de dias, com uma identidade própria, baseada em azulejos.
+
+**Por que azulejos.** O Portugol é uma linguagem de programação com comandos em
+português. O azulejo é um símbolo visual associado a Portugal e presente também
+na arquitetura do Brasil, e por isso representa o idioma que dá nome à
+linguagem. Um painel de azulejos ainda se forma como um curso: peça por peça, a
+partir de unidades simples. Os desenhos são geométricos e originais, e não
+reproduções de azulejos históricos.
+
+**O que isso muda no uso:**
+
+- **Mural:** o curso é um painel de 34 azulejos, um por lição. Cada lição
+  concluída assenta a sua peça, e o painel mostra o que foi feito, qual é a
+  próxima lição e o que falta.
+- **Um desenho por unidade**, ligado ao assunto: o losango da condição em
+  Decisões, arcos em Repetições, barras lado a lado em Vetores, linhas e colunas
+  em Matrizes, peças uma dentro da outra em Recursão.
+- **Faixa da lição:** uma fileira de azulejos se completa a cada exercício e
+  mostra acertos e erros.
+- **Comentário junto da resposta:** a explicação aparece ao lado do exercício.
+- **Telas largas:** no computador, o mural e a lista de lições ficam lado a lado.
+
+**Legibilidade e acessibilidade:**
+
+- A paleta tem azul-cobalto, branco, amarelo para destaques e cor de tijolo para
+  erros. Acerto é azul e erro é cor de tijolo, sem o par verde e vermelho, e um
+  texto sempre diz se a resposta está certa.
+- Os textos usam a fonte Gabarito, e os códigos, a Spline Sans Mono, de largura
+  fixa.
+- Há foco visível no teclado, nomes para leitores de tela e menos movimento para
+  quem pede isso no aparelho. Uma auditoria automática com o axe-core 4.14.1,
+  pelas regras WCAG 2.2 A e AA, não encontrou violações em 19 telas, cada uma nos
+  tamanhos de celular e de computador. Ela não substitui um teste com pessoas com
+  deficiência, que não foi feito.
+
+Os desenhos ficam em `src/data/mural.ts`, e as cores e fontes, em `src/index.css`.
 
 ## Sons e animações
 
@@ -68,6 +101,27 @@ desafios de código resolvidos, dias seguidos, XP e flashcards estudados. Ao gan
 avisa no fim da lição ou no próprio flashcard. Elas não são salvas à parte: saem
 do progresso, então quem já usava o app recebe as que já tinha alcançado, em
 qualquer aparelho com a mesma conta. Ficam em `src/data/achievements.ts`.
+
+## Verificação do interpretador
+
+O interpretador do app é comparado com o núcleo oficial do Portugol Studio: os dois
+rodam os mesmos programas, com as mesmas entradas.
+
+| Programas | Quantidade | Mesma saída | Recusados pelos dois | Diferentes |
+|---|---|---|---|---|
+| Exemplos, exercícios do app e testes escritos à mão | 1.602 | 945 | 657 | 0 |
+| Aleatórios, com foco nos operadores bit a bit | 500 | 356 | 144 | 0 |
+
+Boa parte dos 1.602 foi escrita para procurar diferenças e guiou as correções do
+interpretador. Os 500 aleatórios foram gerados depois, com sementes fixas, e não
+guiaram nenhuma correção. Para repetir a comparação deles, depois de `npm install`:
+
+```bash
+node verificacao/comparar.mjs aleatorios-bits
+```
+
+O gerador, as sementes, os limites conhecidos e como rodar de novo o Portugol Studio
+estão em [`verificacao/README.md`](verificacao/README.md).
 
 ## Conta e progresso na nuvem
 
