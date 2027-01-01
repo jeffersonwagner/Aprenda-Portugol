@@ -1,0 +1,18 @@
+{"lidos":["472"],"nome":"rec-4-1","saida":"13","erros":[]}
+{"lidos":[],"erroExecucao":"Foi efetuada uma divisão por zero.","nome":"rec-2-3-errada-3","saida":"","erros":[]}
+{"lidos":[],"erroExecucao":"Ocorreu um estouro de pilha de memória no programa.\nIsto significa que existe alguma função do programa que está sendo chamada de forma recursiva sem uma condição de parada.\n\nO código abaixo, por exemplo, gera um estouro de pilha, pois a função \"teste\" chama ela mesma para sempre:\n\nprograma\n{\n    inteiro contador = 0\n\n    funcao inicio()\n    {\n        teste()\n    }\n\n    funcao teste()\n    {\n        contador = contador + 1\n\n        escreva(\"Teste \" + contador + \"\\n\")\n\n        teste()\n    }\n}\n\nNeste exemplo, o problema pode ser resolvido criando uma condição que impeça a função \"teste\" de ser chamada para sempre: \n\nprograma\n{\n    inteiro contador = 0\n\n    funcao inicio()\n    {\n        teste()\n    }\n\n    funcao teste()\n    {\n        contador = contador + 1\n\n        escreva(\"Teste \" + contador + \"\\n\")\n\n        se (contador < 100)\n        {\n            teste()\n        }\n    }\n}\n","nome":"rec-3-3-errada-1","saida":"","erros":[]}
+{"lidos":[],"erroExecucao":"Ocorreu um estouro de pilha de memória no programa.\nIsto significa que existe alguma função do programa que está sendo chamada de forma recursiva sem uma condição de parada.\n\nO código abaixo, por exemplo, gera um estouro de pilha, pois a função \"teste\" chama ela mesma para sempre:\n\nprograma\n{\n    inteiro contador = 0\n\n    funcao inicio()\n    {\n        teste()\n    }\n\n    funcao teste()\n    {\n        contador = contador + 1\n\n        escreva(\"Teste \" + contador + \"\\n\")\n\n        teste()\n    }\n}\n\nNeste exemplo, o problema pode ser resolvido criando uma condição que impeça a função \"teste\" de ser chamada para sempre: \n\nprograma\n{\n    inteiro contador = 0\n\n    funcao inicio()\n    {\n        teste()\n    }\n\n    funcao teste()\n    {\n        contador = contador + 1\n\n        escreva(\"Teste \" + contador + \"\\n\")\n\n        se (contador < 100)\n        {\n            teste()\n        }\n    }\n}\n","nome":"rec-3-3-errada-3","saida":"","erros":[]}
+{"lidos":[],"nome":"rec-1-2","saida":"3 2 1 ","erros":[]}
+{"lidos":[],"nome":"rec-1-5-certa","saida":"1 2 3 4 5 ","erros":[]}
+{"lidos":[],"nome":"rec-2-1","saida":"24","erros":[]}
+{"lidos":[],"nome":"rec-2-2","saida":"24","erros":[]}
+{"lidos":[],"nome":"rec-2-3-certa","saida":"15","erros":[]}
+{"lidos":[],"nome":"rec-2-3-errada-0","saida":"0","erros":[]}
+{"lidos":[],"nome":"rec-2-3-errada-1","saida":"3","erros":[]}
+{"lidos":[],"nome":"rec-2-4","saida":"1 32","erros":[]}
+{"lidos":[],"nome":"rec-2-5","saida":"6 3","erros":[]}
+{"lidos":[],"nome":"rec-3-1","saida":"1 2 3 ","erros":[]}
+{"lidos":[],"nome":"rec-3-2","saida":"3 2 1 1 2 3 ","erros":[]}
+{"lidos":[],"nome":"rec-3-3-certa","saida":"8","erros":[]}
+{"lidos":[],"nome":"rec-3-3-errada-2","saida":"11","erros":[]}
+{"lidos":[],"nome":"rec-3-4","saida":"4","erros":[]}

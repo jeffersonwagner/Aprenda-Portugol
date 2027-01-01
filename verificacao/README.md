@@ -48,6 +48,7 @@ Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 | `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 22 | 0 |
 | `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
 | `unidade-textos` | 26 | Trechos da unidade Textos, com as alternativas certas e as erradas | 19 | 0 |
+| `unidade-recursao` | 18 | Trechos da unidade Recursão, com as alternativas certas e as erradas | 0 | 0 |
 
 Aqui, "sem diferença" é mostrar a mesma saída ou recusar o programa junto com o
 Portugol Studio. O texto das mensagens de erro não é comparado.
@@ -120,6 +121,12 @@ sorteado, então o texto delas muda a cada execução.
   formas diferentes. Num teste com valores variados, isso aconteceu em cerca de 6%
   das contas, mas não na raiz quadrada. `arredondar` esconde a diferença.
 - `aguarde` não faz o app esperar; o tempo só é somado a `tempo_decorrido`.
+- Uma função recursiva aguenta menos chamadas encadeadas no app: cerca de 900 no
+  Chromium, contra mais de 5.000 no Portugol Studio. Depois disso, o app para com
+  estouro de pilha, mesmo que a função tenha caso base.
+- Na unidade Recursão, quatro trechos sem fim escrevem na tela e ficam fora da
+  comparação, porque cada programa para numa profundidade diferente. Os dois param
+  com estouro de pilha.
 - Cada programa roda com um só conjunto de entradas.
 - `programas/flashcards` e `programas/desafios` são cópias. Se o conteúdo do app
   mudar, elas precisam ser atualizadas.
