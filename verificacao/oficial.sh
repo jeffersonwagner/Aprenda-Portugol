@@ -18,8 +18,8 @@ for conjunto in "$@"; do
   espera=()
   for i in $(seq 0 $((PROCESSOS - 1))); do
     mkdir -p "$CACHE/tmp/$i"
-    # JAVA_TOOL_OPTIONS faria o javac escrever as opções da máquina nos resultados.
-    env -u JAVA_TOOL_OPTIONS java -Djava.io.tmpdir="$CACHE/tmp/$i" -Xmx400m -cp "$CP" \
+    # Essas variáveis fariam o javac escrever opções da máquina nos resultados.
+    env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java -Djava.io.tmpdir="$CACHE/tmp/$i" -Xmx400m -cp "$CP" \
       Lote "programas/$conjunto" "$partes/$i" "$i" "$PROCESSOS" > "$partes/$i.log" 2>&1 &
     espera+=($!)
   done

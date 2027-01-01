@@ -30,16 +30,39 @@ resolvidas, e não é uma medida independente de fidelidade.
 
 Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 
-| Conjunto | Programas | O que testa | Diferenças em `8d45c14` |
-|---|---|---|---|
-| `licoes` | 33 | Códigos que aparecem nos exercícios | 0 |
-| `referencia` | 21 | Parâmetros com `&` | 0 |
-| `sondas-1` | 205 | Reais, vetores, globais, `limpa`, `pare` e outros | 23 |
-| `sondas-2` | 82 | Combinações das correções, como constantes e conversões | 7 |
+| Conjunto | Programas | O que testa | Diferenças em `8d45c14` | Diferenças em `ee66e97` |
+|---|---|---|---|---|
+| `licoes` | 33 | Códigos que aparecem nos exercícios | 0 | 0 |
+| `referencia` | 21 | Parâmetros com `&` | 0 | 0 |
+| `sondas-1` | 205 | Reais, vetores, globais, `limpa`, `pare` e outros | 23 | 0 |
+| `sondas-2` | 82 | Combinações das correções, como constantes e conversões | 7 | 0 |
+| `sondas-3` | 280 | Tipos, inteiros de 32 bits, variável sem valor, `escolha`, tamanho de vetor | 167 | 0 |
+| `sondas-4` | 264 | Caminhos sem valor ou sem `retorne`, cadeias, caracteres, `&`, operadores compostos | 119 | 4 |
+| `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
 
-As principais diferenças que restam estão na etapa 5 do
-[roadmap](../ROADMAP.md). `comparar.mjs` lista todas as que estes programas
-encontram.
+Aqui, "sem diferença" é mostrar a mesma saída ou recusar o programa junto com o
+Portugol Studio. O texto das mensagens de erro não é comparado.
+
+Os conjuntos `sondas-3` a `sondas-5` foram escritos para procurar diferenças e
+depois guiaram as correções. Por isso, o número alto em `8d45c14` não representa
+programas comuns, e o zero em `ee66e97` não é uma medida independente.
+
+As quatro diferenças que restam são os operadores bit a bit (`&`, `|`, `^`, `~`,
+`<<`, `>>`) e os números em hexadecimal (`0xFF`), que o app não tem. Com as
+bibliotecas, estão na etapa 5 do [roadmap](../ROADMAP.md).
+
+### Comportamentos do Portugol Studio que surpreendem
+
+O app repete estes casos de propósito, para dar o mesmo resultado:
+
+- `x *= 1 + 1` calcula `x * 1 + 1`. Para multiplicar por 2, use `x *= (1 + 1)`.
+- `a - 1 + "x"` é recusado; `(a - 1) + "x"` funciona.
+- `escreva('a' + 'b')` mostra `195`, a soma dos códigos dos caracteres.
+- `"b: " + verdadeiro` resulta em `b: true`.
+- `'\n'` é só uma barra invertida. Para pular linha, use `"\n"`.
+- `inteiro v[5 - 2]` é recusado, mas `inteiro v[5 + 2]` funciona.
+- Uma variável passada por `&` é uma só para todas as chamadas da função, o que
+  muda o resultado em funções recursivas.
 
 ## Repetir a comparação
 
@@ -61,7 +84,7 @@ Precisa de git, Java (JDK) e Maven. Foi testado no Linux com Java 21.
 
 ```bash
 ./verificacao/preparar.sh   # baixa e compila o Portugol Studio, copia os exemplos
-./verificacao/oficial.sh    # roda todos os programas (cerca de 2 minutos)
+./verificacao/oficial.sh    # roda todos os programas (cerca de 5 minutos)
 ```
 
 Algumas mensagens de erro do Portugol Studio trazem um valor de exemplo

@@ -66,12 +66,13 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 ## 5. Interpretador mais fiel ao Portugol Studio
 
 - [ ] Bibliotecas `Util`, `Texto` e `Matematica` (`inclua biblioteca`)
-- [ ] Recusar o que o Portugol Studio recusa: variável não inicializada, `%` com
+- [ ] Operadores bit a bit e números em hexadecimal (`0xFF`)
+- [x] Recusar o que o Portugol Studio recusa: variável não inicializada, `%` com
       `real`, `escolha` com tipos além de `inteiro` e `caracter`, tamanho de
-      vetor vindo de variável
-- [ ] Aceitar o que ele aceita: `+x`, `.5` e `5.`, bloco entre chaves dentro de
-      `caso`, vetor declarado sem tamanho
-- [ ] Limite de 32 bits do tipo `inteiro`
+      vetor vindo de variável, mistura de tipos, função sem `retorne` garantido
+- [x] Aceitar o que ele aceita: `+x`, `.5` e `5.`, bloco entre chaves dentro de
+      `caso`, vetor declarado sem tamanho, `+=`, `++x`, `leia(a, b)`
+- [x] Limite de 32 bits do tipo `inteiro`
 
 ## 6. Conteúdo e experiência
 

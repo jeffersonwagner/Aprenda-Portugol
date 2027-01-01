@@ -1,0 +1,7 @@
+programa
+{
+  funcao inicio()
+  {
+    escreva(6 & 3, " ", 6 | 3, " ", 6 ^ 3)
+  }
+}
