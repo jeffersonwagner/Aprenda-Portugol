@@ -12,6 +12,7 @@ import type {
   VarDecl,
   VarDeclEntry,
 } from "./ast";
+import { checkFlow } from "./flow";
 import { group, PRECEDENCE } from "./grouping";
 
 /** Erro que o Portugol Studio aponta antes de executar o programa. */
@@ -29,6 +30,8 @@ interface Declaration {
   isConst: boolean;
   /** Valor de uma constante simples, que pode dar o tamanho de um vetor. */
   constValue: Expr | null;
+  /** Já recebeu valor em algum ponto anterior do código, mesmo que por um caminho que pode não executar. */
+  hasValue: boolean;
   /** Onde a variável nasce no código; null para funções. */
   node: VarDeclEntry | Param | null;
 }
@@ -96,6 +99,8 @@ class Checker {
   private functions: Map<string, FuncDecl>;
   private called = new Set<string>();
   private scope = new Names();
+  /** Liga cada uso de variável à sua declaração, para a análise de fluxo. */
+  private declarationOf = new Map<object, Declaration>();
   private line = 0;
   /** O Portugol Studio só compila as funções chamadas em algum lugar; as outras escapam de parte das regras. */
   private compiled = true;
@@ -111,7 +116,7 @@ class Checker {
     for (const fn of functions) {
       this.scope.declare(
         fn.name,
-        { what: "uma função", type: fn.returnType ?? "vazio", dims: 0, isConst: false, constValue: null, node: null },
+        { what: "uma função", type: fn.returnType ?? "vazio", dims: 0, isConst: false, constValue: null, hasValue: true, node: null },
         fn.line
       );
     }
@@ -124,17 +129,28 @@ class Checker {
     }
     for (const decl of globals) this.checkVarDecl(decl, true);
     for (const fn of functions) this.checkFunction(fn);
+    for (const fn of functions) {
+      if (!this.isCompiled(fn)) continue;
+      checkFlow(fn, this.declarationOf, (message, line) => {
+        this.line = line;
+        this.fail(message);
+      });
+    }
+  }
+
+  private isCompiled({ name }: FuncDecl): boolean {
+    return name === "inicio" || this.called.has(name);
   }
 
   private checkFunction(fn: FuncDecl) {
-    this.compiled = fn.name === "inicio" || this.called.has(fn.name);
+    this.compiled = this.isCompiled(fn);
     this.line = fn.line;
     this.nested(() => {
       for (const param of fn.params) {
         const { type, dims } = param;
         this.scope.declare(
           param.name,
-          { what: "um parâmetro", type, dims, isConst: false, constValue: null, node: param },
+          { what: "um parâmetro", type, dims, isConst: false, constValue: null, hasValue: true, node: param },
           fn.line
         );
       }
@@ -170,23 +186,24 @@ class Checker {
       const { name, dims, init, arrayInit, line } = entry;
       this.line = line;
       const sizes = dims.map((dim) => (dim === null ? null : this.arraySize(name, dim)));
-      if (init) this.checkValue(init, stmt.varType, `a variável '${name}'`);
       if (arrayInit) this.checkArrayInit(name, arrayInit, stmt.varType, sizes);
       if (isGlobal && dims.includes(null) && !arrayInit) {
         this.fail(`Informe o tamanho de '${name}' ou inicialize com valores entre chaves`);
       }
-      this.scope.declare(
-        name,
-        {
-          what: "uma variável",
-          type: stmt.varType,
-          dims: dims.length,
-          isConst: stmt.isConst,
-          constValue: stmt.isConst ? init : null,
-          node: entry,
-        },
-        line
-      );
+      const declaration: Declaration = {
+        what: "uma variável",
+        type: stmt.varType,
+        dims: dims.length,
+        isConst: stmt.isConst,
+        constValue: stmt.isConst ? init : null,
+        hasValue: dims.length > 0,
+        node: entry,
+      };
+      this.scope.declare(name, declaration, line);
+      if (init) this.checkValue(init, stmt.varType, `a variável '${name}'`);
+      if (init) declaration.hasValue = true;
+      const startsEmpty = !init && !arrayInit && (dims.length === 0 || dims.includes(null));
+      if (startsEmpty && !isGlobal) this.declarationOf.set(entry, declaration);
     }
   }
 
@@ -210,6 +227,7 @@ class Checker {
           const declaration = this.checkTarget(target);
           // O Portugol Studio permite leia() em elemento de vetor constante
           if (target.indices.length === 0) this.checkNotConst(target, declaration);
+          declaration.hasValue = true;
         }
         return;
       case "Escreva":
@@ -386,6 +404,15 @@ class Checker {
     return declaration;
   }
 
+  private findForReading(expr: Extract<Expr, { kind: "Var" }>): Declaration {
+    const declaration = this.find(expr.name);
+    if (!declaration.hasValue) {
+      this.fail(`A variável '${expr.name}' não foi inicializada: dê um valor a ela antes de usá-la`);
+    }
+    this.declarationOf.set(expr, declaration);
+    return declaration;
+  }
+
   /** Confere se o nome é usado com a quantidade certa de índices, todos inteiros. */
   private checkIndices(name: string, indices: Expr[], { dims }: Declaration) {
     if (indices.length !== dims) {
@@ -403,6 +430,7 @@ class Checker {
   private checkTarget(target: LValue): Declaration {
     const declaration = this.find(target.name);
     this.checkIndices(target.name, target.indices, declaration);
+    this.declarationOf.set(target, declaration);
     return declaration;
   }
 
@@ -413,7 +441,9 @@ class Checker {
   private checkAssign(target: LValue, value: Expr): Typed {
     const declaration = this.checkTarget(target);
     this.checkNotConst(target, declaration);
-    return this.checkValue(value, declaration.type, `'${target.name}'`);
+    const typed = this.checkValue(value, declaration.type, `'${target.name}'`);
+    declaration.hasValue = true;
+    return typed;
   }
 
   // ── Tipos das expressões ────────────────────────────────────────────
@@ -459,7 +489,7 @@ class Checker {
       case "CharCode":
         return single("inteiro");
       case "Var": {
-        const declaration = this.find(expr.name);
+        const declaration = this.findForReading(expr);
         this.checkIndices(expr.name, expr.indices, declaration);
         return single(declaration.type);
       }
@@ -508,7 +538,7 @@ class Checker {
   private checkArgument(fn: FuncDecl, param: Param, arg: Expr) {
     const what = `O parâmetro '${param.name}' da função '${fn.name}'`;
     const shape = ["um valor", "um vetor", "uma matriz"];
-    const variable = arg.kind === "Var" && arg.indices.length === 0 ? this.find(arg.name) : null;
+    const variable = arg.kind === "Var" && arg.indices.length === 0 ? this.findForReading(arg) : null;
     const byReference = param.byRef && param.dims === 0;
     if (byReference && (!variable || variable.isConst)) {
       this.fail(
