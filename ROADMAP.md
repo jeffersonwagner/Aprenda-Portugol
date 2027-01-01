@@ -82,4 +82,4 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 - [x] Conquistas
 - [x] Conquistas por sequência de dias
 - [x] Sons e animações de acerto e erro
-- [ ] Login com Google
+- [ ] Login com Google (adiado)
