@@ -54,8 +54,9 @@ export function toNumber(value: PortugolValue): number {
   throw new RuntimeError(`Valor '${display(value)}' não é um número`);
 }
 
-export function applyUnary(op: "-" | "nao", value: PortugolValue): PortugolValue {
+export function applyUnary(op: "-" | "nao" | "~", value: PortugolValue): PortugolValue {
   if (op === "nao") return !value;
+  if (op === "~") return ~toNumber(value);
   return value instanceof Real ? new Real(-value.value) : -toNumber(value) | 0;
 }
 
@@ -78,6 +79,16 @@ export function applyBinary(op: string, left: PortugolValue, right: PortugolValu
     case "%":
       if (toNumber(right) === 0) throw new RuntimeError("Divisão por zero (módulo)");
       return arithmetic(left, right, (a, b) => a % b);
+    case "&":
+      return toNumber(left) & toNumber(right);
+    case "|":
+      return toNumber(left) | toNumber(right);
+    case "^":
+      return toNumber(left) ^ toNumber(right);
+    case "<<":
+      return toNumber(left) << toNumber(right);
+    case ">>":
+      return toNumber(left) >> toNumber(right);
     case "==":
       return equals(left, right);
     case "!=":

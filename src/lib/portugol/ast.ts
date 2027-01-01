@@ -94,7 +94,7 @@ export type Expr =
   | { kind: "BoolLit"; value: boolean }
   /** Em Var e Call, `library` é o nome ou apelido de uma biblioteca; o verificador troca pelo nome. */
   | { kind: "Var"; name: string; indices: Expr[]; library?: string }
-  | { kind: "Unary"; op: "-" | "nao"; expr: Expr }
+  | { kind: "Unary"; op: "-" | "nao" | "~"; expr: Expr }
   | {
       kind: "Binary";
       op: string;

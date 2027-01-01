@@ -15,8 +15,8 @@ export class LexError extends Error {}
 /** Sequências aceitas numa cadeia. O Portugol Studio aceita \f, mas não o converte. */
 const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\\f", '"': '"', "\\": "\\" };
 
-const PUNCT_2 = ["==", "!=", "<=", ">=", "++", "--", "->", "+=", "-=", "*=", "/="];
-const PUNCT_1 = "+-*/%=<>(){}[],;:&.".split("");
+const PUNCT_2 = ["==", "!=", "<=", ">=", "<<", ">>", "++", "--", "->", "+=", "-=", "*=", "/="];
+const PUNCT_1 = "+-*/%=<>(){}[],;:&|^~.".split("");
 
 export function tokenize(source: string): Token[] {
   const tokens: Token[] = [];
@@ -99,6 +99,17 @@ export function tokenize(source: string): Token[] {
       }
       i++;
       tokens.push({ type: "char", value, line });
+      continue;
+    }
+
+    // números em hexadecimal: 0xFF, com até 6 dígitos
+    const hex = /^0[xX]([0-9A-Fa-f]+)/.exec(source.slice(i, i + 9));
+    if (hex) {
+      if (hex[1].length > 6) {
+        throw new LexError(`Um número em hexadecimal tem no máximo 6 dígitos depois de 0x (linha ${line})`);
+      }
+      i += hex[0].length;
+      tokens.push({ type: "number", value: hex[0], isReal: false, line });
       continue;
     }
 

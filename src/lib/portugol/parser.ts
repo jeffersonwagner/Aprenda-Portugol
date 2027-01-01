@@ -594,6 +594,10 @@ class Parser {
       this.advance();
       return { kind: "Unary", op: "nao", expr: this.parseUnary() };
     }
+    if (this.at("~")) {
+      this.advance();
+      return { kind: "Unary", op: "~", expr: this.parseUnary() };
+    }
     if (this.at("++") || this.at("--")) {
       const op = this.advance().value;
       const target = this.parseLValue();
@@ -616,7 +620,7 @@ class Parser {
 
     if (t.type === "number") {
       this.advance();
-      return { kind: "NumberLit", value: parseFloat(t.value), isReal: Boolean(t.isReal) };
+      return { kind: "NumberLit", value: Number(t.value), isReal: Boolean(t.isReal) };
     }
     if (t.type === "string") {
       this.advance();

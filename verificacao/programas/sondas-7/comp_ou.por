@@ -1,0 +1,9 @@
+programa
+{
+  funcao inicio()
+  {
+    inteiro a = 4
+    a += 1 | 8
+    escreva(a)
+  }
+}

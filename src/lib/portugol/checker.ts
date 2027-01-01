@@ -14,7 +14,7 @@ import type {
   VarDeclEntry,
 } from "./ast";
 import { checkFlow } from "./flow";
-import { group, PRECEDENCE } from "./grouping";
+import { BITWISE, group, PRECEDENCE } from "./grouping";
 import { LIBRARIES, SORTEIA, type Library, type LibraryFunction, type LibraryParam } from "./libraries";
 import { applyBinary } from "./values";
 
@@ -109,7 +109,7 @@ class Checker {
   private line = 0;
   /** O Portugol Studio só compila as funções chamadas em algum lugar; as outras escapam de parte das regras. */
   private compiled = true;
-  /** Dentro de um `caso` ou de uma matriz entre chaves, onde o Portugol Studio não percebe as chamadas. */
+  /** Dentro de `~`, de um `caso` ou de uma matriz entre chaves, onde o Portugol Studio não percebe as chamadas. */
   private callsAreMissed = false;
   /** Variáveis passadas com & onde a chamada não é percebida: precisam ser passadas também em outro lugar. */
   private missedReferences: { node: VarDeclEntry | Param; name: string; line: number }[] = [];
@@ -338,11 +338,14 @@ class Checker {
       this.failIfCompiled("O comando 'escolha' não aceita ++ ou -- quando um dos casos é uma expressão");
     }
 
+    if (inOrder) this.checkComparable(expr);
+
     const seen = new Set<unknown>();
     const declaredBefore = new Set<string>();
     for (const { value, body } of cases) {
       if (value) {
         const found = this.withMissedCalls(() => this.typeOf(value).type);
+        if (inOrder) this.checkComparable(value);
         if (found !== type) this.fail(`Este 'caso' deveria ser do tipo ${type}, mas é do tipo ${found}`);
       }
       this.nested(() => this.checkBlock(body, fn));
@@ -366,6 +369,12 @@ class Checker {
     }
   }
 
+  /** O `escolha` com expressões vira `valor == caso`, sem parênteses: um &, | ou ^ solto se mistura à comparação. */
+  private checkComparable(expr: Expr) {
+    const loose = looseOperator(expr);
+    if (loose) this.failIfCompiled(`Neste 'escolha', coloque entre parênteses a conta com '${loose}'`);
+  }
+
   // ── Vetores e matrizes ──────────────────────────────────────────────
 
   /** Tamanho de uma dimensão: um inteiro positivo, uma constante ou uma conta só entre eles. */
@@ -379,6 +388,7 @@ class Checker {
         const declaration = this.find(expr.name);
         if (declaration.constValue && declaration.type === "inteiro") return checked(declaration.constValue);
       }
+      if (expr.kind === "Unary" && expr.op === "~") return ~checked(expr.expr);
       if (expr.kind === "Binary") {
         const right = checked(expr.left);
         const left = checked(expr.right);
@@ -388,6 +398,7 @@ class Checker {
       }
       return refuse();
     };
+    if (dim.kind === "Unary") refuse();
     const size = checked(dim);
     if (!(size > 0)) {
       if (dim.kind !== "Binary") refuse();
@@ -547,6 +558,12 @@ class Checker {
         return { type, atoms: [{ expr, actual: type, assigned }], ops: [] };
       }
       case "Unary": {
+        if (expr.op === "~") {
+          const { type } = this.withMissedCalls(() => this.typeOf(expr.expr));
+          if (type !== "inteiro") this.fail(`'~' espera um inteiro, mas recebeu ${type}`);
+          if (expr.expr.kind === "AssignExpr") this.failIfCompiled(STEP_INSIDE_EXPRESSION);
+          return single(type);
+        }
         const { type, actual } = this.typeOf(expr.expr);
         if (expr.op === "nao" ? type !== "logico" : !isNumeric(type)) {
           const operation = expr.op === "nao" ? "'nao' espera um logico" : "O sinal de menos espera inteiro ou real";
@@ -730,6 +747,10 @@ class Checker {
     if (types.some((type) => type === "logico" || type === "cadeia")) {
       this.failIfCompiled(op === "+" ? "Não é possível somar valores do tipo logico" : MIXED_COMPARISON);
     }
+    if (BITWISE.includes(op)) {
+      if (types.includes("real")) this.failIfCompiled(`Coloque entre parênteses a conta com '${op}', que só funciona entre inteiros`);
+      return binary("inteiro");
+    }
     const number = ({ expr, actual }: Atom): Expr => (actual === "caracter" ? { kind: "ToInteger", expr } : expr);
     const actual = PRECEDENCE[op] <= PRECEDENCE["<"] ? "logico" : types.includes("real") ? "real" : "inteiro";
     return binary(actual, number(left), number(right));
@@ -753,6 +774,11 @@ function resultType(op: string, left: PortugolType, right: PortugolType): Portug
       if (left === "logico" && right === "logico") return "logico";
       break;
     case "%":
+    case "&":
+    case "|":
+    case "^":
+    case "<<":
+    case ">>":
       return left === "inteiro" && right === "inteiro" ? "inteiro" : null;
     case "e":
     case "ou":
@@ -778,14 +804,22 @@ const ACTIONS: Record<string, string> = {
   "%": "calcular o resto da divisão entre",
   e: "usar 'e' entre",
   ou: "usar 'ou' entre",
+  ...Object.fromEntries(BITWISE.map((op) => [op, `usar '${op}' entre`])),
 };
 
 function mismatch(op: string, left: PortugolType, right: PortugolType): string {
   const hint =
-    op === "%" && isNumeric(left) && isNumeric(right)
-      ? ": o % só funciona entre inteiros"
+    resultType(op, "real", "real") === null && isNumeric(left) && isNumeric(right)
+      ? `: o ${op} só funciona entre inteiros`
       : ". Se a expressão mistura operadores, separe as partes com parênteses";
   return `Tipos incompatíveis: não é possível ${ACTIONS[op] ?? "comparar"} ${left} e ${right}${hint}`;
+}
+
+/** Primeiro operador fora de parênteses que é calculado depois de uma comparação. */
+function looseOperator(expr: Expr): string | null {
+  if (expr.kind !== "Binary" || expr.parens) return null;
+  if (PRECEDENCE[expr.op] < PRECEDENCE["=="]) return expr.op;
+  return looseOperator(expr.left) ?? looseOperator(expr.right);
 }
 
 /** Há um `retorne` em todos os caminhos? Laços não contam, porque podem não executar. */
@@ -832,6 +866,7 @@ function declaredNames(block: Block, deep: boolean): Set<string> {
 function collectCalls(node: unknown, called: Set<string>) {
   if (typeof node !== "object" || node === null) return;
   if ("kind" in node) {
+    if (node.kind === "Unary" && "op" in node && node.op === "~") return;
     if (node.kind === "Call" && "name" in node && !("library" in node)) called.add(String(node.name));
     if (node.kind === "Matriz") return;
     if (node.kind === "Switch") {

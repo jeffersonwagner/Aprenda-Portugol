@@ -1,9 +1,13 @@
 /** Ordem em que as operações são feitas: número maior, primeiro. */
 export const PRECEDENCE: Record<string, number> = {
-  "*": 6, "/": 6, "%": 6,
-  "+": 5, "-": 5,
-  "<": 4, "<=": 4, ">": 4, ">=": 4,
-  "==": 3, "!=": 3,
+  "*": 10, "/": 10, "%": 10,
+  "+": 9, "-": 9,
+  "<<": 8, ">>": 8,
+  "<": 7, "<=": 7, ">": 7, ">=": 7,
+  "==": 6, "!=": 6,
+  "&": 5,
+  "^": 4,
+  "|": 3,
   e: 2,
   ou: 1,
 };
@@ -13,8 +17,11 @@ export const PRECEDENCE: Record<string, number> = {
  * então `a - 1 + "x"` é conferido como `a - (1 + "x")` e recusado, embora a conta siga a ordem comum.
  */
 export const TYPE_PRECEDENCE: Record<string, number> = Object.fromEntries(
-  ["ou", "e", ">=", "<=", "<", ">", "!=", "==", "-", "+", "%", "/", "*"].map((op, i) => [op, i])
+  ["|", "&", ">>", "<<", "^", "ou", "e", ">=", "<=", "<", ">", "!=", "==", "-", "+", "%", "/", "*"].map((op, i) => [op, i])
 );
+
+/** Operadores bit a bit: só funcionam entre inteiros. */
+export const BITWISE = ["&", "|", "^", "<<", ">>"];
 
 /** Agrupa `operands[0] ops[0] operands[1] ops[1] ...`, da esquerda para a direita em caso de empate. */
 export function group<T>(
