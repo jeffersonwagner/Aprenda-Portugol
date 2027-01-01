@@ -61,6 +61,25 @@ it("nenhum id se repete", () => {
   expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
 });
 
+it("nenhum enunciado tem código emendado: ele fica no campo code", () => {
+  const exercicios = lessons.flatMap((l) => l.exercises);
+  expect(exercicios.filter((e) => e.prompt.includes("\n")).map((e) => e.id)).toEqual([]);
+});
+
+it("nas unidades sem biblioteca, a resposta certa também é a saída do programa", () => {
+  const perguntas = lessons
+    .filter((l) => l.unitId !== "textos")
+    .flatMap((l) => l.exercises)
+    .filter((e) => e.type === "multiple-choice" && e.code && e.prompt.startsWith("Qual é a saída"));
+  expect(perguntas).toHaveLength(9);
+  for (const e of perguntas) {
+    if (e.type !== "multiple-choice") continue;
+    const { output, error } = execute(e.code!.includes("funcao inicio") ? `programa {\n${e.code}\n}` : inicio(e.code!));
+    expect(error, e.id).toBeNull();
+    expect(output.trim(), e.id).toBe(e.options[e.correctIndex]);
+  }
+});
+
 describe("unidade de textos", () => {
   const exercicios = getLessonsByUnit("textos").flatMap((l) => l.exercises);
 

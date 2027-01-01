@@ -124,7 +124,8 @@ export const lessons: Lesson[] = [
       {
         id: "pp-2-5",
         type: "multiple-choice",
-        prompt: 'O que o comando abaixo faz?\n\nescreva("Portugol é divertido!")',
+        prompt: "O que o comando abaixo faz?",
+        code: 'escreva("Portugol é divertido!")',
         options: [
           "Lê um valor digitado pelo usuário",
           "Exibe o texto na tela",
@@ -308,8 +309,8 @@ export const lessons: Lesson[] = [
       {
         id: "dec-1-3",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\ninteiro x = 7\nse (x > 5)\n{\n  escreva("Maior")\n}\nsenao\n{\n  escreva("Menor")\n}',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'inteiro x = 7\nse (x > 5)\n{\n  escreva("Maior")\n}\nsenao\n{\n  escreva("Menor")\n}',
         options: ["Maior", "Menor", "7", "Erro"],
         correctIndex: 0,
       },
@@ -380,8 +381,8 @@ export const lessons: Lesson[] = [
       {
         id: "dec-2-4",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\ninteiro a = 10, b = 20\nse (a > b ou a < b)\n{\n  escreva("Diferentes")\n}\nsenao\n{\n  escreva("Iguais")\n}',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'inteiro a = 10, b = 20\nse (a > b ou a < b)\n{\n  escreva("Diferentes")\n}\nsenao\n{\n  escreva("Iguais")\n}',
         options: ["Diferentes", "Iguais", "10", "20"],
         correctIndex: 0,
         explanation: "'ou' basta que uma das condições seja verdadeira.",
@@ -449,8 +450,8 @@ export const lessons: Lesson[] = [
       {
         id: "rep-1-3",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\npara (inteiro i = 1; i <= 3; i++)\n{\n  escreva(i, " ")\n}',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'para (inteiro i = 1; i <= 3; i++)\n{\n  escreva(i, " ")\n}',
         options: ["1 2 3", "0 1 2", "1 2 3 4", "3 2 1"],
         correctIndex: 0,
       },
@@ -521,8 +522,8 @@ export const lessons: Lesson[] = [
       {
         id: "rep-2-4",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\ninteiro x = 1\nfaca\n{\n  escreva(x, " ")\n  x = x + 1\n}\nenquanto(x <= 3)',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'inteiro x = 1\nfaca\n{\n  escreva(x, " ")\n  x = x + 1\n}\nenquanto(x <= 3)',
         options: ["1 2 3", "1 2 3 4", "0 1 2", "Nunca para"],
         correctIndex: 0,
         explanation:
@@ -634,8 +635,8 @@ export const lessons: Lesson[] = [
       {
         id: "vet-2-1",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\ninteiro n[3]\nn[0] = 10\nn[1] = 20\nn[2] = 30\npara (inteiro i = 0; i < 3; i++)\n{\n  escreva(n[i], " ")\n}',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'inteiro n[3]\nn[0] = 10\nn[1] = 20\nn[2] = 30\npara (inteiro i = 0; i < 3; i++)\n{\n  escreva(n[i], " ")\n}',
         options: ["10 20 30", "1 2 3", "30 20 10", "n[0] n[1] n[2]"],
         correctIndex: 0,
       },
@@ -747,8 +748,8 @@ export const lessons: Lesson[] = [
       {
         id: "fun-1-5",
         type: "multiple-choice",
-        prompt:
-          "Qual é a saída deste programa?\n\nfuncao inteiro triplo(inteiro x)\n{\n  retorne x * 3\n}\n\nfuncao inicio()\n{\n  escreva(triplo(4))\n}",
+        prompt: "Qual é a saída deste programa?",
+        code: "funcao inteiro triplo(inteiro x)\n{\n  retorne x * 3\n}\n\nfuncao inicio()\n{\n  escreva(triplo(4))\n}",
         options: ["12", "7", "4", "43"],
         correctIndex: 0,
       },
@@ -927,8 +928,8 @@ export const lessons: Lesson[] = [
       {
         id: "ar-2-3",
         type: "multiple-choice",
-        prompt:
-          "Qual é a saída deste trecho?\n\ninteiro valor = 7\nescreva(valor / 2)",
+        prompt: "Qual é a saída deste trecho?",
+        code: "inteiro valor = 7\nescreva(valor / 2)",
         options: ["3", "3.5", "4", "0"],
         correctIndex: 0,
       },
@@ -998,8 +999,8 @@ export const lessons: Lesson[] = [
       {
         id: "esc-1-3",
         type: "multiple-choice",
-        prompt:
-          'Qual é a saída deste trecho?\n\ninteiro dia = 3\nescolha (dia)\n{\n  caso 1:\n    escreva("Segunda")\n  pare\n\n  caso 2:\n    escreva("Terça")\n  pare\n\n  caso 3:\n    escreva("Quarta")\n  pare\n\n  caso contrario:\n    escreva("Dia inválido")\n}',
+        prompt: "Qual é a saída deste trecho?",
+        code: 'inteiro dia = 3\nescolha (dia)\n{\n  caso 1:\n    escreva("Segunda")\n  pare\n\n  caso 2:\n    escreva("Terça")\n  pare\n\n  caso 3:\n    escreva("Quarta")\n  pare\n\n  caso contrario:\n    escreva("Dia inválido")\n}',
         options: ["Quarta", "Terça", "Dia inválido", "3"],
         correctIndex: 0,
       },
@@ -1123,8 +1124,8 @@ export const lessons: Lesson[] = [
       {
         id: "mat-2-1",
         type: "multiple-choice",
-        prompt:
-          "Qual é a saída deste trecho?\n\ninteiro m[2][2]\nm[0][0] = 1\nm[0][1] = 2\nm[1][0] = 3\nm[1][1] = 4\nescreva(m[1][0])",
+        prompt: "Qual é a saída deste trecho?",
+        code: "inteiro m[2][2]\nm[0][0] = 1\nm[0][1] = 2\nm[1][0] = 3\nm[1][1] = 4\nescreva(m[1][0])",
         options: ["3", "1", "2", "4"],
         correctIndex: 0,
       },
