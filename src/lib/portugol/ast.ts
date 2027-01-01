@@ -50,7 +50,9 @@ export type ArrayInit =
   | { kind: "Vetor"; items: Expr[] } // {1, 2}
   | { kind: "Matriz"; rows: Expr[][] }; // {{1, 2}, {3, 4}}
 
-export type Stmt =
+export type Stmt = StmtKind & { line: number };
+
+export type StmtKind =
   | VarDecl
   | { kind: "Assign"; target: LValue; value: Expr }
   | { kind: "If"; cond: Expr; then: Block; else: Block | null }
@@ -63,7 +65,7 @@ export type Stmt =
   | { kind: "ExprStmt"; expr: Expr }
   | { kind: "Escreva"; args: Expr[] }
   | { kind: "Limpa" }
-  | { kind: "Leia"; target: LValue };
+  | { kind: "Leia"; targets: LValue[] };
 
 export interface LValue {
   name: string;
@@ -78,5 +80,27 @@ export type Expr =
   | { kind: "BoolLit"; value: boolean }
   | { kind: "Var"; name: string; indices: Expr[] }
   | { kind: "Unary"; op: "-" | "nao"; expr: Expr }
-  | { kind: "Binary"; op: string; left: Expr; right: Expr }
+  | {
+      kind: "Binary";
+      op: string;
+      left: Expr;
+      right: Expr;
+      /** A mesma expressão agrupada como o Portugol Studio agrupa ao conferir os tipos, se for diferente. */
+      typeTree?: Expr;
+    }
+  /** Atribuição no meio de uma expressão, como em v[i++] ou f(x = 2). Vale o novo valor. */
+  | { kind: "AssignExpr"; target: LValue; value: Expr }
   | { kind: "Call"; name: string; args: Expr[] };
+
+/** Valor escrito direto no código, como 5, 2.5, "a" ou verdadeiro. */
+export function isLiteral(expr: Expr): boolean {
+  return ["NumberLit", "StringLit", "CharLit", "BoolLit"].includes(expr.kind);
+}
+
+/**
+ * Quando algum caso não é um valor literal, o Portugol Studio troca o escolha por uma sequência de
+ * condições: cada caso é testado em ordem, e a falta de `pare` não leva direto ao caso seguinte.
+ */
+export function testsCasesInOrder(cases: { value: Expr | null }[]): boolean {
+  return cases.some(({ value }) => value !== null && !isLiteral(value));
+}

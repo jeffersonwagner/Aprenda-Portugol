@@ -1,3 +1,4 @@
+import { testsCasesInOrder } from "./ast";
 import type {
   ArrayInit,
   Block,
@@ -7,6 +8,7 @@ import type {
   PortugolType,
   Program,
   Stmt,
+  VarDecl,
 } from "./ast";
 import { Real } from "./real";
 
@@ -148,7 +150,7 @@ class Interpreter {
     if (!inicio) {
       throw new RuntimeError("Função 'inicio' não encontrada — todo programa precisa dela.");
     }
-    for (const decl of this.program.globals) this.execStmt(decl, this.globals);
+    for (const decl of this.program.globals) this.declare(decl, this.globals);
     this.callFunction(inicio, []);
   }
 
@@ -190,31 +192,34 @@ class Interpreter {
     }
   }
 
+  private declare(stmt: VarDecl, scope: Scope) {
+    for (const decl of stmt.decls) {
+      const dims = decl.dims.map((d) =>
+        d === null ? null : this.toNumber(this.evalExpr(d, scope))
+      );
+      let value: PortugolValue;
+      if (decl.arrayInit) {
+        value = this.evalArrayInit(decl.name, decl.arrayInit, stmt.varType, dims, scope);
+      } else if (dims.length > 0) {
+        value = makeArray(stmt.varType, dims.map(Number));
+      } else if (decl.init) {
+        value = convert(this.evalExpr(decl.init, scope), stmt.varType);
+      } else {
+        value = defaultValue(stmt.varType);
+      }
+      scope.declare(decl.name, { type: stmt.varType, dims: dims.length, value });
+    }
+  }
+
   private execStmt(stmt: Stmt, scope: Scope) {
     this.tick();
     switch (stmt.kind) {
-      case "VarDecl": {
-        for (const decl of stmt.decls) {
-          const dims = decl.dims.map((d) =>
-            d === null ? null : this.toNumber(this.evalExpr(d, scope))
-          );
-          let value: PortugolValue;
-          if (decl.arrayInit) {
-            value = this.evalArrayInit(decl.name, decl.arrayInit, stmt.varType, dims, scope);
-          } else if (dims.length > 0) {
-            value = makeArray(stmt.varType, dims.map(Number));
-          } else if (decl.init) {
-            value = convert(this.evalExpr(decl.init, scope), stmt.varType);
-          } else {
-            value = defaultValue(stmt.varType);
-          }
-          scope.declare(decl.name, { type: stmt.varType, dims: dims.length, value });
-        }
+      case "VarDecl":
+        this.declare(stmt, scope);
         return;
-      }
       case "Assign": {
         const value = this.evalExpr(stmt.value, scope);
-        this.assign(stmt.target, value, scope);
+        this.setAt(stmt.target, value, scope);
         return;
       }
       case "If": {
@@ -251,6 +256,13 @@ class Interpreter {
       }
       case "Switch": {
         const value = this.evalExpr(stmt.expr, scope);
+        if (testsCasesInOrder(stmt.cases)) {
+          for (const { value: caseValue, body } of stmt.cases) {
+            const matches = caseValue === null || this.equals(this.evalExpr(caseValue, scope), value);
+            if (matches && !this.execBreakable(body, new Scope(scope))) return;
+          }
+          return;
+        }
         const match = stmt.cases.findIndex(
           (c) => c.value !== null && this.equals(this.evalExpr(c.value, scope), value)
         );
@@ -279,16 +291,16 @@ class Interpreter {
         return;
       }
       case "Leia": {
-        const raw = this.inputs[this.inputIndex];
-        if (raw === undefined) {
-          throw new RuntimeError(
-            "O programa tentou ler mais valores do que os fornecidos neste exercício."
-          );
+        for (const target of stmt.targets) {
+          const raw = this.inputs[this.inputIndex];
+          if (raw === undefined) {
+            throw new RuntimeError(
+              "O programa tentou ler mais valores do que os fornecidos neste exercício."
+            );
+          }
+          this.inputIndex++;
+          this.setAt(target, this.parseInput(raw, scope.get(target.name).type), scope);
         }
-        this.inputIndex++;
-        const slot = this.resolveTargetSlot(stmt.target, scope);
-        const parsed = this.parseInput(raw, slot.type);
-        this.setAt(stmt.target, parsed, scope);
         return;
       }
     }
@@ -353,19 +365,13 @@ class Interpreter {
     }
   }
 
-  private resolveTargetSlot(target: LValue, scope: Scope): VarSlot {
-    return scope.get(target.name);
-  }
-
-  private assign(target: LValue, value: PortugolValue, scope: Scope) {
-    this.setAt(target, value, scope);
-  }
-
-  private setAt(target: LValue, value: PortugolValue, scope: Scope) {
+  /** Guarda o valor, convertido para o tipo da variável, e o devolve. */
+  private setAt(target: LValue, value: PortugolValue, scope: Scope): PortugolValue {
     const slot = scope.get(target.name);
+    const converted = convert(value, slot.type);
     if (target.indices.length === 0) {
-      slot.value = convert(value, slot.type);
-      return;
+      slot.value = converted;
+      return converted;
     }
     let container = slot.value as PortugolArray;
     for (let i = 0; i < target.indices.length - 1; i++) {
@@ -377,7 +383,8 @@ class Interpreter {
       this.evalExpr(target.indices[target.indices.length - 1], scope)
     );
     this.checkIndex(container, lastIdx, target.name);
-    container[lastIdx] = convert(value, slot.type);
+    container[lastIdx] = converted;
+    return converted;
   }
 
   private checkIndex(container: PortugolArray, idx: number, name: string) {
@@ -419,6 +426,8 @@ class Interpreter {
       }
       case "Binary":
         return this.evalBinary(expr, scope);
+      case "AssignExpr":
+        return this.setAt(expr.target, this.evalExpr(expr.value, scope), scope);
       case "Call": {
         const fn = this.functions.get(expr.name);
         if (!fn) throw new RuntimeError(`Função '${expr.name}' não foi declarada`);

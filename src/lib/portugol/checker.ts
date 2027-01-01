@@ -46,7 +46,7 @@ export function check(program: Program) {
   for (const fn of program.functions) {
     globals.declare(fn.name, { what: "uma função", isConst: false, type: null, dims: 0 }, fn.line);
   }
-  for (const decl of program.globals) checkStmt(decl, globals, functions);
+  for (const decl of program.globals) checkVarDecl(decl, globals, functions);
 
   for (const fn of program.functions) {
     const scope = new Names(globals);
@@ -90,8 +90,10 @@ function checkStmt(stmt: Stmt, scope: Names, functions: Functions) {
       return;
     case "Leia":
       // O Portugol Studio permite leia() em elemento de vetor constante
-      if (stmt.target.indices.length === 0) checkNotConst(stmt.target, scope);
-      checkExprs(stmt.target.indices, scope, functions);
+      for (const target of stmt.targets) {
+        if (target.indices.length === 0) checkNotConst(target, scope);
+        checkExprs(target.indices, scope, functions);
+      }
       return;
     case "Escreva":
       checkExprs(stmt.args, scope, functions);
@@ -140,6 +142,10 @@ function checkExprs(exprs: (Expr | null)[], scope: Names, functions: Functions) 
         break;
       case "Binary":
         checkExprs([expr.left, expr.right], scope, functions);
+        break;
+      case "AssignExpr":
+        checkNotConst(expr.target, scope);
+        checkExprs([...expr.target.indices, expr.value], scope, functions);
         break;
       case "Call": {
         checkExprs(expr.args, scope, functions);

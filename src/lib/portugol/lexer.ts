@@ -10,7 +10,7 @@ export interface Token {
 
 export class LexError extends Error {}
 
-const PUNCT_2 = ["==", "!=", "<=", ">=", "++", "--", "->"];
+const PUNCT_2 = ["==", "!=", "<=", ">=", "++", "--", "->", "+=", "-=", "*=", "/="];
 const PUNCT_1 = "+-*/%=<>(){}[],;:&".split("");
 
 export function tokenize(source: string): Token[] {
@@ -97,12 +97,12 @@ export function tokenize(source: string): Token[] {
       continue;
     }
 
-    // numbers
-    if (/[0-9]/.test(c)) {
-      let start = i;
+    // numbers: 5, 2.5, 5. e .5
+    if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(peekChar(1)))) {
+      const start = i;
       let isReal = false;
       while (i < n && /[0-9]/.test(source[i])) i++;
-      if (source[i] === "." && /[0-9]/.test(peekChar(1))) {
+      if (source[i] === ".") {
         isReal = true;
         i++;
         while (i < n && /[0-9]/.test(source[i])) i++;
