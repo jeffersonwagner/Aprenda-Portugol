@@ -26,6 +26,10 @@ caractere por caractere. Os 5 que sorteiam números mudam a cada execução e n�
 entram na comparação automática; numa conferência à parte, a saída teve o mesmo
 formato, trocando só os números.
 
+Dos 28 exemplos oficiais que usam a biblioteca `Tipos`, 24 também precisam de
+`Graficos` e de outras bibliotecas que o app não tem, e 2 não compilam nem no
+Portugol Studio. Os outros 2 têm a saída igual, caractere por caractere.
+
 Nos flashcards, os programas são as soluções atuais. A solução original do
 `facil-2` não compilava no Portugol Studio e foi corrigida. Com as soluções da
 época, o resultado do `e24cd32` é 29 iguais em 39, mais essa que não compilava.
@@ -47,6 +51,7 @@ Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 | `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
 | `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 22 | 0 |
 | `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
+| `biblioteca-tipos` | 77 | `Tipos`: cada função, com textos válidos, inválidos e fora do limite | 64 | 0 |
 | `unidade-textos` | 26 | Trechos da unidade Textos, com as alternativas certas e as erradas | 19 | 0 |
 | `unidade-recursao` | 18 | Trechos da unidade Recursão, com as alternativas certas e as erradas | 0 | 0 |
 
@@ -114,12 +119,14 @@ sorteado, então o texto delas muda a cada execução.
 
 ## Limites
 
-- As outras bibliotecas, como `Graficos` e `Tipos`, não existem no app. Um programa
+- As outras bibliotecas, como `Graficos` e `Teclado`, não existem no app. Um programa
   pode incluí-las, mas não usá-las.
 - Em `potencia`, `raiz`, `logaritmo`, `seno`, `cosseno` e `tangente`, o último dos
   16 ou 17 dígitos pode ser diferente, porque o navegador e o Java calculam de
   formas diferentes. Num teste com valores variados, isso aconteceu em cerca de 6%
   das contas, mas não na raiz quadrada. `arredondar` esconde a diferença.
+- `cadeia_para_inteiro` só lê algarismos de 0 a 9. O Portugol Studio também aceita
+  os de outros alfabetos, como o árabe.
 - `aguarde` não faz o app esperar; o tempo só é somado a `tempo_decorrido`.
 - Uma função recursiva aguenta menos chamadas encadeadas no app: cerca de 900 no
   Chromium, contra mais de 5.000 no Portugol Studio. Depois disso, o app para com
