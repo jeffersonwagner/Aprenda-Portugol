@@ -45,7 +45,7 @@ Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 | `sondas-3` | 280 | Tipos, inteiros de 32 bits, variável sem valor, `escolha`, tamanho de vetor | 167 | 0 |
 | `sondas-4` | 264 | Caminhos sem valor ou sem `retorne`, cadeias, caracteres, `&`, operadores compostos | 119 | 4 |
 | `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
-| `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 17 | 0 |
+| `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 22 | 0 |
 | `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
 
 Aqui, "sem diferença" é mostrar a mesma saída ou recusar o programa junto com o
