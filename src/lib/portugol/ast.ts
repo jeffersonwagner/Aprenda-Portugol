@@ -92,6 +92,10 @@ export type Expr =
   | { kind: "AssignExpr"; target: LValue; value: Expr }
   | { kind: "Call"; name: string; args: Expr[] };
 
+/** O tipo inteiro tem 32 bits, com sinal. */
+export const INT_MAX = 2147483647;
+export const INT_MIN = -2147483648;
+
 /** Valor escrito direto no código, como 5, 2.5, "a" ou verdadeiro. */
 export function isLiteral(expr: Expr): boolean {
   return ["NumberLit", "StringLit", "CharLit", "BoolLit"].includes(expr.kind);

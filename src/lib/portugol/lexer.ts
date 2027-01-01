@@ -1,3 +1,5 @@
+import { INT_MAX } from "./ast";
+
 export type TokenType = "number" | "string" | "char" | "ident" | "punct" | "eof";
 
 export interface Token {
@@ -107,7 +109,13 @@ export function tokenize(source: string): Token[] {
         i++;
         while (i < n && /[0-9]/.test(source[i])) i++;
       }
-      tokens.push({ type: "number", value: source.slice(start, i), isReal, line });
+      const value = source.slice(start, i);
+      if (!isReal && Number(value) > INT_MAX) {
+        throw new LexError(
+          `O número ${value} não cabe num inteiro de 32 bits, que vai até ${INT_MAX} (linha ${line})`
+        );
+      }
+      tokens.push({ type: "number", value, isReal, line });
       continue;
     }
 

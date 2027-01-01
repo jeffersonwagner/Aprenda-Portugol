@@ -1,4 +1,4 @@
-import { testsCasesInOrder } from "./ast";
+import { INT_MAX, INT_MIN, testsCasesInOrder } from "./ast";
 import type {
   ArrayInit,
   Block,
@@ -69,13 +69,10 @@ function defaultValue(type: PortugolType): PortugolValue {
   }
 }
 
-const INT_MAX = 2147483647;
-const INT_MIN = -2147483648;
-
 /** Conversão implícita entre inteiro e real ao guardar um valor num tipo declarado. */
 function convert(value: PortugolValue, type: PortugolType | null): PortugolValue {
   if (type === "real" && typeof value === "number") {
-    return new Real(value + 0); // + 0 transforma -0 em 0, que não existe em inteiro
+    return new Real(value);
   }
   if (type === "inteiro" && value instanceof Real) {
     if (Number.isNaN(value.value)) return 0;
@@ -422,7 +419,7 @@ class Interpreter {
       case "Unary": {
         const v = this.evalExpr(expr.expr, scope);
         if (expr.op !== "-") return !this.toBool(v);
-        return v instanceof Real ? new Real(-v.value) : -this.toNumber(v);
+        return v instanceof Real ? new Real(-v.value) : -this.toNumber(v) | 0;
       }
       case "Binary":
         return this.evalBinary(expr, scope);
@@ -463,11 +460,13 @@ class Interpreter {
       case "-":
         return this.arithmetic(left, right, (a, b) => a - b);
       case "*":
+        // Math.imul: o produto de dois inteiros pode não caber com exatidão num number
+        if (typeof left === "number" && typeof right === "number") return Math.imul(left, right);
         return this.arithmetic(left, right, (a, b) => a * b);
       case "/": {
         if (typeof left === "number" && typeof right === "number") {
           if (right === 0) throw new RuntimeError("Divisão por zero");
-          return Math.trunc(left / right);
+          return (left / right) | 0;
         }
         return this.arithmetic(left, right, (a, b) => a / b);
       }
@@ -492,14 +491,14 @@ class Interpreter {
     }
   }
 
-  /** O resultado só é inteiro quando os dois operandos são inteiros. */
+  /** O resultado só é inteiro quando os dois operandos são inteiros; `| 0` o mantém em 32 bits, dando a volta. */
   private arithmetic(
     left: PortugolValue,
     right: PortugolValue,
     op: (a: number, b: number) => number
   ): PortugolValue {
     const result = op(this.toNumber(left), this.toNumber(right));
-    return typeof left === "number" && typeof right === "number" ? result : new Real(result);
+    return typeof left === "number" && typeof right === "number" ? result | 0 : new Real(result);
   }
 
   private equals(a: PortugolValue, b: PortugolValue): boolean {
