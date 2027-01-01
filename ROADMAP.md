@@ -66,7 +66,7 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 ## 5. Interpretador mais fiel ao Portugol Studio
 
 - [x] Bibliotecas `Util`, `Texto` e `Matematica` (`inclua biblioteca`)
-- [ ] Biblioteca `Tipos` (conversões, como `cadeia_para_inteiro`)
+- [x] Biblioteca `Tipos` (conversões, como `cadeia_para_inteiro`)
 - [ ] Operadores bit a bit e números em hexadecimal (`0xFF`)
 - [x] Recusar o que o Portugol Studio recusa: variável não inicializada, `%` com
       `real`, `escolha` com tipos além de `inteiro` e `caracter`, tamanho de

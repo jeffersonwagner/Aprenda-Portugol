@@ -7,6 +7,7 @@ const com = (comandos: string) => `programa {
   inclua biblioteca Util --> u
   inclua biblioteca Texto --> tx
   inclua biblioteca Matematica --> mat
+  inclua biblioteca Tipos --> t
   funcao inicio() { ${comandos} }
 }`;
 
@@ -101,6 +102,86 @@ describe("Util", () => {
     expect(Date.now() - antes).toBeLessThan(2000);
     erro(com("u.aguarde(-1)"));
   });
+});
+
+describe("Tipos", () => {
+  test.each([
+    ['t.cadeia_para_inteiro("-34", 10)', "-34"],
+    ['t.cadeia_para_inteiro("0b1001", 2)', "9"],
+    ['t.cadeia_para_inteiro("0xFF", 16)', "255"],
+    // Passa de 32 bits e dá a volta, sem erro
+    ['t.cadeia_para_inteiro("2147483648", 10)', "-2147483648"],
+    ['t.cadeia_para_inteiro("4294967296", 10)', "0"],
+    ['t.cadeia_para_inteiro("FFFFFFFF", 16)', "-1"],
+    ['t.cadeia_para_real("7.5")', "7.5"],
+    ['t.cadeia_para_real(" 3 ")', "3.0"],
+    ['t.cadeia_para_real("1e3")', "1000.0"],
+    ['t.cadeia_para_logico("falso")', "falso"],
+    ['t.cadeia_para_caracter("a")', "a"],
+    ["t.inteiro_para_cadeia(-5, 10)", "-5"],
+    ["t.inteiro_para_cadeia(5, 2)", "00000000000000000000000000000101"],
+    ["t.inteiro_para_cadeia(-1, 16)", "FFFFFFFF"],
+    ["t.inteiro_para_cadeia(255, 16)", "000000FF"],
+    ["t.inteiro_para_caracter(7)", "7"],
+    ["t.inteiro_para_logico(-3)", "falso"],
+    ["t.inteiro_para_real(3)", "3.0"],
+    ["t.caracter_para_cadeia('x')", "x"],
+    ["t.caracter_para_inteiro('7')", "7"],
+    ["t.caracter_para_logico('s')", "verdadeiro"],
+    ["t.logico_para_cadeia(1 > 2)", "falso"],
+    ["t.logico_para_inteiro(verdadeiro)", "1"],
+    ["t.logico_para_caracter(falso)", "N"],
+    ["t.real_para_cadeia(5)", "5.0"],
+    ["t.real_para_inteiro(-1.9)", "-1"],
+    ["t.real_para_inteiro(3000000000.0)", "2147483647"],
+  ])("%s", (expressao, esperado) => {
+    expect(saida(com(`escreva(${expressao})`))).toBe(esperado);
+  });
+
+  test.each([
+    ['t.cadeia_e_inteiro("12", 10)', true],
+    ['t.cadeia_e_inteiro("+5", 10)', false],
+    ['t.cadeia_e_inteiro("12\\n", 10)', true],
+    ['t.cadeia_e_inteiro("102", 2)', false],
+    ['t.cadeia_e_inteiro("0xFF", 16)', true],
+    ['t.cadeia_e_real("1.5")', true],
+    ['t.cadeia_e_real("1")', false],
+    ['t.cadeia_e_real("1,5")', false],
+    ['t.cadeia_e_logico("falso")', true],
+    ['t.cadeia_e_logico("Falso")', false],
+    // Basta começar com verdadeiro ou terminar com falso
+    ['t.cadeia_e_logico("verdadeiros")', true],
+    ['t.cadeia_e_caracter("ab")', false],
+    ["t.caracter_e_inteiro('5')", true],
+    ["t.caracter_e_logico('V')", false],
+    ["t.inteiro_e_caracter(10)", false],
+  ])("%s", (expressao, esperado) => {
+    expect(saida(com(`escreva(${expressao})`))).toBe(esperado ? "verdadeiro" : "falso");
+  });
+
+  test.each([
+    ['t.cadeia_para_inteiro("12a", 10)', "não é um número inteiro"],
+    ['t.cadeia_para_inteiro("", 10)', "não é um número inteiro"],
+    ['t.cadeia_para_inteiro("1.5", 10)', "não é um número inteiro"],
+    ['t.cadeia_para_inteiro("9223372036854775808", 10)', "não é um número inteiro"],
+    ['t.cadeia_para_inteiro("17", 8)', "base"],
+    ['t.cadeia_e_inteiro("17", 8)', "base"],
+    ["t.inteiro_para_cadeia(5, 8)", "base"],
+    ['t.cadeia_para_real("1,5")', "não é um número real"],
+    ['t.cadeia_para_logico("Verdadeiro")', "não é um valor lógico"],
+    ['t.cadeia_para_caracter("ab")', "não é um caracter"],
+    ["t.inteiro_para_caracter(10)", "não é um caracter"],
+    ["t.caracter_para_logico('V')", "não é um valor lógico"],
+  ])("%s falha ao executar", (expressao, mensagem) => {
+    expect(erro(com(`escreva(${expressao})`))).toContain(mensagem);
+  });
+
+  test.each(["t.cadeia_para_inteiro(12, 10)", 't.cadeia_para_inteiro("12")', "t.logico_para_inteiro(1)", 't.caracter_para_inteiro("1")'])(
+    "recusa %s",
+    (expressao) => {
+      erro(com(`escreva(${expressao})`));
+    }
+  );
 });
 
 describe("uso", () => {
