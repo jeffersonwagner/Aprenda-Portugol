@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CodeBlock from "../components/CodeBlock";
+import NewAchievements from "../components/NewAchievements";
+import type { Achievement } from "../data/achievements";
 import { flashcards } from "../data/flashcards";
 import { cardIdsForLevel, useFlashcardsProgress } from "../state/flashcardsProgress";
 import type { Flashcard, FlashcardLevel, FlashcardResult } from "../types";
@@ -46,6 +48,7 @@ export default function Flashcards() {
   const [sessionWrong, setSessionWrong] = useState(0);
   const [streak, setStreak] = useState(0);
   const [showCompletion, setShowCompletion] = useState(false);
+  const [earned, setEarned] = useState<Achievement[]>([]);
 
   const card = deck[index];
   const cardIds = cardIdsForLevel(flashcards, level);
@@ -97,7 +100,7 @@ export default function Flashcards() {
       setStreak(0);
       setSessionWrong((c) => c + 1);
     }
-    recordResult(card.id, result, bonus);
+    setEarned(recordResult(card.id, result, bonus));
 
     const mergedResults = { ...state.results, [card.id]: result };
     const allMastered = deck.every((c) => mergedResults[c.id] === "correct");
@@ -201,6 +204,10 @@ export default function Flashcards() {
           </p>
         </div>
       )}
+
+      <div className={earned.length > 0 ? "mb-4" : ""}>
+        <NewAchievements achievements={earned} />
+      </div>
 
       <div className="flip-scene mb-4">
         <div

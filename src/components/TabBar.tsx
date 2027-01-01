@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 const TABS = [
   { path: "/", label: "Trilha", icon: "🗺️" },
   { path: "/praticar", label: "Praticar", icon: "🎯" },
+  { path: "/conquistas", label: "Conquistas", icon: "🏆" },
 ];
 
 export default function TabBar() {

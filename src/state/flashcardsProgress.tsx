@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { newAchievements, type Achievement } from "../data/achievements";
 import { flashcardsStore } from "../lib/progressSync";
 import type { FlashcardLevel, FlashcardResult, FlashcardsState } from "../types";
 import { useSyncedStore, type SyncInfo } from "./useSyncedStore";
@@ -6,7 +7,8 @@ import { useSyncedStore, type SyncInfo } from "./useSyncedStore";
 interface FlashcardsProgressContextValue {
   state: FlashcardsState;
   sync: SyncInfo;
-  recordResult: (cardId: string, result: FlashcardResult, pointsEarned: number) => void;
+  /** Devolve as conquistas ganhas com este resultado. */
+  recordResult: (cardId: string, result: FlashcardResult, pointsEarned: number) => Achievement[];
   masteredCount: (cardIds: string[]) => number;
 }
 
@@ -18,11 +20,13 @@ export function FlashcardsProgressProvider({ children }: { children: ReactNode }
   const { state, store, sync } = useSyncedStore(flashcardsStore);
 
   const value = useMemo<FlashcardsProgressContextValue>(() => {
-    function recordResult(cardId: string, result: FlashcardResult, pointsEarned: number) {
+    function recordResult(cardId: string, result: FlashcardResult, pointsEarned: number): Achievement[] {
+      const before = store.getState();
       store.update((prev) => ({
         totalScore: prev.totalScore + (result === "correct" ? pointsEarned : 0),
         results: { ...prev.results, [cardId]: result },
       }));
+      return newAchievements({ flashcards: before }, { flashcards: store.getState() });
     }
 
     function masteredCount(cardIds: string[]): number {

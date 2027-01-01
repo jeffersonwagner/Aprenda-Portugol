@@ -104,6 +104,7 @@ export default function LessonPage() {
         xpGained={result.xpGained}
         correctCount={correctCount}
         total={lesson.exercises.length}
+        newAchievements={result.newAchievements}
         onContinue={() => navigate("/")}
       />
     );

@@ -1,10 +1,13 @@
+import type { Achievement } from "../data/achievements";
 import { accentShadow } from "../lib/style";
+import NewAchievements from "./NewAchievements";
 
 interface LessonCompleteProps {
   stars: number;
   xpGained: number;
   correctCount: number;
   total: number;
+  newAchievements: Achievement[];
   onContinue: () => void;
 }
 
@@ -13,10 +16,11 @@ export default function LessonComplete({
   xpGained,
   correctCount,
   total,
+  newAchievements,
   onContinue,
 }: LessonCompleteProps) {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 px-6 text-center">
+    <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 px-6 py-8 text-center">
       <div className="mb-4 flex gap-2 text-5xl">
         {[1, 2, 3].map((n) => (
           <span
@@ -34,7 +38,7 @@ export default function LessonComplete({
         Você acertou {correctCount} de {total} exercícios.
       </p>
 
-      <div className="mb-10 flex w-full max-w-xs gap-4">
+      <div className="mb-6 flex w-full max-w-xs gap-4">
         <div className="flex-1 rounded-xl bg-white p-4 shadow">
           <p className="text-2xl font-black text-amber-500">+{xpGained}</p>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -49,6 +53,10 @@ export default function LessonComplete({
             precisão
           </p>
         </div>
+      </div>
+
+      <div className="mb-4 w-full max-w-xs">
+        <NewAchievements achievements={newAchievements} />
       </div>
 
       <button

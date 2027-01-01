@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { newAchievements, type Achievement } from "../data/achievements";
 import { lessons } from "../data/lessons";
 import { progressStore } from "../lib/progressSync";
 import { dateKey, nextStreak } from "../lib/streak";
@@ -17,6 +18,7 @@ export interface LessonResultOutput {
   stars: 1 | 2 | 3;
   isNewBest: boolean;
   streak: number;
+  newAchievements: Achievement[];
 }
 
 interface ProgressContextValue {
@@ -41,7 +43,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const stars: 1 | 2 | 3 = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
       const xpGained = totalExercises * 10 + (stars - 1) * 10;
       const today = dateKey(new Date());
-      const { lastActiveDate, streak: previousStreak, lessonProgress } = store.getState();
+      const before = store.getState();
+      const { lastActiveDate, streak: previousStreak, lessonProgress } = before;
       const existing = lessonProgress[lessonId];
       const streak = nextStreak(previousStreak, lastActiveDate, today);
 
@@ -59,7 +62,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         },
       }));
 
-      return { xpGained, stars, isNewBest: !existing || stars > existing.stars, streak };
+      return {
+        xpGained,
+        stars,
+        isNewBest: !existing || stars > existing.stars,
+        streak,
+        newAchievements: newAchievements({ progress: before }, { progress: store.getState() }),
+      };
     }
 
     function isLessonUnlocked(lessonId: string): boolean {
