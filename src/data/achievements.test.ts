@@ -29,7 +29,7 @@ describe("conquistas", () => {
   });
 
   it("dá para ganhar todas, sem repetir lições além do XP", () => {
-    expect(ganhas(trilha(todas, 1500), cards(flashcards.map((c) => c.id)))).toEqual(achievements.map((a) => a.id));
+    expect(ganhas({ ...trilha(todas, 1500), bestStreak: 30 }, cards(flashcards.map((c) => c.id)))).toEqual(achievements.map((a) => a.id));
     expect(new Set(achievements.map((a) => a.id)).size).toBe(achievements.length);
   });
 
@@ -48,6 +48,16 @@ describe("conquistas", () => {
     expect(ganhas(trilha(primeirasLicoes(1)))).toContain("primeira-licao");
     expect(ganhas(trilha(primeirasLicoes(9)))).not.toContain("dez-licoes");
     expect(ganhas(trilha(primeirasLicoes(10)))).toContain("dez-licoes");
+  });
+
+  it("a sequência de dias vale pela maior já feita, e não pela atual", () => {
+    const sequencia = (streak: number, bestStreak: number) => ganhas({ ...progressStore.empty, streak, bestStreak });
+    expect(sequencia(2, 2)).toEqual([]);
+    expect(sequencia(3, 3)).toEqual(["sequencia-3"]);
+    expect(sequencia(1, 7)).toEqual(["sequencia-3", "sequencia-7"]);
+    expect(sequencia(1, 30)).toEqual(["sequencia-3", "sequencia-7", "sequencia-30"]);
+    // Progresso salvo antes de o app guardar a maior sequência
+    expect(sequencia(7, 0)).toEqual(["sequencia-3", "sequencia-7"]);
   });
 
   it("desafio de código só conta se foi resolvido, mesmo com a lição concluída", () => {

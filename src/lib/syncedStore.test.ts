@@ -42,7 +42,7 @@ class FakeCloud implements Cloud {
 const done = { completed: true, stars: 3, bestScore: 1 } as const;
 
 function progress(xp: number, lessons: string[], streak = 0, lastActiveDate: string | null = null): ProgressState {
-  return { xp, streak, lastActiveDate, lessonProgress: Object.fromEntries(lessons.map((id) => [id, done])) };
+  return { xp, streak, bestStreak: streak, lastActiveDate, lessonProgress: Object.fromEntries(lessons.map((id) => [id, done])) };
 }
 
 let storage: MemoryStorage;
@@ -333,5 +333,42 @@ describe("situação da sincronização", () => {
     abrir();
     await fim;
     expect(store.getStatus()).toBe("off");
+  });
+});
+
+describe("maior sequência de dias", () => {
+  it("sobrevive à sequência zerar e vai para outro aparelho", async () => {
+    const store = newProgress();
+    store.setUser("ana");
+    store.update(() => ({ ...progress(10, ["a"], 1, "2026-12-20"), bestStreak: 7 }));
+    await store.settled();
+
+    storage = new MemoryStorage();
+    const outro = newProgress();
+    outro.setUser("ana");
+    await outro.settled();
+    expect(outro.getState()).toMatchObject({ streak: 1, bestStreak: 7 });
+  });
+
+  it("aproveita a sequência de quem ainda não tinha a maior guardada", async () => {
+    cloud.rows.set("lesson_progress:ana", {
+      xp: 50,
+      streak: 5,
+      best_streak: 0,
+      last_active_date: "2026-12-20",
+      lesson_progress: {},
+    });
+    const store = newProgress();
+    store.setUser("ana");
+    await store.settled();
+    expect(store.getState().bestStreak).toBe(5);
+    expect(cloud.rows.get("lesson_progress:ana")?.best_streak).toBe(5);
+  });
+
+  it("junta com a de outro aparelho, mesmo quando as duas se somam", () => {
+    const ontem = { ...progress(10, ["a"], 6, "2026-12-20"), bestStreak: 6 };
+    const hoje = { ...progress(10, ["b"], 1, "2026-12-21"), bestStreak: 3 };
+    expect(progressStore.merge(ontem, hoje, null)).toMatchObject({ streak: 7, bestStreak: 7 });
+    expect(progressStore.merge(hoje, ontem, null)).toMatchObject({ streak: 7, bestStreak: 7 });
   });
 });

@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { newAchievements, type Achievement } from "../data/achievements";
 import { lessons } from "../data/lessons";
 import { progressStore } from "../lib/progressSync";
-import { dateKey, nextStreak } from "../lib/streak";
+import { dateKey, streakAfterLesson } from "../lib/streak";
 import type { ProgressState } from "../types";
 import { useSyncedStore, type SyncInfo } from "./useSyncedStore";
 
@@ -42,16 +42,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }: LessonResultInput): LessonResultOutput {
       const stars: 1 | 2 | 3 = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
       const xpGained = totalExercises * 10 + (stars - 1) * 10;
-      const today = dateKey(new Date());
       const before = store.getState();
-      const { lastActiveDate, streak: previousStreak, lessonProgress } = before;
-      const existing = lessonProgress[lessonId];
-      const streak = nextStreak(previousStreak, lastActiveDate, today);
+      const existing = before.lessonProgress[lessonId];
+      const streaks = streakAfterLesson(before, dateKey(new Date()));
 
       store.update((prev) => ({
         xp: prev.xp + xpGained,
-        streak,
-        lastActiveDate: today,
+        ...streaks,
         lessonProgress: {
           ...prev.lessonProgress,
           [lessonId]: {
@@ -66,7 +63,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         xpGained,
         stars,
         isNewBest: !existing || stars > existing.stars,
-        streak,
+        streak: streaks.streak,
         newAchievements: newAchievements({ progress: before }, { progress: store.getState() }),
       };
     }

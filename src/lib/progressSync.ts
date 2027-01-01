@@ -14,7 +14,7 @@ function mergeStreak(a: ProgressState, b: ProgressState): Pick<ProgressState, "s
 export const progressStore: StoreConfig<ProgressState> = {
   storageKey: "aprenda-portugol:progress",
   table: "lesson_progress",
-  empty: { xp: 0, streak: 0, lastActiveDate: null, lessonProgress: {} },
+  empty: { xp: 0, streak: 0, bestStreak: 0, lastActiveDate: null, lessonProgress: {} },
 
   merge(local, other) {
     const lessonProgress: Record<string, LessonProgress> = { ...local.lessonProgress };
@@ -28,12 +28,19 @@ export const progressStore: StoreConfig<ProgressState> = {
           }
         : theirs;
     }
-    return { xp: Math.max(local.xp, other.xp), ...mergeStreak(local, other), lessonProgress };
+    const streaks = mergeStreak(local, other);
+    return {
+      xp: Math.max(local.xp, other.xp),
+      ...streaks,
+      bestStreak: Math.max(local.bestStreak, other.bestStreak, local.streak, other.streak, streaks.streak),
+      lessonProgress,
+    };
   },
 
   toRow: (state) => ({
     xp: state.xp,
     streak: state.streak,
+    best_streak: state.bestStreak,
     last_active_date: state.lastActiveDate,
     lesson_progress: state.lessonProgress,
   }),
@@ -41,6 +48,7 @@ export const progressStore: StoreConfig<ProgressState> = {
   fromRow: (row) => ({
     xp: row.xp as number,
     streak: row.streak as number,
+    bestStreak: row.best_streak as number,
     lastActiveDate: row.last_active_date as string | null,
     lessonProgress: row.lesson_progress as ProgressState["lessonProgress"],
   }),

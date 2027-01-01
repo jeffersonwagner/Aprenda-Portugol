@@ -74,7 +74,10 @@ export interface LessonProgress {
 
 export interface ProgressState {
   xp: number;
+  /** Sequência de dias atual; volta a 1 quando se pula um dia. */
   streak: number;
+  /** Maior sequência já feita. */
+  bestStreak: number;
   lastActiveDate: string | null;
   lessonProgress: Record<string, LessonProgress>;
 }

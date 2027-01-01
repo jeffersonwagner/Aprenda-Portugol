@@ -40,8 +40,8 @@ export default function Privacy() {
         <ul className="list-disc pl-5">
           <li>seu e-mail e sua senha, que é armazenada de forma cifrada e não pode ser lida;</li>
           <li>
-            seu progresso: XP, sequência de dias, data da última lição, resultado das lições e dos
-            flashcards;
+            seu progresso: XP, sequência de dias atual e a maior já feita, data da última lição,
+            resultado das lições e dos flashcards;
           </li>
           <li>dados técnicos de cada login, como endereço IP e tipo de navegador.</li>
         </ul>

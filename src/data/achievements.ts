@@ -18,7 +18,8 @@ export interface Achievement {
   target: number;
   /**
    * Quanto do alvo já foi feito. As conquistas não são salvas: saem do progresso a cada vez. Por isso
-   * só vale contar o que nunca diminui. A sequência de dias e os acertos dos flashcards não servem.
+   * só vale contar o que nunca diminui: a maior sequência de dias, e não a atual; os flashcards
+   * estudados, e não os acertos.
    */
   count(progress: ProgressState, flashcards: FlashcardsState): number;
 }
@@ -41,6 +42,9 @@ const solvedChallenges = (progress: ProgressState) =>
   countLessons(progress, (result, lesson) => result.bestScore === 1 && lesson.exercises.some((e) => e.type === "code"));
 
 const xp = (progress: ProgressState) => progress.xp;
+
+/** `streak` cobre o progresso salvo antes de o app guardar a maior sequência. */
+const bestStreak = (progress: ProgressState) => Math.max(progress.bestStreak, progress.streak);
 
 const studiedCards = (_: ProgressState, { results }: FlashcardsState) =>
   flashcards.filter((card) => results[card.id] !== undefined).length;
@@ -127,6 +131,30 @@ export const achievements: Achievement[] = [
     description: `Resolva os ${challengeCount} desafios de código`,
     target: challengeCount,
     count: solvedChallenges,
+  },
+  {
+    id: "sequencia-3",
+    icon: "🔥",
+    title: "Pegou Fogo",
+    description: "Faça lições 3 dias seguidos",
+    target: 3,
+    count: bestStreak,
+  },
+  {
+    id: "sequencia-7",
+    icon: "📅",
+    title: "Semana Cheia",
+    description: "Faça lições 7 dias seguidos",
+    target: 7,
+    count: bestStreak,
+  },
+  {
+    id: "sequencia-30",
+    icon: "🌋",
+    title: "Hábito Formado",
+    description: "Faça lições 30 dias seguidos",
+    target: 30,
+    count: bestStreak,
   },
   {
     id: "xp-500",

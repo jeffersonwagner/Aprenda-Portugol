@@ -14,10 +14,14 @@ create table if not exists public.lesson_progress (
   user_id uuid primary key references neon_auth."user" (id) on delete cascade,
   xp integer not null default 0,
   streak integer not null default 0,
+  best_streak integer not null default 0,
   last_active_date date,
   lesson_progress jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+-- Para bancos criados antes desta coluna
+alter table public.lesson_progress add column if not exists best_streak integer not null default 0;
 
 alter table public.lesson_progress enable row level security;
 

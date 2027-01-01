@@ -80,6 +80,6 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 - [x] Unidade de recursão
 - [x] Unidade de textos, com a biblioteca `Texto`
 - [x] Conquistas
-- [ ] Conquistas por sequência de dias (precisa guardar a maior sequência no banco)
+- [x] Conquistas por sequência de dias
 - [ ] Sons e animações de acerto e erro
 - [ ] Login com Google

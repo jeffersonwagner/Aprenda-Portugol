@@ -49,8 +49,8 @@ sem afetar XP/streak/corações da trilha:
 
 ## Conquistas
 
-A aba **Conquistas** tem 14 metas: lições concluídas, lições com 3 estrelas,
-desafios de código resolvidos, XP e flashcards estudados. Ao ganhar uma, o app
+A aba **Conquistas** tem 17 metas: lições concluídas, lições com 3 estrelas,
+desafios de código resolvidos, dias seguidos, XP e flashcards estudados. Ao ganhar uma, o app
 avisa no fim da lição ou no próprio flashcard. Elas não são salvas à parte: saem
 do progresso, então quem já usava o app recebe as que já tinha alcançado, em
 qualquer aparelho com a mesma conta. Ficam em `src/data/achievements.ts`.
