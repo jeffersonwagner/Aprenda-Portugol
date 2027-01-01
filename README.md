@@ -47,6 +47,13 @@ sem afetar XP/streak/corações da trilha:
   progresso sobrevive a um F5. Suporta teclado (espaço/enter vira, ← → 
   navega, 1/2 marca acertei/errei, H mostra a dica).
 
+## Sons e animações
+
+Acertos, erros e o fim de cada lição têm um som curto e uma animação. Os sons são
+gerados pelo navegador (`src/lib/sound.ts`), sem arquivos de áudio. O botão 🔊, na
+lição e nos flashcards, desliga os sons, e a escolha fica guardada no navegador. As
+animações não aparecem se o aparelho estiver configurado para reduzir movimento.
+
 ## Conquistas
 
 A aba **Conquistas** tem 17 metas: lições concluídas, lições com 3 estrelas,
