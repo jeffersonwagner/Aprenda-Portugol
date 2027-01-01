@@ -199,15 +199,15 @@ class Interpreter {
 
   private declare(stmt: VarDecl, scope: Scope) {
     for (const decl of stmt.decls) {
-      const dims = decl.dims.map((d) => (d === null ? 0 : toNumber(this.evalExpr(d, scope))));
-      const negative = dims.find((size) => size < 0);
-      if (negative !== undefined) {
-        throw new RuntimeError(`O tamanho de '${decl.name}' não pode ser negativo (${negative})`);
-      }
       const slot = this.slotFor(decl, stmt.varType);
       if (decl.arrayInit) {
         slot.value = this.evalArrayInit(decl.arrayInit, scope);
-      } else if (dims.length > 0) {
+      } else if (decl.dims.length > 0) {
+        const dims = decl.dims.map((d) => (d === null ? 0 : toNumber(this.evalExpr(d, scope))));
+        const negative = dims.find((size) => size < 0);
+        if (negative !== undefined) {
+          throw new RuntimeError(`O tamanho de '${decl.name}' não pode ser negativo (${negative})`);
+        }
         slot.value = makeArray(stmt.varType, dims);
       } else if (decl.init) {
         slot.value = convert(this.evalExpr(decl.init, scope), stmt.varType);

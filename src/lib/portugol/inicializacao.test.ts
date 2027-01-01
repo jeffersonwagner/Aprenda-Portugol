@@ -93,3 +93,22 @@ describe("inicialização de matriz com chaves", () => {
     recusa(declaracao);
   });
 });
+
+// Saídas conferidas no núcleo oficial do Portugol Studio (verificacao/programas/sondas-7, tini_*)
+describe("vetor e matriz com o tamanho numa conta e os valores entre chaves", () => {
+  it("a quantidade de valores é conferida", () => {
+    expect(erro(inicio("inteiro v[1 + 1] = {1, 2, 3}"))).toContain("deve possuir 2 elementos, mas possui 3");
+    expect(erro(inicio("const inteiro N = 2\ninteiro v[N * 2] = {1, 2, 3}"))).toContain("deve possuir 4 elementos");
+    expect(erro(inicio("inteiro m[1 + 1][1 + 1] = {{1, 2}}"))).toContain("deve possuir 2 linhas");
+    expect(saida(inicio("const inteiro N = 2\ninteiro v[N * 2] = {1, 2, 3, 4}\nescreva(v[3])"))).toBe("4");
+  });
+
+  it("vale a conta com os lados trocados, e o vetor fica com os valores dados", () => {
+    expect(saida(inicio("inteiro v[2 - 5] = {1, 2, 3}\nescreva(v[2])"))).toBe("3");
+  });
+
+  it("a conta dá a volta em 32 bits", () => {
+    expect(erro(inicio("inteiro v[100000 * 100000]"))).toContain("máximo");
+    erro(inicio("inteiro v[1 / 0]"));
+  });
+});

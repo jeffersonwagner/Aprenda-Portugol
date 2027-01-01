@@ -16,6 +16,7 @@ import type {
 import { checkFlow } from "./flow";
 import { group, PRECEDENCE } from "./grouping";
 import { LIBRARIES, SORTEIA, type Library, type LibraryFunction, type LibraryParam } from "./libraries";
+import { applyBinary } from "./values";
 
 /** Erro que o Portugol Studio aponta antes de executar o programa. */
 export class SemanticError extends Error {}
@@ -362,7 +363,7 @@ class Checker {
   // ── Vetores e matrizes ──────────────────────────────────────────────
 
   /** Tamanho de uma dimensão: um inteiro positivo, uma constante ou uma conta só entre eles. */
-  private arraySize(name: string, dim: Expr): number | null {
+  private arraySize(name: string, dim: Expr): number {
     const refuse = () =>
       this.fail(`O tamanho de '${name}' deve ser um valor ou uma constante do tipo inteiro e positivo`);
     /** Na conta, o Portugol Studio confere com os lados trocados; por isso recusa v[5 - 2] e aceita v[2 - 5]. */
@@ -375,18 +376,9 @@ class Checker {
       if (expr.kind === "Binary") {
         const right = checked(expr.left);
         const left = checked(expr.right);
-        switch (expr.op) {
-          case "+":
-            return left + right;
-          case "-":
-            return left - right;
-          case "*":
-            return left * right;
-          case "/":
-            return Math.trunc(left / right);
-          case "%":
-            return left % right;
-        }
+        if ((expr.op === "/" || expr.op === "%") && right === 0) return refuse();
+        const value = applyBinary(expr.op, left, right);
+        if (typeof value === "number") return value;
       }
       return refuse();
     };
@@ -399,7 +391,7 @@ class Checker {
     }
     if (size > MAX_ARRAY_SIZE) this.fail(`O tamanho de '${name}' passa do máximo, que é ${MAX_ARRAY_SIZE}`);
     this.typeOf(dim);
-    return dim.kind === "Binary" ? null : size;
+    return size;
   }
 
   private checkArrayInit(name: string, init: ArrayInit, type: PortugolType, sizes: (number | null)[]) {
