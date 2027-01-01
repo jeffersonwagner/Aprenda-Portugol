@@ -61,4 +61,10 @@ export const units: Unit[] = [
     description: "Medindo, percorrendo e transformando cadeias",
     color: "brand-violet",
   },
+  {
+    id: "recursao",
+    title: "Recursão",
+    description: "Funções que chamam a si mesmas",
+    color: "brand-teal",
+  },
 ];

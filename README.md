@@ -14,7 +14,7 @@ e executado nessas ferramentas.
 
 ## Conteúdo
 
-10 unidades, 30 lições, 110 exercícios cobrindo:
+11 unidades, 34 lições, 126 exercícios cobrindo:
 
 1. **Primeiros Passos** — estrutura `programa { funcao inicio() { ... } }`, comentários
 2. **Entrada e Saída** — variáveis, tipos (`inteiro`, `real`, `cadeia`, `caracter`, `logico`), `leia`/`escreva`
@@ -26,6 +26,7 @@ e executado nessas ferramentas.
 8. **Escolha e Caso** — `escolha (...) { caso valor: ... pare ... caso contrario: ... }`
 9. **Matrizes** — vetores bidimensionais (`tipo nome[linhas][colunas]`), laços aninhados e passagem por referência (`&`)
 10. **Textos** — biblioteca `Texto` (`inclua biblioteca Texto --> tx`): tamanho, caracteres, busca, recorte e troca
+11. **Recursão** — caso base, retorno recursivo (fatorial, somas, Fibonacci) e ordem das chamadas
 
 Cada lição mistura quatro tipos de exercício: múltipla escolha, completar
 código (fill-in-the-blank), ordenar blocos de código e um **desafio de

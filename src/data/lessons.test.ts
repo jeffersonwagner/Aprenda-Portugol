@@ -29,6 +29,8 @@ const solucoes: Record<string, string> = {
   ),
   "txt-4-1":
     "programa\n{\ninclua biblioteca Texto --> tx\nfuncao inicio()\n{\ncadeia palavra\nleia(palavra)\npara (inteiro i = tx.numero_caracteres(palavra) - 1; i >= 0; i--)\n{\nescreva(tx.obter_caracter(palavra, i))\n}\n}\n}",
+  "rec-4-1":
+    "programa\n{\nfuncao inteiro somaDigitos(inteiro n)\n{\nse (n < 10)\n{\nretorne n\n}\nretorne n % 10 + somaDigitos(n / 10)\n}\nfuncao inicio()\n{\ninteiro numero\nleia(numero)\nescreva(somaDigitos(numero))\n}\n}",
 };
 
 const desafios = lessons
@@ -71,7 +73,7 @@ it("nas unidades sem biblioteca, a resposta certa também é a saída do program
     .filter((l) => l.unitId !== "textos")
     .flatMap((l) => l.exercises)
     .filter((e) => e.type === "multiple-choice" && e.code && e.prompt.startsWith("Qual é a saída"));
-  expect(perguntas).toHaveLength(9);
+  expect(perguntas).toHaveLength(13);
   for (const e of perguntas) {
     if (e.type !== "multiple-choice") continue;
     const { output, error } = execute(e.code!.includes("funcao inicio") ? `programa {\n${e.code}\n}` : inicio(e.code!));
@@ -137,5 +139,55 @@ describe("unidade de textos", () => {
     expect(roda('escreva(tx.obter_caracter("sol", 3))')).toBeNull();
     expect(roda('escreva(tx.obter_caracter("portugol", 7))')).toBe("l");
     expect(roda('escreva(tx.posicao_texto("z", "banana", 0))')).toBe("-1");
+  });
+});
+
+describe("unidade de recursão", () => {
+  const exercicios = getLessonsByUnit("recursao").flatMap((l) => l.exercises);
+
+  /** Executa a função com uma chamada em inicio; null se der erro. */
+  function roda(funcao: string, chamada: string): string | null {
+    const { output, error } = execute(`programa {\n${funcao}\nfuncao inicio() {\n${chamada}\n}\n}`);
+    return error === null ? output.trim() : null;
+  }
+
+  const lacunas: Record<string, [string, string]> = {
+    "rec-1-5": ["subir(1)", "1 2 3 4 5"],
+    "rec-2-3": ["escreva(soma(5))", "15"],
+    "rec-3-3": ["escreva(fib(6))", "8"],
+  };
+
+  it("em cada lacuna, só a opção certa faz o que o enunciado pede", () => {
+    const comLacuna = exercicios.filter((e): e is FillBlankExercise => e.type === "fill-blank");
+    expect(comLacuna.map((e) => e.id)).toEqual(Object.keys(lacunas));
+    for (const e of comLacuna) {
+      const [chamada, saida] = lacunas[e.id];
+      const funcionam = e.options.filter((opcao) => roda(e.code.replace("___", opcao), chamada) === saida);
+      expect(funcionam, e.id).toEqual([e.correctAnswer]);
+    }
+  });
+
+  const blocos: Record<string, [string, string]> = {
+    "rec-2-1": ["escreva(fatorial(4))", "24"],
+    "rec-3-2": ["eco(3)", "3 2 1 1 2 3"],
+  };
+
+  it("os blocos em ordem formam uma função que funciona", () => {
+    const comBlocos = exercicios.filter((e) => e.type === "order-blocks");
+    expect(comBlocos.map((e) => e.id)).toEqual(Object.keys(blocos));
+    for (const e of comBlocos) {
+      const [chamada, saida] = blocos[e.id];
+      if (e.type === "order-blocks") expect(roda(e.blocks.join("\n"), chamada), e.id).toBe(saida);
+    }
+  });
+
+  it("outras afirmações das lições", () => {
+    const codigo = (id: string) => exercicios.find((e) => e.id === id)?.code ?? "";
+    // Sem caso base, o programa para com erro
+    expect(execute(`programa {\n${codigo("rec-1-3")}\n}`).error).toContain("condição de parada");
+    expect(roda(codigo("rec-2-4"), 'escreva(potencia2(0), " ", potencia2(5))')).toBe("1 32");
+    // fatorial(3) faz três chamadas, contando a primeira
+    const contando = `inteiro total = 0\n${codigo("rec-2-5")}`.replace("{", "{\ntotal++");
+    expect(roda(contando, 'inteiro f = fatorial(3)\nescreva(f, " ", total)')).toBe("6 3");
   });
 });

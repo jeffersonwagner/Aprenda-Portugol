@@ -77,7 +77,7 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 
 ## 6. Conteúdo e experiência
 
-- [ ] Unidade de recursão
+- [x] Unidade de recursão
 - [x] Unidade de textos, com a biblioteca `Texto`
 - [ ] Conquistas
 - [ ] Sons e animações de acerto e erro
