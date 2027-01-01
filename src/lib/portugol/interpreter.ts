@@ -257,7 +257,9 @@ class Interpreter {
         return;
       }
       case "Escreva": {
-        this.output += stmt.args.map((a) => display(this.evalExpr(a, scope))).join("");
+        // Calculado antes: uma função chamada aqui também pode escrever
+        const text = stmt.args.map((arg) => display(this.evalExpr(arg, scope))).join("");
+        this.output += text;
         return;
       }
       case "Limpa": {
