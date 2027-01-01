@@ -12,7 +12,6 @@ export interface AchievementSources {
 
 export interface Achievement {
   id: string;
-  icon: string;
   title: string;
   description: string;
   target: number;
@@ -54,7 +53,6 @@ const challengeCount = lessons.filter((l) => l.exercises.some((e) => e.type === 
 export const achievements: Achievement[] = [
   {
     id: "primeira-licao",
-    icon: "🌱",
     title: "Primeiro Passo",
     description: "Conclua sua primeira lição",
     target: 1,
@@ -62,7 +60,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "dez-licoes",
-    icon: "🚶",
     title: "Pegando o Ritmo",
     description: "Conclua 10 lições",
     target: 10,
@@ -70,7 +67,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "vinte-licoes",
-    icon: "🏃",
     title: "No Embalo",
     description: "Conclua 20 lições",
     target: 20,
@@ -78,15 +74,13 @@ export const achievements: Achievement[] = [
   },
   {
     id: "trilha-completa",
-    icon: "🎓",
-    title: "Trilha Completa",
-    description: `Conclua as ${units.length} unidades da trilha`,
+    title: "Mural Completo",
+    description: `Conclua as ${units.length} unidades do curso`,
     target: units.length,
     count: completedUnits,
   },
   {
     id: "tres-estrelas",
-    icon: "✨",
     title: "Sem Errar",
     description: "Ganhe 3 estrelas em uma lição",
     target: 1,
@@ -94,7 +88,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "tres-estrelas-10",
-    icon: "🌟",
     title: "Capricho",
     description: "Ganhe 3 estrelas em 10 lições",
     target: 10,
@@ -102,7 +95,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "tres-estrelas-25",
-    icon: "💎",
     title: "Perfeccionista",
     description: "Ganhe 3 estrelas em 25 lições",
     target: 25,
@@ -110,7 +102,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "primeiro-programa",
-    icon: "⌨️",
     title: "Primeiro Programa",
     description: "Resolva um desafio de código",
     target: 1,
@@ -118,7 +109,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "cinco-programas",
-    icon: "🔧",
     title: "Mão na Massa",
     description: "Resolva 5 desafios de código",
     target: 5,
@@ -126,7 +116,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "todos-os-programas",
-    icon: "🚀",
     title: "Código na Veia",
     description: `Resolva os ${challengeCount} desafios de código`,
     target: challengeCount,
@@ -134,7 +123,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "sequencia-3",
-    icon: "🔥",
     title: "Pegou Fogo",
     description: "Faça lições 3 dias seguidos",
     target: 3,
@@ -142,7 +130,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "sequencia-7",
-    icon: "📅",
     title: "Semana Cheia",
     description: "Faça lições 7 dias seguidos",
     target: 7,
@@ -150,7 +137,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "sequencia-30",
-    icon: "🌋",
     title: "Hábito Formado",
     description: "Faça lições 30 dias seguidos",
     target: 30,
@@ -158,7 +144,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "xp-500",
-    icon: "⭐",
     title: "Experiente",
     description: "Junte 500 XP",
     target: 500,
@@ -166,7 +151,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "xp-1500",
-    icon: "🏆",
     title: "Veterania",
     description: "Junte 1500 XP",
     target: 1500,
@@ -174,7 +158,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "dez-cards",
-    icon: "🗂️",
     title: "Boa Memória",
     description: "Estude 10 flashcards diferentes",
     target: 10,
@@ -182,7 +165,6 @@ export const achievements: Achievement[] = [
   },
   {
     id: "baralho-completo",
-    icon: "🧠",
     title: "Baralho Completo",
     description: `Estude os ${flashcards.length} flashcards`,
     target: flashcards.length,

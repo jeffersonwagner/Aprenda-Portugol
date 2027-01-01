@@ -6,8 +6,8 @@ const CONTACT_EMAIL = "jeffersonwagner@gmail.com";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-2 text-lg font-extrabold text-slate-800">{title}</h2>
-      <div className="flex flex-col gap-2 text-slate-600">{children}</div>
+      <h2 className="mb-2 text-xl font-extrabold">{title}</h2>
+      <div className="flex flex-col gap-2 text-soft">{children}</div>
     </section>
   );
 }
@@ -16,17 +16,17 @@ export default function Privacy() {
   const navigate = useNavigate();
 
   return (
-    <div className="mx-auto min-h-svh max-w-md bg-slate-50 px-6 py-6">
+    <div className="mx-auto min-h-svh max-w-md px-6 py-6">
       <button
         type="button"
         onClick={() => navigate("/conta")}
-        className="mb-6 text-2xl text-slate-400 hover:text-slate-600"
+        className="mb-6 text-2xl text-muted hover:text-night"
         aria-label="Voltar"
       >
         ✕
       </button>
-      <h1 className="mb-1 text-2xl font-extrabold text-slate-800">Privacidade</h1>
-      <p className="mb-6 text-sm text-slate-500">Atualizado em 28/12/2026.</p>
+      <h1 className="mb-1 text-3xl leading-tight font-extrabold">Privacidade</h1>
+      <p className="mb-6 text-base text-soft">Atualizado em 28/12/2026.</p>
 
       <Section title="Sem conta">
         <p>
@@ -80,7 +80,7 @@ export default function Privacy() {
         </p>
         <p>
           Para pedir, escreva para{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold break-all text-brand-indigo underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold break-all text-cobalt underline">
             {CONTACT_EMAIL}
           </a>{" "}
           a partir do e-mail da sua conta, para confirmarmos que ela é sua.

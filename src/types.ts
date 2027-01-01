@@ -55,7 +55,6 @@ export interface Lesson {
   unitId: string;
   title: string;
   description: string;
-  icon: string;
   exercises: Exercise[];
 }
 
@@ -63,7 +62,6 @@ export interface Unit {
   id: string;
   title: string;
   description: string;
-  color: string;
 }
 
 export interface LessonProgress {

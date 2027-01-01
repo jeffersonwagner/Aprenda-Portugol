@@ -1,73 +1,56 @@
 import type { Achievement } from "../data/achievements";
-import { accentShadow } from "../lib/style";
+import type { Lesson } from "../types";
+import Button from "./Button";
+import Mural from "./Mural";
 import NewAchievements from "./NewAchievements";
+import Star from "./Star";
 
 interface LessonCompleteProps {
+  lesson: Lesson;
   stars: number;
   xpGained: number;
   correctCount: number;
-  total: number;
   newAchievements: Achievement[];
   onContinue: () => void;
 }
 
 export default function LessonComplete({
+  lesson,
   stars,
   xpGained,
   correctCount,
-  total,
   newAchievements,
   onContinue,
 }: LessonCompleteProps) {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 px-6 py-8 text-center">
-      <div className="mb-4 flex gap-2 text-5xl">
-        {[1, 2, 3].map((n) => (
-          <span
-            key={n}
-            className={n <= stars ? "text-brand-amber motion-safe:animate-pop" : "text-slate-200"}
-            style={{ animationDelay: `${n * 0.12}s` }}
-          >
-            ★
-          </span>
-        ))}
+    <main className="mx-auto flex min-h-svh max-w-5xl flex-col overflow-x-clip md:flex-row md:items-center md:gap-12 md:px-6">
+      <div className="w-full max-w-xl self-center md:flex-1">
+        <Mural settling={lesson.id} />
       </div>
-      <h1 className="mb-2 text-3xl font-extrabold text-slate-800">
-        Lição concluída!
-      </h1>
-      <p className="mb-8 text-slate-500">
-        Você acertou {correctCount} de {total} exercícios.
-      </p>
-
-      <div className="mb-6 flex w-full max-w-xs gap-4">
-        <div className="flex-1 rounded-xl bg-white p-4 shadow">
-          <p className="text-2xl font-black text-amber-500">+{xpGained}</p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            XP
-          </p>
+      <div className="mx-auto w-full max-w-xl flex-1 px-4 py-6 sm:px-6 md:px-0">
+        <div role="img" aria-label={`${stars} de 3 estrelas`} className="mb-3 flex gap-1.5">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className={n <= stars ? "motion-safe:animate-pop" : ""}
+              style={{ animationDelay: `${0.8 + n * 0.12}s` }}
+            >
+              <Star filled={n <= stars} className="w-11" />
+            </div>
+          ))}
         </div>
-        <div className="flex-1 rounded-xl bg-white p-4 shadow">
-          <p className="text-2xl font-black text-brand-teal">
-            {Math.round((correctCount / total) * 100)}%
-          </p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            precisão
-          </p>
+        <h1 className="text-3xl leading-tight font-extrabold">Lição concluída!</h1>
+        <p className="mt-1 mb-5 text-lg text-soft">
+          Você acertou {correctCount} de {lesson.exercises.length}{" "}
+          {lesson.exercises.length === 1 ? "exercício" : "exercícios"} e ganhou {xpGained} XP.
+        </p>
+        <div className={newAchievements.length > 0 ? "mb-5" : ""}>
+          <NewAchievements achievements={newAchievements} />
         </div>
+        <Button onClick={onContinue} className="w-full">
+          Voltar ao mural
+        </Button>
       </div>
-
-      <div className="mb-4 w-full max-w-xs">
-        <NewAchievements achievements={newAchievements} />
-      </div>
-
-      <button
-        type="button"
-        onClick={onContinue}
-        style={accentShadow("#0f766e")}
-        className="btn-3d w-full max-w-xs rounded-2xl bg-brand-teal py-4 text-lg font-extrabold text-white"
-      >
-        Continuar
-      </button>
-    </div>
+    </main>
   );
 }

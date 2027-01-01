@@ -33,32 +33,30 @@ export default function OrderBlocks({ exercise, submitted, onChange }: Props) {
 
   return (
     <div>
-      <h3 className="mb-4 text-xl font-bold text-slate-800">
-        {exercise.prompt}
-      </h3>
+      <h1 className="mb-4 text-2xl leading-tight font-extrabold">{exercise.prompt}</h1>
 
-      <div className="mb-4 min-h-24 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-3">
+      <div className="mb-3 min-h-24 bg-mist p-2">
         {order.length === 0 && (
-          <p className="text-sm text-slate-400">
+          <p className="p-2 text-soft">
             Toque nos blocos abaixo para montar o código na ordem certa.
           </p>
         )}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           {order.map((blockIndex, position) => {
             const isCorrectPos =
               exercise.blocks[position] === exercise.blocks[blockIndex];
             const stateClasses = submitted
               ? isCorrectPos
-                ? "border-brand-teal bg-teal-50 text-teal-800"
-                : "border-brand-rose bg-rose-50 text-rose-800"
-              : "border-brand-indigo bg-white";
+                ? "border-cobalt bg-cobalt text-white"
+                : "border-brick bg-brick text-white"
+              : "border-cobalt bg-white";
             return (
               <button
                 key={position}
                 type="button"
                 disabled={submitted}
                 onClick={() => removeAt(position)}
-                className={`rounded-lg border-2 px-3 py-2 text-left font-mono text-sm transition-colors disabled:cursor-not-allowed ${stateClasses}`}
+                className={`min-h-11 border-2 px-3 py-2 text-left font-mono text-[0.9375rem] transition-colors disabled:cursor-default ${stateClasses}`}
               >
                 {exercise.blocks[blockIndex]}
               </button>
@@ -74,7 +72,7 @@ export default function OrderBlocks({ exercise, submitted, onChange }: Props) {
             type="button"
             disabled={submitted}
             onClick={() => place(blockIndex)}
-            className="rounded-lg border-2 border-slate-200 bg-white px-3 py-2 font-mono text-sm hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 border-2 border-line bg-white px-3 py-2 text-left font-mono text-[0.9375rem] transition-colors hover:border-cobalt disabled:cursor-default disabled:text-muted"
           >
             {exercise.blocks[blockIndex]}
           </button>
@@ -85,7 +83,7 @@ export default function OrderBlocks({ exercise, submitted, onChange }: Props) {
         <button
           type="button"
           onClick={() => setOrder([])}
-          className="mt-3 text-sm font-semibold text-slate-400 hover:text-slate-600"
+          className="mt-3 py-1 font-semibold text-cobalt underline hover:text-night"
         >
           Limpar
         </button>

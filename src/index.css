@@ -2,25 +2,27 @@
 @source not "../verificacao";
 
 @theme {
-  --font-sans: "Poppins", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, Consolas, monospace;
+  --font-sans: "Gabarito", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Consolas, monospace;
 
-  --color-brand-teal: #0d9488;
-  --color-brand-teal-dark: #0f766e;
-  --color-brand-indigo: #4f46e5;
-  --color-brand-indigo-dark: #4338ca;
-  --color-brand-amber: #f59e0b;
-  --color-brand-amber-dark: #b45309;
-  --color-brand-rose: #e11d48;
-  --color-brand-rose-dark: #be123c;
-  --color-brand-violet: #7c3aed;
-  --color-brand-violet-dark: #6d28d9;
-  --color-brand-ink: #14213d;
+  /* Azulejo: azul-cobalto sobre branco, com o amarelo só para destacar */
+  --color-cobalt: #1d3f9e;
+  --color-night: #10245e;
+  --color-soft: #44547f;
+  --color-muted: #566488;
+  --color-line: #c3cddf;
+  --color-mist: #dfe5ee;
+  --color-sky: #dfe7f8;
+  --color-plaster: #eef1f5;
+  --color-ochre: #f0b429;
+  --color-brick: #a83a26;
+  --color-clay: #f6e3dd;
 
   /* Use sempre com motion-safe:, para respeitar quem pediu menos movimento no aparelho */
   --animate-pop: pop 0.35s ease-out backwards;
   --animate-shake: shake 0.4s ease-in-out backwards;
   --animate-rise: rise 0.25s ease-out backwards;
+  --animate-settle: settle 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) 0.35s backwards;
 
   @keyframes pop {
     from {
@@ -30,6 +32,14 @@
     60% {
       transform: scale(1.15);
       opacity: 1;
+    }
+  }
+
+  /* Uma peça sendo assentada no mural */
+  @keyframes settle {
+    from {
+      transform: scale(2.2) rotate(-90deg);
+      opacity: 0;
     }
   }
 
@@ -59,27 +69,19 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
   -webkit-font-smoothing: antialiased;
-  background: #f6f5f2;
+  background: var(--color-plaster);
+  color: var(--color-night);
 }
 
 #root {
   min-height: 100svh;
 }
 
-.btn-3d {
-  box-shadow: 0 4px 0 0 var(--shadow-color, #0f766e);
-  transition: transform 0.05s ease, box-shadow 0.05s ease;
-}
-
-.btn-3d:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 0 var(--shadow-color, #0f766e);
-}
-
-.btn-3d:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+:where(a, button, [role="button"]):focus-visible {
+  outline: 3px solid var(--color-night);
+  outline-offset: 2px;
 }
 
 .flip-scene {

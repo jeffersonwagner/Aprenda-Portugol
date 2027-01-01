@@ -1,21 +1,16 @@
 import type { Achievement } from "../data/achievements";
+import Star from "./Star";
 
 /** Aviso das conquistas que acabaram de ser ganhas. */
 export default function NewAchievements({ achievements }: { achievements: Achievement[] }) {
   return (
     <div role="status" className="flex w-full flex-col gap-2">
-      {achievements.map(({ id, icon, title, description }) => (
-        <div
-          key={id}
-          className="flex items-center gap-3 motion-safe:animate-rise rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-left"
-        >
-          <span className="text-3xl" aria-hidden>
-            {icon}
-          </span>
+      {achievements.map(({ id, title, description, target }) => (
+        <div key={id} className="flex items-center gap-3 bg-white p-3 motion-safe:animate-rise">
+          <Star filled label={String(target)} className="w-14" />
           <div>
-            <p className="text-xs font-bold text-amber-800">Nova conquista!</p>
-            <p className="font-extrabold text-slate-800">{title}</p>
-            <p className="text-sm text-slate-600">{description}</p>
+            <p className="leading-tight font-bold">Nova conquista: {title}</p>
+            <p className="text-[0.9375rem] text-soft">{description}</p>
           </div>
         </div>
       ))}

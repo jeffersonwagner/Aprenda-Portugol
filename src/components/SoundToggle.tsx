@@ -19,9 +19,12 @@ export default function SoundToggle() {
       onKeyDown={(e) => e.stopPropagation()}
       aria-label={label}
       title={label}
-      className="shrink-0 rounded-lg p-1 text-xl leading-none hover:bg-slate-200"
+      className="flex h-10 w-10 shrink-0 items-center justify-center hover:bg-mist"
     >
-      <span aria-hidden>{on ? "🔊" : "🔇"}</span>
+      <svg viewBox="0 0 24 24" aria-hidden className="w-6" fill="none" stroke="currentColor" strokeWidth="2.4">
+        <path d="M3 9H8L14 4V20L8 15H3Z" fill="currentColor" strokeLinejoin="round" />
+        {on ? <path d="M17.5 8.5A5 5 0 0 1 17.5 15.5" /> : <path d="M17 9L22 15M22 9L17 15" />}
+      </svg>
     </button>
   );
 }

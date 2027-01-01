@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Link } from "react-router-dom";
+import Button from "../components/Button";
 import CodeBlock from "../components/CodeBlock";
 import NewAchievements from "../components/NewAchievements";
 import SoundToggle from "../components/SoundToggle";
@@ -11,17 +12,19 @@ import type { Flashcard, FlashcardLevel, FlashcardResult } from "../types";
 
 type LevelFilter = FlashcardLevel | "todos";
 
-const LEVELS: { id: LevelFilter; label: string; emoji: string }[] = [
-  { id: "facil", label: "Fácil", emoji: "🟢" },
-  { id: "medio", label: "Médio", emoji: "🟡" },
-  { id: "dificil", label: "Difícil", emoji: "🔴" },
-  { id: "todos", label: "Todos", emoji: "🔀" },
+const LEVELS: { id: LevelFilter; label: string }[] = [
+  { id: "facil", label: "Fácil" },
+  { id: "medio", label: "Médio" },
+  { id: "dificil", label: "Difícil" },
+  { id: "todos", label: "Todos" },
 ];
 
+const LEVEL_LABEL = Object.fromEntries(LEVELS.map(({ id, label }) => [id, label]));
+
 const BADGE_CLASSES: Record<FlashcardLevel, string> = {
-  facil: "bg-teal-100 text-teal-800",
-  medio: "bg-amber-100 text-amber-800",
-  dificil: "bg-rose-100 text-rose-800",
+  facil: "bg-sky text-cobalt",
+  medio: "bg-ochre text-night",
+  dificil: "bg-night text-white",
 };
 
 function shuffleArray<T>(items: T[]): T[] {
@@ -38,7 +41,6 @@ function deckForLevel(level: LevelFilter): Flashcard[] {
 }
 
 export default function Flashcards() {
-  const navigate = useNavigate();
   const { state, recordResult, masteredCount } = useFlashcardsProgress();
 
   const [level, setLevel] = useState<LevelFilter>("facil");
@@ -51,6 +53,8 @@ export default function Flashcards() {
   const [streak, setStreak] = useState(0);
   const [showCompletion, setShowCompletion] = useState(false);
   const [earned, setEarned] = useState<Achievement[]>([]);
+
+  const flippedAt = useRef(0);
 
   const card = deck[index];
   const cardIds = cardIdsForLevel(flashcards, level);
@@ -90,8 +94,20 @@ export default function Flashcards() {
     resetCardView();
   }
 
+  function flip() {
+    flippedAt.current = Date.now();
+    setFlipped((f) => !f);
+  }
+
+  /** Depois de um clique, o foco sai do botão, para o espaço continuar virando a carta. */
+  function releaseFocus(e: MouseEvent) {
+    const byPointer = e.detail > 0;
+    if (byPointer && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }
+
   function mark(result: FlashcardResult) {
-    if (!card) return;
+    // "Acertei" aparece no lugar de "Virar carta": um toque duplo não pode valer como resposta
+    if (!card || Date.now() - flippedAt.current < 400) return;
     let bonus = 0;
     if (result === "correct") {
       const newStreak = streak + 1;
@@ -122,8 +138,10 @@ export default function Flashcards() {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === " " || e.key === "Enter") {
+        // Com o foco do teclado num link ou botão, a tecla é dele
+        if ((e.target as Element).closest("a, button")) return;
         e.preventDefault();
-        setFlipped((f) => !f);
+        flip();
       } else if (e.key === "ArrowRight") {
         goNext();
       } else if (e.key === "ArrowLeft") {
@@ -141,79 +159,65 @@ export default function Flashcards() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flipped, index, deck, streak, card]);
 
-  const totalAnswered = sessionCorrect + sessionWrong;
-  const accuracy = totalAnswered > 0 ? Math.round((sessionCorrect / totalAnswered) * 100) : 0;
-
   if (!card) return null;
 
-  return (
-    <main className="mx-auto max-w-xl px-4 pt-6 pb-6 sm:px-6">
-      <button
-        type="button"
-        onClick={() => navigate("/praticar")}
-        className="mb-3 text-sm font-semibold text-slate-400 hover:text-slate-600"
-      >
-        ← Praticar
-      </button>
+  const quietButton = "min-h-11 px-3 font-bold text-cobalt hover:text-night disabled:cursor-not-allowed disabled:text-line";
 
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-slate-800">Flashcards</h1>
+  return (
+    <main onClick={releaseFocus} className="mx-auto max-w-xl px-4 pt-4 pb-6 sm:px-6">
+      <Link to="/praticar" className="font-semibold text-muted hover:text-night">
+        Voltar para Praticar
+      </Link>
+
+      <div className="mb-3 flex items-center justify-between">
+        <h1 className="text-3xl leading-tight font-extrabold">Flashcards</h1>
         <SoundToggle />
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-4 grid grid-cols-4 gap-1">
         {LEVELS.map((l) => (
           <button
             key={l.id}
             type="button"
+            aria-pressed={level === l.id}
             onClick={() => selectLevel(l.id)}
-            className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold transition-colors ${
-              level === l.id
-                ? "border-brand-teal bg-teal-50 text-brand-teal"
-                : "border-slate-200 text-slate-500 hover:border-slate-300"
+            className={`min-h-11 px-2 font-bold transition-colors ${
+              level === l.id ? "bg-cobalt text-white" : "bg-white text-soft hover:text-night"
             }`}
           >
-            {l.emoji} {l.label}
+            {l.label}
           </button>
         ))}
       </div>
 
-      <div className="mb-4 grid grid-cols-3 gap-2">
-        <div className="rounded-xl bg-white p-3 text-center shadow-sm">
-          <p className="text-lg font-black text-brand-teal">
-            {mastered}/{cardIds.length}
-          </p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            dominados
-          </p>
+      <dl className="mb-4 flex gap-8">
+        <div>
+          <dt className="text-[0.9375rem] text-soft">Dominados</dt>
+          <dd className="text-xl leading-tight font-extrabold">
+            {mastered} de {cardIds.length}
+          </dd>
         </div>
-        <div className="rounded-xl bg-white p-3 text-center shadow-sm">
-          <p className="text-lg font-black text-amber-500">{state.totalScore}</p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            pontos
-          </p>
+        <div>
+          <dt className="text-[0.9375rem] text-soft">Pontos</dt>
+          <dd className="text-xl leading-tight font-extrabold">{state.totalScore}</dd>
         </div>
-        <div className="rounded-xl bg-white p-3 text-center shadow-sm">
-          <p
+        <div>
+          <dt className="text-[0.9375rem] text-soft">Acertos seguidos</dt>
+          <dd
             key={streak}
-            className={`text-lg font-black text-brand-indigo ${streak > 0 ? "motion-safe:animate-pop" : ""}`}
+            className={`w-fit text-xl leading-tight font-extrabold ${streak > 0 ? "motion-safe:animate-pop" : ""}`}
           >
             {streak}
-          </p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            sequência
-          </p>
+          </dd>
         </div>
-      </div>
+      </dl>
 
       {showCompletion && (
-        <div className="mb-4 rounded-xl border-2 border-brand-teal bg-teal-50 p-4 text-center">
-          <p className="font-extrabold text-brand-teal">
-            🎉 Nível {level === "todos" ? "completo" : level} dominado!
+        <div role="status" className="mb-4 bg-sky p-4">
+          <p className="text-xl leading-tight font-extrabold text-cobalt">
+            {level === "todos" ? "Você dominou todos os níveis" : `Você dominou o nível ${LEVEL_LABEL[level].toLowerCase()}`}
           </p>
-          <p className="text-sm text-teal-800">
-            Você acertou todos os cards deste nível pelo menos uma vez.
-          </p>
+          <p className="mt-1">Todos os cards daqui já foram acertados pelo menos uma vez.</p>
         </div>
       )}
 
@@ -224,118 +228,77 @@ export default function Flashcards() {
       {/* Com key, a próxima carta já entra de frente; sem ela, a atual desviraria mostrando a resposta nova */}
       <div key={card.id} className="flip-scene mb-4 motion-safe:animate-rise">
         <div
-          className={`flip-card cursor-pointer rounded-2xl shadow-md ${flipped ? "flipped" : ""}`}
-          onClick={() => setFlipped((f) => !f)}
+          className={`flip-card cursor-pointer ${flipped ? "flipped" : ""}`}
+          onClick={flip}
           role="button"
           tabIndex={0}
           aria-label="Virar carta"
         >
-          <div className="flip-face rounded-2xl border-2 border-slate-200 bg-white p-5">
-            <div className="mb-3 flex items-start justify-between gap-2">
-              <h2 className="text-lg font-bold text-slate-800">{card.question}</h2>
-              <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${BADGE_CLASSES[card.level]}`}
-              >
-                {card.level}
+          <div className="flip-face border-t-8 border-ochre bg-white p-5">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <h2 className="text-2xl leading-tight font-extrabold">{card.question}</h2>
+              <span className={`shrink-0 px-2 py-0.5 text-[0.9375rem] font-bold ${BADGE_CLASSES[card.level]}`}>
+                {LEVEL_LABEL[card.level]}
               </span>
             </div>
-            <p className="text-slate-600">{card.content}</p>
+            <p className="text-lg leading-snug">{card.content}</p>
             {showHint && card.hint && (
-              <div className="mt-4 rounded-xl bg-indigo-50 p-3 text-sm text-indigo-900">
-                <strong>💡 Dica:</strong> {card.hint}
-              </div>
-            )}
-            <p className="mt-6 text-center text-xs text-slate-300">
-              Toque no card ou aperte espaço para virar
-            </p>
-          </div>
-
-          <div className="flip-face flip-face-back rounded-2xl border-2 border-slate-200 bg-white p-5">
-            <div className="mb-3 flex items-start justify-between gap-2">
-              <h2 className="text-lg font-bold text-slate-800">{card.answer}</h2>
-              <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${BADGE_CLASSES[card.level]}`}
-              >
-                {card.level}
-              </span>
-            </div>
-            <CodeBlock code={card.solution} className="mb-3" />
-            {card.explanation && (
-              <p className="text-sm text-slate-600">
-                <strong>💡 Explicação:</strong> {card.explanation}
+              <p className="mt-4 bg-sky p-3">
+                <strong>Dica:</strong> {card.hint}
               </p>
             )}
+            <p className="mt-6 text-[0.9375rem] text-muted">Toque na carta para ver a solução.</p>
+          </div>
+
+          <div className="flip-face flip-face-back border-t-8 border-cobalt bg-white p-5">
+            <h2 className="mb-3 text-xl leading-tight font-extrabold">{card.answer}</h2>
+            <CodeBlock code={card.solution} className="mb-3" />
+            {card.explanation && <p className="leading-snug">{card.explanation}</p>}
           </div>
         </div>
       </div>
 
-      <div className="mb-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setFlipped((f) => !f)}
-          className="flex-1 rounded-xl border-2 border-brand-indigo px-3 py-2 text-sm font-bold text-brand-indigo hover:bg-indigo-50"
-        >
-          🔄 Virar
-        </button>
-        {card.hint && (
-          <button
-            type="button"
-            onClick={() => setShowHint((s) => !s)}
-            className="flex-1 rounded-xl border-2 border-slate-300 px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50"
-          >
-            💡 Dica
-          </button>
+      <div className="mb-2 grid grid-cols-2 gap-2">
+        {flipped ? (
+          <>
+            <Button variant="secondary" onClick={() => mark("wrong")}>
+              Errei
+            </Button>
+            <Button onClick={() => mark("correct")}>Acertei</Button>
+          </>
+        ) : (
+          <>
+            <Button variant="secondary" disabled={!card.hint} onClick={() => setShowHint((s) => !s)}>
+              {showHint ? "Esconder dica" : "Ver dica"}
+            </Button>
+            <Button onClick={flip}>Virar carta</Button>
+          </>
         )}
-        <button
-          type="button"
-          onClick={() => mark("correct")}
-          disabled={!flipped}
-          className="flex-1 rounded-xl bg-brand-teal px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          ✅ Acertei
-        </button>
-        <button
-          type="button"
-          onClick={() => mark("wrong")}
-          disabled={!flipped}
-          className="flex-1 rounded-xl bg-brand-rose px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          ❌ Errei
-        </button>
       </div>
 
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={goPrev}
-          disabled={index === 0}
-          className="rounded-xl px-3 py-2 text-sm font-bold text-slate-500 disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          ⬅️ Anterior
+      <div className="mb-4 flex items-center justify-between">
+        <button type="button" onClick={goPrev} disabled={index === 0} className={quietButton}>
+          Anterior
         </button>
-        <span className="text-sm font-semibold text-slate-400">
-          {index + 1} / {deck.length}
+        <span className="font-semibold text-soft tabular-nums">
+          {index + 1} de {deck.length}
         </span>
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={index === deck.length - 1}
-          className="rounded-xl px-3 py-2 text-sm font-bold text-slate-500 disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          Próximo ➡️
-        </button>
-        <button
-          type="button"
-          onClick={shuffleDeck}
-          className="rounded-xl px-3 py-2 text-sm font-bold text-brand-indigo"
-        >
-          🔀 Embaralhar
+        <button type="button" onClick={goNext} disabled={index === deck.length - 1} className={quietButton}>
+          Próxima
         </button>
       </div>
 
-      <p className="text-center text-xs text-slate-400">
-        Nesta sessão: {sessionCorrect} acertos, {sessionWrong} erros ({accuracy}% de
-        precisão) · Atalhos: espaço vira, ← → navega, 1 acertei, 2 errei, H dica
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[0.9375rem] text-soft">
+        <p>
+          Nesta sessão: {sessionCorrect} {sessionCorrect === 1 ? "acerto" : "acertos"} e {sessionWrong}{" "}
+          {sessionWrong === 1 ? "erro" : "erros"}.
+        </p>
+        <button type="button" onClick={shuffleDeck} className="py-1 font-bold text-cobalt underline hover:text-night">
+          Embaralhar cartas
+        </button>
+      </div>
+      <p className="mt-3 hidden text-[0.9375rem] text-muted md:block">
+        No teclado: espaço vira a carta, as setas navegam, 1 marca acerto, 2 marca erro e H mostra a dica.
       </p>
     </main>
   );

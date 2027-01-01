@@ -10,7 +10,6 @@ export const lessons: Lesson[] = [
     unitId: "primeiros-passos",
     title: "O que é Portugol?",
     description: "Conheça a estrutura básica de um programa",
-    icon: "💻",
     exercises: [
       {
         id: "pp-1-1",
@@ -69,7 +68,6 @@ export const lessons: Lesson[] = [
     unitId: "primeiros-passos",
     title: "Comentários e Blocos",
     description: "Documente seu código e entenda os blocos { }",
-    icon: "📝",
     exercises: [
       {
         id: "pp-2-1",
@@ -142,7 +140,6 @@ export const lessons: Lesson[] = [
     unitId: "primeiros-passos",
     title: "Desafio de Código",
     description: "Escreva seu primeiro programa do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "pp-3-1",
@@ -163,7 +160,6 @@ export const lessons: Lesson[] = [
     unitId: "entrada-saida",
     title: "Variáveis e Tipos",
     description: "inteiro, real, cadeia, caracter e logico",
-    icon: "🔤",
     exercises: [
       {
         id: "es-1-1",
@@ -211,7 +207,6 @@ export const lessons: Lesson[] = [
     unitId: "entrada-saida",
     title: "Leia e Escreva",
     description: "Interaja com o usuário",
-    icon: "🎤",
     exercises: [
       {
         id: "es-2-1",
@@ -266,7 +261,6 @@ export const lessons: Lesson[] = [
     unitId: "entrada-saida",
     title: "Desafio de Código",
     description: "Leia um dado e exiba uma saudação",
-    icon: "⌨️",
     exercises: [
       {
         id: "es-3-1",
@@ -287,7 +281,6 @@ export const lessons: Lesson[] = [
     unitId: "decisoes",
     title: "Se... Senão",
     description: "Tome decisões no seu programa",
-    icon: "🔀",
     exercises: [
       {
         id: "dec-1-1",
@@ -349,7 +342,6 @@ export const lessons: Lesson[] = [
     unitId: "decisoes",
     title: "Operadores Relacionais e Lógicos",
     description: "Compare valores e combine condições",
-    icon: "⚖️",
     exercises: [
       {
         id: "dec-2-1",
@@ -405,7 +397,6 @@ export const lessons: Lesson[] = [
     unitId: "decisoes",
     title: "Desafio de Código",
     description: "Escreva uma decisão condicional do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "dec-3-1",
@@ -427,7 +418,6 @@ export const lessons: Lesson[] = [
     unitId: "repeticoes",
     title: "Para (i = ...; ...; ...)",
     description: "Repita comandos um número definido de vezes",
-    icon: "🔁",
     exercises: [
       {
         id: "rep-1-1",
@@ -481,7 +471,6 @@ export const lessons: Lesson[] = [
     unitId: "repeticoes",
     title: "Enquanto e Faça...Enquanto",
     description: "Repita comandos enquanto uma condição for válida",
-    icon: "🔄",
     exercises: [
       {
         id: "rep-2-1",
@@ -550,7 +539,6 @@ export const lessons: Lesson[] = [
     unitId: "repeticoes",
     title: "Desafio de Código",
     description: "Escreva um laço do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "rep-3-1",
@@ -571,7 +559,6 @@ export const lessons: Lesson[] = [
     unitId: "vetores",
     title: "Declarando Vetores",
     description: "Armazene várias informações em uma variável",
-    icon: "📊",
     exercises: [
       {
         id: "vet-1-1",
@@ -630,7 +617,6 @@ export const lessons: Lesson[] = [
     unitId: "vetores",
     title: "Percorrendo Vetores",
     description: "Use laços para ler e exibir vetores",
-    icon: "🧮",
     exercises: [
       {
         id: "vet-2-1",
@@ -683,7 +669,6 @@ export const lessons: Lesson[] = [
     unitId: "vetores",
     title: "Desafio de Código",
     description: "Percorra um vetor do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "vet-3-1",
@@ -703,7 +688,6 @@ export const lessons: Lesson[] = [
     unitId: "funcoes",
     title: "Funções com Retorno",
     description: "Blocos de código que devolvem um valor",
-    icon: "⚙️",
     exercises: [
       {
         id: "fun-1-1",
@@ -760,7 +744,6 @@ export const lessons: Lesson[] = [
     unitId: "funcoes",
     title: "Funções sem Retorno",
     description: "O equivalente aos 'procedimentos' de outros dialetos",
-    icon: "🧩",
     exercises: [
       {
         id: "fun-2-1",
@@ -823,7 +806,6 @@ export const lessons: Lesson[] = [
     unitId: "funcoes",
     title: "Desafio de Código",
     description: "Complete uma função do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "fun-3-1",
@@ -843,7 +825,6 @@ export const lessons: Lesson[] = [
     unitId: "operadores-aritmeticos",
     title: "Operadores e Precedência",
     description: "+ - * / % e a ordem das operações",
-    icon: "➗",
     exercises: [
       {
         id: "ar-1-1",
@@ -900,7 +881,6 @@ export const lessons: Lesson[] = [
     unitId: "operadores-aritmeticos",
     title: "Divisão Inteira e Módulo",
     description: "O que acontece ao dividir dois inteiros",
-    icon: "🧮",
     exercises: [
       {
         id: "ar-2-1",
@@ -955,7 +935,6 @@ export const lessons: Lesson[] = [
     unitId: "operadores-aritmeticos",
     title: "Desafio de Código",
     description: "Calcule um resto de divisão do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "ar-3-1",
@@ -976,7 +955,6 @@ export const lessons: Lesson[] = [
     unitId: "escolha-caso",
     title: "Escolha (switch)",
     description: "Testando vários valores possíveis de uma variável",
-    icon: "🎯",
     exercises: [
       {
         id: "esc-1-1",
@@ -1037,7 +1015,6 @@ export const lessons: Lesson[] = [
     unitId: "escolha-caso",
     title: "Desafio de Código",
     description: "Escreva uma estrutura escolha do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "esc-2-1",
@@ -1059,7 +1036,6 @@ export const lessons: Lesson[] = [
     unitId: "matrizes",
     title: "Declarando Matrizes",
     description: "Vetores de duas dimensões (linhas e colunas)",
-    icon: "🗂️",
     exercises: [
       {
         id: "mat-1-1",
@@ -1119,7 +1095,6 @@ export const lessons: Lesson[] = [
     unitId: "matrizes",
     title: "Percorrendo Matrizes",
     description: "Laços aninhados e passagem por referência",
-    icon: "🔲",
     exercises: [
       {
         id: "mat-2-1",
@@ -1185,7 +1160,6 @@ export const lessons: Lesson[] = [
     unitId: "matrizes",
     title: "Desafio de Código",
     description: "Escreva uma matriz do zero",
-    icon: "⌨️",
     exercises: [
       {
         id: "mat-3-1",
@@ -1205,7 +1179,6 @@ export const lessons: Lesson[] = [
     unitId: "textos",
     title: "A Biblioteca Texto",
     description: "Funções prontas para trabalhar com cadeias",
-    icon: "📚",
     exercises: [
       {
         id: "txt-1-1",
@@ -1273,7 +1246,6 @@ export const lessons: Lesson[] = [
     unitId: "textos",
     title: "Letra por Letra",
     description: "Lendo cada caractere de uma cadeia",
-    icon: "🔤",
     exercises: [
       {
         id: "txt-2-1",
@@ -1339,7 +1311,6 @@ export const lessons: Lesson[] = [
     unitId: "textos",
     title: "Buscar, Recortar e Trocar",
     description: "Encontrando e transformando partes de um texto",
-    icon: "✂️",
     exercises: [
       {
         id: "txt-3-1",
@@ -1394,7 +1365,6 @@ export const lessons: Lesson[] = [
     unitId: "textos",
     title: "Desafio de Código",
     description: "Percorra um texto de trás para frente",
-    icon: "⌨️",
     exercises: [
       {
         id: "txt-4-1",
@@ -1414,7 +1384,6 @@ export const lessons: Lesson[] = [
     unitId: "recursao",
     title: "Chamando a Si Mesma",
     description: "O que é recursão e como ela termina",
-    icon: "🔁",
     exercises: [
       {
         id: "rec-1-1",
@@ -1476,7 +1445,6 @@ export const lessons: Lesson[] = [
     unitId: "recursao",
     title: "Devolvendo Valores",
     description: "Recursão com retorne: fatorial e somas",
-    icon: "🧮",
     exercises: [
       {
         id: "rec-2-1",
@@ -1542,7 +1510,6 @@ export const lessons: Lesson[] = [
     unitId: "recursao",
     title: "A Ordem das Chamadas",
     description: "O que acontece na ida e na volta",
-    icon: "🔎",
     exercises: [
       {
         id: "rec-3-1",
@@ -1608,7 +1575,6 @@ export const lessons: Lesson[] = [
     unitId: "recursao",
     title: "Desafio de Código",
     description: "Escreva uma função recursiva",
-    icon: "⌨️",
     exercises: [
       {
         id: "rec-4-1",

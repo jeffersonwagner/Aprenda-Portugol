@@ -1,38 +1,29 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const TABS = [
-  { path: "/", label: "Trilha", icon: "🗺️" },
-  { path: "/praticar", label: "Praticar", icon: "🎯" },
-  { path: "/conquistas", label: "Conquistas", icon: "🏆" },
+  { path: "/", label: "Mural" },
+  { path: "/praticar", label: "Praticar" },
+  { path: "/conquistas", label: "Conquistas" },
 ];
 
-export default function TabBar() {
-  const location = useLocation();
-  const navigate = useNavigate();
-
+/** Seções do app: no cabeçalho em telas largas, embaixo no celular. */
+export default function TabBar({ className = "" }: { className?: string }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 flex border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">
-      {TABS.map((tab) => {
-        const isActive =
-          tab.path === "/"
-            ? location.pathname === "/"
-            : location.pathname.startsWith(tab.path);
-        return (
-          <button
-            key={tab.path}
-            type="button"
-            onClick={() => navigate(tab.path)}
-            className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-bold transition-colors ${
-              isActive ? "text-brand-teal" : "text-slate-400"
-            }`}
-          >
-            <span className="text-xl" aria-hidden>
-              {tab.icon}
-            </span>
-            {tab.label}
-          </button>
-        );
-      })}
+    <nav aria-label="Seções" className={className}>
+      {TABS.map(({ path, label }) => (
+        <NavLink
+          key={path}
+          to={path}
+          end={path === "/"}
+          className={({ isActive }) =>
+            `flex items-center justify-center border-y-4 border-b-transparent px-3 font-semibold transition-colors ${
+              isActive ? "border-t-cobalt text-cobalt" : "border-t-transparent text-muted hover:text-night"
+            }`
+          }
+        >
+          {label}
+        </NavLink>
+      ))}
     </nav>
   );
 }

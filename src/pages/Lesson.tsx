@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import HeartsBar from "../components/HeartsBar";
+import Button from "../components/Button";
+import Feedback from "../components/Feedback";
 import LessonComplete from "../components/LessonComplete";
 import LessonFailed from "../components/LessonFailed";
-import ProgressBar from "../components/ProgressBar";
+import LessonFrieze from "../components/LessonFrieze";
 import SoundToggle from "../components/SoundToggle";
 import CodeEditor from "../components/exercises/CodeEditor";
 import FillBlank from "../components/exercises/FillBlank";
@@ -12,11 +13,10 @@ import OrderBlocks from "../components/exercises/OrderBlocks";
 import { getLessonById } from "../data/lessons";
 import { checkAnswer, isAnswerComplete, type Answer } from "../lib/exercise";
 import type { Exercise } from "../types";
-import { accentShadow } from "../lib/style";
 import { useProgress, type LessonResultOutput } from "../state/progress";
 import { sound } from "../state/sound";
 
-const MAX_HEARTS = 5;
+const MAX_ATTEMPTS = 5;
 
 type Phase = "playing" | "complete" | "failed";
 
@@ -31,9 +31,9 @@ export default function LessonPage() {
   const [answer, setAnswer] = useState<Answer>(null);
   const [submitted, setSubmitted] = useState(false);
   const [lastCorrect, setLastCorrect] = useState(false);
-  const [hearts, setHearts] = useState(MAX_HEARTS);
-  const [mistakes, setMistakes] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [attempts, setAttempts] = useState(MAX_ATTEMPTS);
+  /** Acerto ou erro de cada exercício já respondido. */
+  const [results, setResults] = useState<boolean[]>([]);
   const [phase, setPhase] = useState<Phase>("playing");
   const [result, setResult] = useState<LessonResultOutput | null>(null);
 
@@ -46,9 +46,8 @@ export default function LessonPage() {
     setAnswer(initialAnswerFor(lesson?.exercises[0]));
     setSubmitted(false);
     setLastCorrect(false);
-    setHearts(MAX_HEARTS);
-    setMistakes(0);
-    setCorrectCount(0);
+    setAttempts(MAX_ATTEMPTS);
+    setResults([]);
     setPhase("playing");
     setResult(null);
   }
@@ -64,22 +63,19 @@ export default function LessonPage() {
   }
 
   const exercise = lesson.exercises[currentIndex];
+  const correctCount = results.filter(Boolean).length;
 
   function handleSubmit() {
     const isCorrect = checkAnswer(exercise, answer);
     setLastCorrect(isCorrect);
     setSubmitted(true);
     sound.play(isCorrect ? "correct" : "wrong");
-    if (isCorrect) {
-      setCorrectCount((c) => c + 1);
-    } else {
-      setMistakes((m) => m + 1);
-      setHearts((h) => Math.max(0, h - 1));
-    }
+    setResults([...results, isCorrect]);
+    if (!isCorrect) setAttempts(attempts - 1);
   }
 
   function handleContinue() {
-    if (hearts <= 0 && !lastCorrect) {
+    if (attempts <= 0 && !lastCorrect) {
       setPhase("failed");
       sound.play("failed");
       return;
@@ -89,7 +85,7 @@ export default function LessonPage() {
         lessonId: lesson!.id,
         totalExercises: lesson!.exercises.length,
         correctCount,
-        mistakes,
+        mistakes: results.length - correctCount,
       });
       setResult(output);
       setPhase("complete");
@@ -105,10 +101,10 @@ export default function LessonPage() {
   if (phase === "complete" && result) {
     return (
       <LessonComplete
+        lesson={lesson}
         stars={result.stars}
         xpGained={result.xpGained}
         correctCount={correctCount}
-        total={lesson.exercises.length}
         newAchievements={result.newAchievements}
         onContinue={() => navigate("/")}
       />
@@ -116,129 +112,87 @@ export default function LessonPage() {
   }
 
   if (phase === "failed") {
-    return (
-      <LessonFailed onRetry={resetAttempt} onExit={() => navigate("/")} />
-    );
+    return <LessonFailed lesson={lesson} onRetry={resetAttempt} onExit={() => navigate("/")} />;
   }
 
+  const feedback = submitted ? <Feedback correct={lastCorrect} explanation={exercise.explanation} /> : null;
+
   return (
-    <div className="bg-slate-50">
-      <div className="flex min-h-svh flex-col">
-        <header className="flex items-center gap-3 px-4 py-4 sm:px-6">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            aria-label="Sair da lição"
-            className="text-2xl text-slate-400 hover:text-slate-600"
-          >
-            ✕
-          </button>
-          <ProgressBar value={currentIndex} max={lesson.exercises.length} />
-          <HeartsBar hearts={hearts} maxHearts={MAX_HEARTS} />
-          <SoundToggle />
-        </header>
-
-        <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-32 sm:px-6">
-          <div className={submitted && !lastCorrect ? "motion-safe:animate-shake" : ""}>
-            {exercise.type === "multiple-choice" && (
-              <MultipleChoice
-                key={exercise.id}
-                exercise={exercise}
-                answer={typeof answer === "number" ? answer : null}
-                submitted={submitted}
-                onChange={setAnswer}
-              />
-            )}
-            {exercise.type === "fill-blank" && (
-              <FillBlank
-                key={exercise.id}
-                exercise={exercise}
-                answer={typeof answer === "string" ? answer : null}
-                submitted={submitted}
-                onChange={setAnswer}
-              />
-            )}
-            {exercise.type === "order-blocks" && (
-              <OrderBlocks
-                key={exercise.id}
-                exercise={exercise}
-                submitted={submitted}
-                onChange={setAnswer}
-              />
-            )}
-            {exercise.type === "code" && (
-              <CodeEditor
-                key={exercise.id}
-                exercise={exercise}
-                answer={typeof answer === "string" ? answer : null}
-                submitted={submitted}
-                onChange={setAnswer}
-              />
-            )}
-          </div>
-        </main>
-      </div>
-
-      {/* Ocupa o pb-32 de main. Um rodapé mais alto que isso aumenta a rolagem em vez de cobrir as opções. */}
-      <div className="pointer-events-none sticky bottom-0 -mt-32 flex min-h-32 flex-col justify-end">
-        <footer
-          className={`pointer-events-auto border-t px-4 py-4 sm:px-6 ${
-            submitted
-              ? lastCorrect
-                ? "border-green-200 bg-green-50"
-                : "border-red-200 bg-red-50"
-              : "border-slate-200 bg-white"
-          }`}
+    <div className="mx-auto flex min-h-svh max-w-4xl flex-col">
+      <header className="flex h-14 items-center gap-2 px-2 sm:px-4">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          aria-label="Sair da lição"
+          className="flex h-10 w-10 shrink-0 items-center justify-center hover:bg-mist"
         >
-          <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-4">
+          <svg viewBox="0 0 24 24" aria-hidden className="w-6" stroke="currentColor" strokeWidth="3">
+            <path d="M5 5L19 19M19 5L5 19" />
+          </svg>
+        </button>
+        <p className="min-w-0 flex-1 truncate text-lg font-semibold">{lesson.title}</p>
+        <p
+          key={attempts}
+          className={`font-semibold whitespace-nowrap ${attempts < MAX_ATTEMPTS ? "text-brick motion-safe:animate-pop" : ""}`}
+        >
+          {attempts} {attempts === 1 ? "tentativa" : "tentativas"}
+        </p>
+        <SoundToggle />
+      </header>
+
+      <div className="flex flex-1 flex-col md:flex-row md:gap-10 md:px-4 md:pt-4">
+        <LessonFrieze unitId={lesson.unitId} total={lesson.exercises.length} results={results} />
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <main className="flex-1 px-4 py-6 sm:px-6 md:flex-none md:px-0 md:pt-0">
+            <div className={submitted && !lastCorrect ? "motion-safe:animate-shake" : ""}>
+              {exercise.type === "multiple-choice" && (
+                <MultipleChoice
+                  key={exercise.id}
+                  exercise={exercise}
+                  answer={typeof answer === "number" ? answer : null}
+                  submitted={submitted}
+                  feedback={feedback}
+                  onChange={setAnswer}
+                />
+              )}
+              {exercise.type === "fill-blank" && (
+                <FillBlank
+                  key={exercise.id}
+                  exercise={exercise}
+                  answer={typeof answer === "string" ? answer : null}
+                  submitted={submitted}
+                  onChange={setAnswer}
+                />
+              )}
+              {exercise.type === "order-blocks" && (
+                <OrderBlocks key={exercise.id} exercise={exercise} submitted={submitted} onChange={setAnswer} />
+              )}
+              {exercise.type === "code" && (
+                <CodeEditor
+                  key={exercise.id}
+                  exercise={exercise}
+                  answer={typeof answer === "string" ? answer : null}
+                  submitted={submitted}
+                  onChange={setAnswer}
+                />
+              )}
+            </div>
+            {exercise.type !== "multiple-choice" && <div className="mt-3">{feedback}</div>}
+          </main>
+
+          <div className="sticky bottom-0 bg-plaster px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 md:px-0">
             {submitted ? (
-              <div className="flex-1 motion-safe:animate-rise">
-                <p
-                  className={`text-lg font-extrabold ${
-                    lastCorrect ? "text-green-700" : "text-red-700"
-                  }`}
-                >
-                  {lastCorrect ? (
-                    <>
-                      Certinho! <span className="inline-block motion-safe:animate-pop">🎉</span>
-                    </>
-                  ) : (
-                    "Não foi dessa vez"
-                  )}
-                </p>
-                {exercise.explanation && (
-                  <p className="text-sm text-slate-500">
-                    {exercise.explanation}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="flex-1" />
-            )}
-            {submitted ? (
-              <button
-                type="button"
-                onClick={handleContinue}
-                style={accentShadow(lastCorrect ? "#0f766e" : "#be123c")}
-                className={`btn-3d rounded-2xl px-8 py-3 text-base font-extrabold text-white ${
-                  lastCorrect ? "bg-brand-teal" : "bg-brand-rose"
-                }`}
-              >
+              <Button onClick={handleContinue} className="w-full">
                 Continuar
-              </button>
+              </Button>
             ) : (
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={!isAnswerComplete(exercise, answer)}
-                style={accentShadow("#0f766e")}
-                className="btn-3d rounded-2xl bg-brand-teal px-8 py-3 text-base font-extrabold text-white"
-              >
+              <Button onClick={handleSubmit} disabled={!isAnswerComplete(exercise, answer)} className="w-full">
                 Verificar
-              </button>
+              </Button>
             )}
           </div>
-        </footer>
+        </div>
       </div>
     </div>
   );

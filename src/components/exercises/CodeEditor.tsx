@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { CodeExercise } from "../../types";
 import { execute, normalizeOutput, type RunResult } from "../../lib/portugol";
+import Button from "../Button";
 
 interface Props {
   exercise: CodeExercise;
@@ -36,9 +37,9 @@ export default function CodeEditor({ exercise, answer, submitted, onChange }: Pr
 
   return (
     <div>
-      <h3 className="mb-2 text-xl font-bold text-slate-800">{exercise.prompt}</h3>
+      <h1 className="mb-3 text-2xl leading-tight font-extrabold">{exercise.prompt}</h1>
       {exercise.inputs && exercise.inputs.length > 0 && (
-        <p className="mb-3 text-sm text-slate-500">
+        <p className="mb-3 text-soft">
           Entradas simuladas, na ordem em que seu programa vai "ler":{" "}
           <span className="font-mono">{exercise.inputs.join(", ")}</span>
         </p>
@@ -50,43 +51,39 @@ export default function CodeEditor({ exercise, answer, submitted, onChange }: Pr
         disabled={submitted}
         spellCheck={false}
         rows={12}
-        className="mb-3 w-full resize-y rounded-xl bg-slate-800 p-3 font-mono text-sm text-slate-100 outline-none disabled:opacity-80"
+        aria-label="Seu programa"
+        className="block w-full resize-y bg-night p-4 font-mono text-sm leading-relaxed text-white outline-none focus-visible:ring-4 focus-visible:ring-ochre"
       />
 
-      <button
-        type="button"
-        onClick={handleRun}
-        disabled={submitted}
-        className="mb-3 rounded-lg border-2 border-brand-indigo px-4 py-2 text-sm font-bold text-brand-indigo transition-colors hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        ▶ Executar
-      </button>
+      <Button variant="secondary" onClick={handleRun} disabled={submitted} className="my-3">
+        Executar
+      </Button>
 
       {lastRun && (
-        <div className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">
+        <div className="mb-3 bg-white p-4">
+          <p className="mb-1 font-bold">
             Saída do console
           </p>
           {lastRun.error ? (
-            <pre className="whitespace-pre-wrap font-mono text-sm text-brand-rose">
+            <pre className="whitespace-pre-wrap font-mono text-sm text-brick">
               {lastRun.error}
             </pre>
           ) : (
-            <pre className="whitespace-pre-wrap font-mono text-sm text-slate-700">
+            <pre className="whitespace-pre-wrap font-mono text-sm">
               {lastRun.output || "(nenhuma saída)"}
             </pre>
           )}
           {submitted && (
             <p
-              className={`mt-2 text-sm font-bold ${
-                passed ? "text-brand-teal" : "text-brand-rose"
+              className={`mt-2 font-bold ${
+                passed ? "text-cobalt" : "text-brick"
               }`}
             >
-              {passed ? "Saída corresponde ao esperado ✓" : "A saída ainda não é a esperada."}
+              {passed ? "A saída é a esperada." : "A saída ainda não é a esperada."}
             </p>
           )}
           {submitted && !passed && exercise.hint && (
-            <p className="mt-2 text-sm text-slate-500">💡 {exercise.hint}</p>
+            <p className="mt-2 text-soft">Dica: {exercise.hint}</p>
           )}
         </div>
       )}

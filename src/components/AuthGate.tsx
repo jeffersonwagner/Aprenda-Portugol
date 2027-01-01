@@ -11,7 +11,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-svh items-center justify-center bg-slate-50 text-slate-400">
+      <div className="flex min-h-svh items-center justify-center text-muted">
         Carregando...
       </div>
     );

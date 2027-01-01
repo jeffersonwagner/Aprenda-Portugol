@@ -1,40 +1,27 @@
-import { accentShadow } from "../lib/style";
+import type { Lesson } from "../types";
+import Button from "./Button";
+import Tile from "./Tile";
 
 interface LessonFailedProps {
+  lesson: Lesson;
   onRetry: () => void;
   onExit: () => void;
 }
 
-export default function LessonFailed({ onRetry, onExit }: LessonFailedProps) {
+export default function LessonFailed({ lesson, onRetry, onExit }: LessonFailedProps) {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 px-6 text-center">
-      <p className="mb-4 text-6xl motion-safe:animate-shake" aria-hidden>
-        💔
+    <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center px-4 py-8 sm:px-6">
+      <Tile unitId={lesson.unitId} state="wrong" className="mb-6 w-28 motion-safe:animate-shake" />
+      <h1 className="text-3xl leading-tight font-extrabold">As tentativas acabaram</h1>
+      <p className="mt-1 mb-6 text-lg text-soft">
+        Tente a lição de novo. As peças que você já assentou continuam no mural.
       </p>
-      <h1 className="mb-2 text-3xl font-extrabold text-slate-800">
-        Você ficou sem corações
-      </h1>
-      <p className="mb-10 text-slate-500">
-        Sem problemas! Revise a lição e tente novamente.
-      </p>
-
-      <div className="flex w-full max-w-xs flex-col gap-3">
-        <button
-          type="button"
-          onClick={onRetry}
-          style={accentShadow("#4338ca")}
-          className="btn-3d w-full rounded-2xl bg-brand-indigo py-4 text-lg font-extrabold text-white"
-        >
-          Tentar novamente
-        </button>
-        <button
-          type="button"
-          onClick={onExit}
-          className="w-full rounded-2xl py-3 text-base font-bold text-slate-400 hover:text-slate-600"
-        >
-          Sair da lição
-        </button>
+      <div className="flex flex-col gap-3">
+        <Button onClick={onRetry}>Tentar de novo</Button>
+        <Button variant="secondary" onClick={onExit}>
+          Voltar ao mural
+        </Button>
       </div>
-    </div>
+    </main>
   );
 }
