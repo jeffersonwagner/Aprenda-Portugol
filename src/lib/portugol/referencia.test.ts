@@ -86,3 +86,18 @@ describe("argumento recusado por um parâmetro com &", () => {
     expect(erro(programa(ALTERA, "altera()"))).toMatch(/espera 1 parâmetro, mas recebeu 0/);
   });
 });
+
+// Saídas conferidas no núcleo oficial do Portugol Studio (verificacao/programas/sondas-7, *_ref_*)
+describe("variável passada com & só dentro de um caso ou de uma matriz entre chaves", () => {
+  const programa = (comandos: string) =>
+    `programa\n{\nfuncao inteiro soma1(inteiro &x)\n{\nx = x + 1\nretorne x\n}\nfuncao inicio()\n{\ninteiro a = 1, b = 1, z = soma1(a)\n${comandos}\n}\n}`;
+
+  it("é recusada, porque o Portugol Studio não percebe a chamada", () => {
+    expect(erro(programa("inteiro m[1][1] = {{soma1(b)}}"))).toContain("'b'");
+    expect(erro(programa('escolha (2) { caso soma1(b): escreva("s") }'))).toContain("'b'");
+  });
+
+  it("funciona se também for passada em outro lugar", () => {
+    expect(saida(programa("inteiro m[1][1] = {{soma1(a)}}\nescreva(m[0][0], z)"))).toBe("32");
+  });
+});

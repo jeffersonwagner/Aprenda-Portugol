@@ -111,6 +111,8 @@ class Checker {
   private compiled = true;
   /** Dentro de um `caso` ou de uma matriz entre chaves, onde o Portugol Studio não percebe as chamadas. */
   private callsAreMissed = false;
+  /** Variáveis passadas com & onde a chamada não é percebida: precisam ser passadas também em outro lugar. */
+  private missedReferences: { node: VarDeclEntry | Param; name: string; line: number }[] = [];
 
   constructor(program: Program) {
     this.program = program;
@@ -137,6 +139,10 @@ class Checker {
     }
     for (const decl of globals) this.checkVarDecl(decl, true);
     for (const fn of functions) this.checkFunction(fn);
+    for (const { node, name, line } of this.missedReferences) {
+      this.line = line;
+      if (!node.shared) this.fail(`Faça esta chamada num comando separado: o Portugol Studio não aceita passar '${name}' direto aqui`);
+    }
     for (const fn of functions) {
       if (!this.isCompiled(fn)) continue;
       checkFlow(fn, this.declarationOf, (message, line) => {
@@ -427,9 +433,10 @@ class Checker {
   }
 
   private withMissedCalls<T>(body: () => T): T {
+    const outer = this.callsAreMissed;
     this.callsAreMissed = true;
     const result = body();
-    this.callsAreMissed = false;
+    this.callsAreMissed = outer;
     return result;
   }
 
@@ -661,7 +668,10 @@ class Checker {
       else this.fail(message);
     }
     if (variable.dims === 0 && variable.node && !("byRef" in variable.node && variable.node.byRef)) {
-      variable.node.shared = true;
+      if (!this.callsAreMissed) variable.node.shared = true;
+      else if (this.compiled) {
+        this.missedReferences.push({ node: variable.node, name: (arg as { name: string }).name, line: this.line });
+      }
     }
   }
 
