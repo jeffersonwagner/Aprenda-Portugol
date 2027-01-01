@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CodeBlock from "../components/CodeBlock";
 import NewAchievements from "../components/NewAchievements";
+import SoundToggle from "../components/SoundToggle";
 import type { Achievement } from "../data/achievements";
 import { flashcards } from "../data/flashcards";
 import { cardIdsForLevel, useFlashcardsProgress } from "../state/flashcardsProgress";
+import { sound } from "../state/sound";
 import type { Flashcard, FlashcardLevel, FlashcardResult } from "../types";
 
 type LevelFilter = FlashcardLevel | "todos";
@@ -104,11 +106,13 @@ export default function Flashcards() {
 
     const mergedResults = { ...state.results, [card.id]: result };
     const allMastered = deck.every((c) => mergedResults[c.id] === "correct");
+    const finished = index === deck.length - 1 && allMastered;
+    sound.play(finished ? "complete" : result);
 
     if (index < deck.length - 1) {
       setIndex((i) => i + 1);
       resetCardView();
-    } else if (allMastered) {
+    } else if (finished) {
       setShowCompletion(true);
     } else {
       resetCardView();
@@ -152,7 +156,10 @@ export default function Flashcards() {
         ← Praticar
       </button>
 
-      <h1 className="mb-4 text-2xl font-extrabold text-slate-800">Flashcards</h1>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-extrabold text-slate-800">Flashcards</h1>
+        <SoundToggle />
+      </div>
 
       <div className="mb-4 flex flex-wrap gap-2">
         {LEVELS.map((l) => (

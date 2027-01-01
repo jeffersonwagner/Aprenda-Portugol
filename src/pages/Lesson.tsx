@@ -4,6 +4,7 @@ import HeartsBar from "../components/HeartsBar";
 import LessonComplete from "../components/LessonComplete";
 import LessonFailed from "../components/LessonFailed";
 import ProgressBar from "../components/ProgressBar";
+import SoundToggle from "../components/SoundToggle";
 import CodeEditor from "../components/exercises/CodeEditor";
 import FillBlank from "../components/exercises/FillBlank";
 import MultipleChoice from "../components/exercises/MultipleChoice";
@@ -13,6 +14,7 @@ import { checkAnswer, isAnswerComplete, type Answer } from "../lib/exercise";
 import type { Exercise } from "../types";
 import { accentShadow } from "../lib/style";
 import { useProgress, type LessonResultOutput } from "../state/progress";
+import { sound } from "../state/sound";
 
 const MAX_HEARTS = 5;
 
@@ -67,6 +69,7 @@ export default function LessonPage() {
     const isCorrect = checkAnswer(exercise, answer);
     setLastCorrect(isCorrect);
     setSubmitted(true);
+    sound.play(isCorrect ? "correct" : "wrong");
     if (isCorrect) {
       setCorrectCount((c) => c + 1);
     } else {
@@ -78,6 +81,7 @@ export default function LessonPage() {
   function handleContinue() {
     if (hearts <= 0 && !lastCorrect) {
       setPhase("failed");
+      sound.play("failed");
       return;
     }
     if (currentIndex + 1 >= lesson!.exercises.length) {
@@ -89,6 +93,7 @@ export default function LessonPage() {
       });
       setResult(output);
       setPhase("complete");
+      sound.play("complete");
       return;
     }
     setCurrentIndex(currentIndex + 1);
@@ -119,7 +124,7 @@ export default function LessonPage() {
   return (
     <div className="bg-slate-50">
       <div className="flex min-h-svh flex-col">
-        <header className="flex items-center gap-4 px-4 py-4 sm:px-6">
+        <header className="flex items-center gap-3 px-4 py-4 sm:px-6">
           <button
             type="button"
             onClick={() => navigate("/")}
@@ -130,6 +135,7 @@ export default function LessonPage() {
           </button>
           <ProgressBar value={currentIndex} max={lesson.exercises.length} />
           <HeartsBar hearts={hearts} maxHearts={MAX_HEARTS} />
+          <SoundToggle />
         </header>
 
         <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-32 sm:px-6">
