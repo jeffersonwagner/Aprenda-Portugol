@@ -1,0 +1,500 @@
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"lidos":[],"nome":"11-09","saida":"w|N","erros":[]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"lidos":[],"nome":"11-20","saida":"0|w|","erros":[]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"lidos":[],"nome":"124-78","saida":"w|","erros":[]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"lidos":[],"nome":"155-86","saida":"w|","erros":[]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"nome":"124-91","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 1 elemento. Remova 2 elementos para corrigir o problema"]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"nome":"155-99","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 1 elemento. Remova 2 elementos para corrigir o problema"]}
+{"avisos":["O Vetor w0 tem tamanho [1] e pode ser substituido por uma variável"],"nome":"62-04","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 1 elemento. Remova 4 elementos para corrigir o problema"]}
+{"avisos":["O Vetor w1 tem tamanho [1] e pode ser substituido por uma variável"],"nome":"11-96","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"avisos":["O Vetor w1 tem tamanho [1] e pode ser substituido por uma variável"],"nome":"93-69","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"11-10","saida":"-15790|1|7.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"11-37","saida":"2228224.0|t0verdadeiro|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"11-51","saida":"-1.0|C6.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"11-63","saida":"29.0|N0|0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"11-83","saida":"14.0|9|3|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-08","saida":"-1.0|31|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-23","saida":"st37|st37t12|14.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-24","saida":"-14.0|0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-31","saida":"w|-1.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-64","saida":"0|1|7|0.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-77","saida":"-1|1|-12.5|-1.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-82","saida":"-604.0|w|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"124-96","saida":"-24.0|14307851|1|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-06","saida":"15|t8falso|2.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-31","saida":"st37|st37t12|14.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-32","saida":"-14.0|0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-39","saida":"w|-1.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-72","saida":"0|1|7|0.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-85","saida":"-1|1|-12.5|-1.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"155-90","saida":"-604.0|w|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"62-00","saida":"495|493.0|494.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"62-10","saida":"0|0|30.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"62-34","saida":"-5.0|-2|-25|1|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"62-80","saida":"29.0|N0|0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-00","saida":"st0|25.0|-1.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-06","saida":"5|965.0|1134.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-17","saida":"C3818|4.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-19","saida":"1|1|326|-2.0|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-56","saida":"14.0|9|3|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"lidos":[],"nome":"93-92","saida":"-5.0|-2|-25|1|","erros":[]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"11-86","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível deslocar os bits de um valor não inteiro.  Exemplo: variavel << 2"]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"124-47","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"124-87","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840891888.java:75: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) | 207), \"|\");","ErroAnaliseNaCompilacao:                 ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840891888","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"155-55","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"155-95","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840927281.java:75: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) | 207), \"|\");","ErroAnaliseNaCompilacao:                 ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840927281","ErroAnaliseNaCompilacao: 1 error"]}
+{"avisos":["O valor da expressão á direita da atribuição será automaticamente convertido de \"inteiro\" para \"real\""],"nome":"93-59","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível deslocar os bits de um valor não inteiro.  Exemplo: variavel << 2"]}
+{"lidos":[],"erroExecucao":"Foi efetuada uma divisão por zero.","nome":"11-66","saida":"0|","erros":[]}
+{"lidos":[],"erroExecucao":"Foi efetuada uma divisão por zero.","nome":"155-00","saida":"w|C","erros":[]}
+{"lidos":[],"erroExecucao":"Foi efetuada uma divisão por zero.","nome":"62-83","saida":"0|","erros":[]}
+{"lidos":[],"erroExecucao":"java.lang.NegativeArraySizeException: -7\n\tat programas.Programa1798840832384.executar(Programa1798840832384.java:74)\n\tat br.univali.portugol.nucleo.programa.TarefaExecucao.run(TarefaExecucao.java:44)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\n","nome":"11-28","saida":"2|","erros":[]}
+{"lidos":[],"nome":"11-01","saida":"t14falso|0|0|C","erros":[]}
+{"lidos":[],"nome":"11-03","saida":"C","erros":[]}
+{"lidos":[],"nome":"11-05","saida":"535|","erros":[]}
+{"lidos":[],"nome":"11-06","saida":"C0|1|","erros":[]}
+{"lidos":[],"nome":"11-08","saida":"-10|S","erros":[]}
+{"lidos":[],"nome":"11-11","saida":"N","erros":[]}
+{"lidos":[],"nome":"11-14","saida":"24|1|15086642|w|","erros":[]}
+{"lidos":[],"nome":"11-17","saida":"S6|t2|","erros":[]}
+{"lidos":[],"nome":"11-18","saida":"23|23|","erros":[]}
+{"lidos":[],"nome":"11-19","saida":"36|36|8.5|t6|","erros":[]}
+{"lidos":[],"nome":"11-22","saida":"N64|64|2754882|","erros":[]}
+{"lidos":[],"nome":"11-23","saida":"48|15|15|2|","erros":[]}
+{"lidos":[],"nome":"11-24","saida":"7|","erros":[]}
+{"lidos":[],"nome":"11-25","saida":"SN-3196|","erros":[]}
+{"lidos":[],"nome":"11-26","saida":"t34verdadeiro|","erros":[]}
+{"lidos":[],"nome":"11-27","saida":"0|","erros":[]}
+{"lidos":[],"nome":"11-29","saida":"w|0|0|C","erros":[]}
+{"lidos":[],"nome":"11-30","saida":"-286065|t256falso|0|","erros":[]}
+{"lidos":[],"nome":"11-33","saida":"N88|88|3367|","erros":[]}
+{"lidos":[],"nome":"11-34","saida":"-10.5|-10.5|","erros":[]}
+{"lidos":[],"nome":"11-35","saida":"S1.5|","erros":[]}
+{"lidos":[],"nome":"11-39","saida":"403725|t0falso|","erros":[]}
+{"lidos":[],"nome":"11-40","saida":"0|","erros":[]}
+{"lidos":[],"nome":"11-41","saida":"-1|-3|","erros":[]}
+{"lidos":[],"nome":"11-42","saida":"0|N3447|","erros":[]}
+{"lidos":[],"nome":"11-43","saida":"0|","erros":[]}
+{"lidos":[],"nome":"11-44","saida":"6|t1verdadeiro|18|","erros":[]}
+{"lidos":[],"nome":"11-46","saida":"NN-20|","erros":[]}
+{"lidos":[],"nome":"11-50","saida":"3|","erros":[]}
+{"lidos":[],"nome":"11-53","saida":"1|1|28|0|","erros":[]}
+{"lidos":[],"nome":"11-54","saida":"33.5|-536870912|","erros":[]}
+{"lidos":[],"nome":"11-58","saida":"st4|","erros":[]}
+{"lidos":[],"nome":"11-61","saida":"N","erros":[]}
+{"lidos":[],"nome":"11-64","saida":"0|0|","erros":[]}
+{"lidos":[],"nome":"11-65","saida":"-24|C0|0|","erros":[]}
+{"lidos":[],"nome":"11-68","saida":"C","erros":[]}
+{"lidos":[],"nome":"11-70","saida":"63.5|","erros":[]}
+{"lidos":[],"nome":"11-71","saida":"7|","erros":[]}
+{"lidos":[],"nome":"11-72","saida":"155713536|622854148|622854148|","erros":[]}
+{"lidos":[],"nome":"11-73","saida":"N","erros":[]}
+{"lidos":[],"nome":"11-74","saida":"222.5|","erros":[]}
+{"lidos":[],"nome":"11-80","saida":"7|1|","erros":[]}
+{"lidos":[],"nome":"11-82","saida":"A","erros":[]}
+{"lidos":[],"nome":"11-84","saida":"st1|1|A","erros":[]}
+{"lidos":[],"nome":"11-85","saida":"S","erros":[]}
+{"lidos":[],"nome":"11-87","saida":"2.5|t33falso|","erros":[]}
+{"lidos":[],"nome":"11-88","saida":"w|","erros":[]}
+{"lidos":[],"nome":"11-89","saida":"9|9|6.5|","erros":[]}
+{"lidos":[],"nome":"11-90","saida":"12288|C0|","erros":[]}
+{"lidos":[],"nome":"11-91","saida":"S","erros":[]}
+{"lidos":[],"nome":"11-92","saida":"w|9|9|0|","erros":[]}
+{"lidos":[],"nome":"11-93","saida":"5|5|","erros":[]}
+{"lidos":[],"nome":"11-95","saida":"4|8|N","erros":[]}
+{"lidos":[],"nome":"11-97","saida":"C16386|1|","erros":[]}
+{"lidos":[],"nome":"11-98","saida":"31|-11|-27|","erros":[]}
+{"lidos":[],"nome":"11-99","saida":"4|","erros":[]}
+{"lidos":[],"nome":"124-00","saida":"-7|7|t2|","erros":[]}
+{"lidos":[],"nome":"124-03","saida":"44040192|-2|","erros":[]}
+{"lidos":[],"nome":"124-04","saida":"65011712|4|129|","erros":[]}
+{"lidos":[],"nome":"124-05","saida":"CC0|","erros":[]}
+{"lidos":[],"nome":"124-11","saida":"8|139|1|C","erros":[]}
+{"lidos":[],"nome":"124-13","saida":"-2|","erros":[]}
+{"lidos":[],"nome":"124-14","saida":"S0|","erros":[]}
+{"lidos":[],"nome":"124-15","saida":"-211.5|-2|","erros":[]}
+{"lidos":[],"nome":"124-17","saida":"-14|","erros":[]}
+{"lidos":[],"nome":"124-19","saida":"592|592|6189598|33.5|","erros":[]}
+{"lidos":[],"nome":"124-20","saida":"-8|S","erros":[]}
+{"lidos":[],"nome":"124-21","saida":"0|-80|","erros":[]}
+{"lidos":[],"nome":"124-22","saida":"112|","erros":[]}
+{"lidos":[],"nome":"124-25","saida":"32|32|N4|1|","erros":[]}
+{"lidos":[],"nome":"124-27","saida":"t0|","erros":[]}
+{"lidos":[],"nome":"124-29","saida":"0|C","erros":[]}
+{"lidos":[],"nome":"124-30","saida":"t24050|","erros":[]}
+{"lidos":[],"nome":"124-32","saida":"131072|47|47|","erros":[]}
+{"lidos":[],"nome":"124-33","saida":"14459444|7|","erros":[]}
+{"lidos":[],"nome":"124-34","saida":"st2|-1|-1|47|","erros":[]}
+{"lidos":[],"nome":"124-36","saida":"s2|","erros":[]}
+{"lidos":[],"nome":"124-37","saida":"9.5|","erros":[]}
+{"lidos":[],"nome":"124-41","saida":"t0|C","erros":[]}
+{"lidos":[],"nome":"124-42","saida":"-3.5|","erros":[]}
+{"lidos":[],"nome":"124-44","saida":"-4.5|C0|","erros":[]}
+{"lidos":[],"nome":"124-45","saida":"4|29|29|t-2|","erros":[]}
+{"lidos":[],"nome":"124-46","saida":"0|0|t0|","erros":[]}
+{"lidos":[],"nome":"124-48","saida":"SSst0|","erros":[]}
+{"lidos":[],"nome":"124-49","saida":"w|-9|18|18|","erros":[]}
+{"lidos":[],"nome":"124-50","saida":"-30|Ss-1|","erros":[]}
+{"lidos":[],"nome":"124-54","saida":"S","erros":[]}
+{"lidos":[],"nome":"124-55","saida":"0|11.5|-1|","erros":[]}
+{"lidos":[],"nome":"124-58","saida":"s0|-2147483648|","erros":[]}
+{"lidos":[],"nome":"124-59","saida":"16|16|C","erros":[]}
+{"lidos":[],"nome":"124-60","saida":"t31falso|30|2811|","erros":[]}
+{"lidos":[],"nome":"124-61","saida":"C","erros":[]}
+{"lidos":[],"nome":"124-62","saida":"t127|","erros":[]}
+{"lidos":[],"nome":"124-65","saida":"2|7|7|-12|","erros":[]}
+{"lidos":[],"nome":"124-66","saida":"2|","erros":[]}
+{"lidos":[],"nome":"124-67","saida":"4|1|","erros":[]}
+{"lidos":[],"nome":"124-68","saida":"32|S","erros":[]}
+{"lidos":[],"nome":"124-69","saida":"33|C2|2|","erros":[]}
+{"lidos":[],"nome":"124-70","saida":"st129895|","erros":[]}
+{"lidos":[],"nome":"124-71","saida":"0|1|","erros":[]}
+{"lidos":[],"nome":"124-73","saida":"w|","erros":[]}
+{"lidos":[],"nome":"124-74","saida":"113|1|-1|","erros":[]}
+{"lidos":[],"nome":"124-75","saida":"4.5|","erros":[]}
+{"lidos":[],"nome":"124-76","saida":"47|C","erros":[]}
+{"lidos":[],"nome":"124-79","saida":"s4|","erros":[]}
+{"lidos":[],"nome":"124-83","saida":"t4verdadeiro|","erros":[]}
+{"lidos":[],"nome":"124-84","saida":"S0|29099680|","erros":[]}
+{"lidos":[],"nome":"124-85","saida":"-1|","erros":[]}
+{"lidos":[],"nome":"124-86","saida":"N1|1|C","erros":[]}
+{"lidos":[],"nome":"124-88","saida":"34|1|","erros":[]}
+{"lidos":[],"nome":"124-89","saida":"143|143|0|t28verdadeiro|","erros":[]}
+{"lidos":[],"nome":"124-90","saida":"26|","erros":[]}
+{"lidos":[],"nome":"124-92","saida":"-1786|C","erros":[]}
+{"lidos":[],"nome":"124-93","saida":"0|","erros":[]}
+{"lidos":[],"nome":"124-94","saida":"t3982falso|33|","erros":[]}
+{"lidos":[],"nome":"124-95","saida":"7|1|56673|1|","erros":[]}
+{"lidos":[],"nome":"124-97","saida":"-1|1|-7|1|","erros":[]}
+{"lidos":[],"nome":"124-99","saida":"t7|","erros":[]}
+{"lidos":[],"nome":"155-01","saida":"-898|31|449|","erros":[]}
+{"lidos":[],"nome":"155-03","saida":"0|","erros":[]}
+{"lidos":[],"nome":"155-07","saida":"7646|s4|C","erros":[]}
+{"lidos":[],"nome":"155-08","saida":"1835008|","erros":[]}
+{"lidos":[],"nome":"155-09","saida":"1879048192|0|","erros":[]}
+{"lidos":[],"nome":"155-11","saida":"N","erros":[]}
+{"lidos":[],"nome":"155-12","saida":"-9|20|20|","erros":[]}
+{"lidos":[],"nome":"155-13","saida":"N10|","erros":[]}
+{"lidos":[],"nome":"155-15","saida":"As67108864|","erros":[]}
+{"lidos":[],"nome":"155-16","saida":"w|1342177280|1342177280|1342191233|","erros":[]}
+{"lidos":[],"nome":"155-18","saida":"C28|","erros":[]}
+{"lidos":[],"nome":"155-20","saida":"t0falso|12|12|","erros":[]}
+{"lidos":[],"nome":"155-21","saida":"10|1|t9verdadeiro|","erros":[]}
+{"lidos":[],"nome":"155-23","saida":"-211.5|-2|","erros":[]}
+{"lidos":[],"nome":"155-25","saida":"-14|","erros":[]}
+{"lidos":[],"nome":"155-27","saida":"592|592|6189598|33.5|","erros":[]}
+{"lidos":[],"nome":"155-28","saida":"-8|S","erros":[]}
+{"lidos":[],"nome":"155-29","saida":"0|-80|","erros":[]}
+{"lidos":[],"nome":"155-30","saida":"112|","erros":[]}
+{"lidos":[],"nome":"155-33","saida":"32|32|N4|1|","erros":[]}
+{"lidos":[],"nome":"155-35","saida":"t0|","erros":[]}
+{"lidos":[],"nome":"155-37","saida":"0|C","erros":[]}
+{"lidos":[],"nome":"155-38","saida":"t24050|","erros":[]}
+{"lidos":[],"nome":"155-40","saida":"131072|47|47|","erros":[]}
+{"lidos":[],"nome":"155-41","saida":"14459444|7|","erros":[]}
+{"lidos":[],"nome":"155-42","saida":"st2|-1|-1|47|","erros":[]}
+{"lidos":[],"nome":"155-44","saida":"s2|","erros":[]}
+{"lidos":[],"nome":"155-45","saida":"9.5|","erros":[]}
+{"lidos":[],"nome":"155-49","saida":"t0|C","erros":[]}
+{"lidos":[],"nome":"155-50","saida":"-3.5|","erros":[]}
+{"lidos":[],"nome":"155-52","saida":"-4.5|C0|","erros":[]}
+{"lidos":[],"nome":"155-53","saida":"4|29|29|t-2|","erros":[]}
+{"lidos":[],"nome":"155-54","saida":"0|0|t0|","erros":[]}
+{"lidos":[],"nome":"155-56","saida":"SSst0|","erros":[]}
+{"lidos":[],"nome":"155-57","saida":"w|-9|18|18|","erros":[]}
+{"lidos":[],"nome":"155-58","saida":"-30|Ss-1|","erros":[]}
+{"lidos":[],"nome":"155-62","saida":"S","erros":[]}
+{"lidos":[],"nome":"155-63","saida":"0|11.5|-1|","erros":[]}
+{"lidos":[],"nome":"155-66","saida":"s0|-2147483648|","erros":[]}
+{"lidos":[],"nome":"155-67","saida":"16|16|C","erros":[]}
+{"lidos":[],"nome":"155-68","saida":"t31falso|30|2811|","erros":[]}
+{"lidos":[],"nome":"155-69","saida":"C","erros":[]}
+{"lidos":[],"nome":"155-70","saida":"t127|","erros":[]}
+{"lidos":[],"nome":"155-73","saida":"2|7|7|-12|","erros":[]}
+{"lidos":[],"nome":"155-74","saida":"2|","erros":[]}
+{"lidos":[],"nome":"155-75","saida":"4|1|","erros":[]}
+{"lidos":[],"nome":"155-76","saida":"32|S","erros":[]}
+{"lidos":[],"nome":"155-77","saida":"33|C2|2|","erros":[]}
+{"lidos":[],"nome":"155-78","saida":"st129895|","erros":[]}
+{"lidos":[],"nome":"155-79","saida":"0|1|","erros":[]}
+{"lidos":[],"nome":"155-81","saida":"w|","erros":[]}
+{"lidos":[],"nome":"155-82","saida":"113|1|-1|","erros":[]}
+{"lidos":[],"nome":"155-83","saida":"4.5|","erros":[]}
+{"lidos":[],"nome":"155-84","saida":"47|C","erros":[]}
+{"lidos":[],"nome":"155-87","saida":"s4|","erros":[]}
+{"lidos":[],"nome":"155-91","saida":"t4verdadeiro|","erros":[]}
+{"lidos":[],"nome":"155-92","saida":"S0|29099680|","erros":[]}
+{"lidos":[],"nome":"155-93","saida":"-1|","erros":[]}
+{"lidos":[],"nome":"155-94","saida":"N1|1|C","erros":[]}
+{"lidos":[],"nome":"155-96","saida":"34|1|","erros":[]}
+{"lidos":[],"nome":"155-97","saida":"143|143|0|t28verdadeiro|","erros":[]}
+{"lidos":[],"nome":"155-98","saida":"26|","erros":[]}
+{"lidos":[],"nome":"62-01","saida":"7|-13480418|8|8|","erros":[]}
+{"lidos":[],"nome":"62-02","saida":"2|t2falso|","erros":[]}
+{"lidos":[],"nome":"62-03","saida":"40|40|t0falso|","erros":[]}
+{"lidos":[],"nome":"62-05","saida":"16.5|0|","erros":[]}
+{"lidos":[],"nome":"62-07","saida":"10|Nw|","erros":[]}
+{"lidos":[],"nome":"62-08","saida":"-7|","erros":[]}
+{"lidos":[],"nome":"62-09","saida":"st-1|t1falso|6.5|","erros":[]}
+{"lidos":[],"nome":"62-11","saida":"19|19|4|","erros":[]}
+{"lidos":[],"nome":"62-12","saida":"4|24|2|24|","erros":[]}
+{"lidos":[],"nome":"62-13","saida":"31|-11|-27|","erros":[]}
+{"lidos":[],"nome":"62-14","saida":"4|","erros":[]}
+{"lidos":[],"nome":"62-15","saida":"3|t7verdadeiro|0|0|","erros":[]}
+{"lidos":[],"nome":"62-16","saida":"0|","erros":[]}
+{"lidos":[],"nome":"62-17","saida":"C0|0|","erros":[]}
+{"lidos":[],"nome":"62-18","saida":"-2.1474836465E9|-15970772|","erros":[]}
+{"lidos":[],"nome":"62-20","saida":"-52042|-181|334|","erros":[]}
+{"lidos":[],"nome":"62-21","saida":"-65|0|","erros":[]}
+{"lidos":[],"nome":"62-22","saida":"-14|1081350|1|0|0|","erros":[]}
+{"lidos":[],"nome":"62-23","saida":"33|6|t3verdadeiro|","erros":[]}
+{"lidos":[],"nome":"62-24","saida":"St20978463|","erros":[]}
+{"lidos":[],"nome":"62-25","saida":"-145|","erros":[]}
+{"lidos":[],"nome":"62-26","saida":"2|2|","erros":[]}
+{"lidos":[],"nome":"62-27","saida":"N-1|-8388345|","erros":[]}
+{"lidos":[],"nome":"62-28","saida":"C","erros":[]}
+{"lidos":[],"nome":"62-29","saida":"4|469762048|","erros":[]}
+{"lidos":[],"nome":"62-31","saida":"S12|201326592|","erros":[]}
+{"lidos":[],"nome":"62-32","saida":"4|0|42|39|39|","erros":[]}
+{"lidos":[],"nome":"62-35","saida":"0|st5623|","erros":[]}
+{"lidos":[],"nome":"62-37","saida":"w|1|s-16|","erros":[]}
+{"lidos":[],"nome":"62-38","saida":"4|4|","erros":[]}
+{"lidos":[],"nome":"62-41","saida":"60523|1|st0|","erros":[]}
+{"lidos":[],"nome":"62-42","saida":"t28falso|","erros":[]}
+{"lidos":[],"nome":"62-43","saida":"5|st7|25|","erros":[]}
+{"lidos":[],"nome":"62-44","saida":"st3874399|","erros":[]}
+{"lidos":[],"nome":"62-46","saida":"-1|2|1|","erros":[]}
+{"lidos":[],"nome":"62-47","saida":"s1447034880|","erros":[]}
+{"lidos":[],"nome":"62-48","saida":"1.5|49|t32falso|","erros":[]}
+{"lidos":[],"nome":"62-50","saida":"0|0|","erros":[]}
+{"lidos":[],"nome":"62-51","saida":"CSt48051falso|","erros":[]}
+{"lidos":[],"nome":"62-52","saida":"7|7|t1falso|w|","erros":[]}
+{"lidos":[],"nome":"62-53","saida":"7199|223|","erros":[]}
+{"lidos":[],"nome":"62-55","saida":"12|1|19|","erros":[]}
+{"lidos":[],"nome":"62-56","saida":"60|60|","erros":[]}
+{"lidos":[],"nome":"62-57","saida":"2|-1|","erros":[]}
+{"lidos":[],"nome":"62-59","saida":"14|2|1|","erros":[]}
+{"lidos":[],"nome":"62-60","saida":"0|","erros":[]}
+{"lidos":[],"nome":"62-62","saida":"12|","erros":[]}
+{"lidos":[],"nome":"62-63","saida":"-1|-4|1|","erros":[]}
+{"lidos":[],"nome":"62-64","saida":"-20|0|","erros":[]}
+{"lidos":[],"nome":"62-65","saida":"-30.5|s0|","erros":[]}
+{"lidos":[],"nome":"62-66","saida":"8|","erros":[]}
+{"lidos":[],"nome":"62-67","saida":"36799|36799|","erros":[]}
+{"lidos":[],"nome":"62-68","saida":"14|32834|","erros":[]}
+{"lidos":[],"nome":"62-69","saida":"0|32768|","erros":[]}
+{"lidos":[],"nome":"62-70","saida":"-4097|s0|0|","erros":[]}
+{"lidos":[],"nome":"62-71","saida":"12|","erros":[]}
+{"lidos":[],"nome":"62-72","saida":"-7|1|","erros":[]}
+{"lidos":[],"nome":"62-75","saida":"st4|","erros":[]}
+{"lidos":[],"nome":"62-78","saida":"N","erros":[]}
+{"lidos":[],"nome":"62-81","saida":"0|0|","erros":[]}
+{"lidos":[],"nome":"62-82","saida":"-24|C0|0|","erros":[]}
+{"lidos":[],"nome":"62-85","saida":"C","erros":[]}
+{"lidos":[],"nome":"62-87","saida":"63.5|","erros":[]}
+{"lidos":[],"nome":"62-88","saida":"7|","erros":[]}
+{"lidos":[],"nome":"62-89","saida":"155713536|622854148|622854148|","erros":[]}
+{"lidos":[],"nome":"62-90","saida":"N","erros":[]}
+{"lidos":[],"nome":"62-91","saida":"222.5|","erros":[]}
+{"lidos":[],"nome":"62-97","saida":"7|1|","erros":[]}
+{"lidos":[],"nome":"62-99","saida":"A","erros":[]}
+{"lidos":[],"nome":"93-01","saida":"C","erros":[]}
+{"lidos":[],"nome":"93-02","saida":"1|s1024|8|","erros":[]}
+{"lidos":[],"nome":"93-03","saida":"Nt0|S","erros":[]}
+{"lidos":[],"nome":"93-05","saida":"13|t3verdadeiro|","erros":[]}
+{"lidos":[],"nome":"93-08","saida":"SC","erros":[]}
+{"lidos":[],"nome":"93-09","saida":"2759|-1|","erros":[]}
+{"lidos":[],"nome":"93-10","saida":"31|","erros":[]}
+{"lidos":[],"nome":"93-11","saida":"1|","erros":[]}
+{"lidos":[],"nome":"93-12","saida":"18|2.5|S","erros":[]}
+{"lidos":[],"nome":"93-13","saida":"73|","erros":[]}
+{"lidos":[],"nome":"93-14","saida":"1|1|","erros":[]}
+{"lidos":[],"nome":"93-15","saida":"-5|1|-5|-6|27|27|","erros":[]}
+{"lidos":[],"nome":"93-16","saida":"31|s3|S","erros":[]}
+{"lidos":[],"nome":"93-21","saida":"-3.5|C1|1|","erros":[]}
+{"lidos":[],"nome":"93-23","saida":"0|631|","erros":[]}
+{"lidos":[],"nome":"93-24","saida":"20|20|0|0|","erros":[]}
+{"lidos":[],"nome":"93-26","saida":"5|1|s39|1.5|","erros":[]}
+{"lidos":[],"nome":"93-27","saida":"8|","erros":[]}
+{"lidos":[],"nome":"93-29","saida":"-12|","erros":[]}
+{"lidos":[],"nome":"93-30","saida":"4|0|","erros":[]}
+{"lidos":[],"nome":"93-31","saida":"31|13|","erros":[]}
+{"lidos":[],"nome":"93-32","saida":"12|3|","erros":[]}
+{"lidos":[],"nome":"93-33","saida":"t-3falso|2|","erros":[]}
+{"lidos":[],"nome":"93-34","saida":"23|","erros":[]}
+{"lidos":[],"nome":"93-36","saida":"13695564|-1|","erros":[]}
+{"lidos":[],"nome":"93-37","saida":"14|","erros":[]}
+{"lidos":[],"nome":"93-38","saida":"4|-268382420|","erros":[]}
+{"lidos":[],"nome":"93-39","saida":"0|","erros":[]}
+{"lidos":[],"nome":"93-41","saida":"C","erros":[]}
+{"lidos":[],"nome":"93-43","saida":"63.5|","erros":[]}
+{"lidos":[],"nome":"93-44","saida":"7|","erros":[]}
+{"lidos":[],"nome":"93-45","saida":"155713536|622854148|622854148|","erros":[]}
+{"lidos":[],"nome":"93-46","saida":"N","erros":[]}
+{"lidos":[],"nome":"93-47","saida":"222.5|","erros":[]}
+{"lidos":[],"nome":"93-53","saida":"7|1|","erros":[]}
+{"lidos":[],"nome":"93-55","saida":"A","erros":[]}
+{"lidos":[],"nome":"93-57","saida":"st1|1|A","erros":[]}
+{"lidos":[],"nome":"93-58","saida":"S","erros":[]}
+{"lidos":[],"nome":"93-60","saida":"2.5|t33falso|","erros":[]}
+{"lidos":[],"nome":"93-61","saida":"w|","erros":[]}
+{"lidos":[],"nome":"93-62","saida":"9|9|6.5|","erros":[]}
+{"lidos":[],"nome":"93-63","saida":"12288|C0|","erros":[]}
+{"lidos":[],"nome":"93-64","saida":"S","erros":[]}
+{"lidos":[],"nome":"93-65","saida":"w|9|9|0|","erros":[]}
+{"lidos":[],"nome":"93-66","saida":"5|5|","erros":[]}
+{"lidos":[],"nome":"93-68","saida":"4|8|N","erros":[]}
+{"lidos":[],"nome":"93-70","saida":"C16386|1|","erros":[]}
+{"lidos":[],"nome":"93-71","saida":"31|-11|-27|","erros":[]}
+{"lidos":[],"nome":"93-72","saida":"4|","erros":[]}
+{"lidos":[],"nome":"93-73","saida":"3|t7verdadeiro|0|0|","erros":[]}
+{"lidos":[],"nome":"93-74","saida":"0|","erros":[]}
+{"lidos":[],"nome":"93-75","saida":"C0|0|","erros":[]}
+{"lidos":[],"nome":"93-76","saida":"-2.1474836465E9|-15970772|","erros":[]}
+{"lidos":[],"nome":"93-78","saida":"-52042|-181|334|","erros":[]}
+{"lidos":[],"nome":"93-79","saida":"-65|0|","erros":[]}
+{"lidos":[],"nome":"93-80","saida":"-14|1081350|1|0|0|","erros":[]}
+{"lidos":[],"nome":"93-81","saida":"33|6|t3verdadeiro|","erros":[]}
+{"lidos":[],"nome":"93-82","saida":"St20978463|","erros":[]}
+{"lidos":[],"nome":"93-83","saida":"-145|","erros":[]}
+{"lidos":[],"nome":"93-84","saida":"2|2|","erros":[]}
+{"lidos":[],"nome":"93-85","saida":"N-1|-8388345|","erros":[]}
+{"lidos":[],"nome":"93-86","saida":"C","erros":[]}
+{"lidos":[],"nome":"93-87","saida":"4|469762048|","erros":[]}
+{"lidos":[],"nome":"93-89","saida":"S12|201326592|","erros":[]}
+{"lidos":[],"nome":"93-90","saida":"4|0|42|39|39|","erros":[]}
+{"lidos":[],"nome":"93-93","saida":"0|st5623|","erros":[]}
+{"lidos":[],"nome":"93-95","saida":"w|1|s-16|","erros":[]}
+{"lidos":[],"nome":"93-96","saida":"4|4|","erros":[]}
+{"lidos":[],"nome":"93-99","saida":"60523|1|st0|","erros":[]}
+{"nome":"11-00","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"11-02","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 4 elementos. Insira mais 3 elementos para corrigir o problema"]}
+{"nome":"11-04","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840824349.java:74: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && 12499149 & 31 == (1 ^ 47))","ErroAnaliseNaCompilacao:                                      ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-07","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840826899.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1] << b), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840826899","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-12","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-13","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-15","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 36 elementos. Insira mais 35 elementos para corrigir o problema"]}
+{"nome":"11-16","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-21","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-31","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível deslocar os bits de um valor não inteiro.  Exemplo: variavel << 2"]}
+{"nome":"11-32","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"11-36","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-38","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840838808.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(a ^ 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840838808","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-45","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840840523.java:74: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && a & c == 1 << 1)","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-47","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840840335.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[1] + 2), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840840335","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-48","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840837404.java:93: error: cannot find symbol","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && -~f(a) == (a - a))","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840837404","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-49","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-52","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 4 elementos. Remova 1 elemento para corrigir o problema"]}
+{"nome":"11-55","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840843506.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(b << 33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840843506","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-56","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840839236.java:75: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1] & f(a)), \"|\");","ErroAnaliseNaCompilacao:                            ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840839236","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-57","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840844143.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(31 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840844143","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-59","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840845326.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[1] / 12), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840845326","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840845326.java:72: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840845326","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"11-60","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 2 elementos. Remova 2 elementos para corrigir o problema"]}
+{"nome":"11-62","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840849679.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(11), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840849679","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-67","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"11-69","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840850240.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840850240","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840850240.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                            ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840850240","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"11-75","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840851351.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1] >> 31), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840851351","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-76","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840846845.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && b | v[1] == a)","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-77","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840853930.java:90: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(-~f(a), \"|\");","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840853930","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-78","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840857035.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840857035","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"11-79","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"11-81","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840855755.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(-~G), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840855755","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840855755.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33 & 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840855755","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"11-94","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840862469.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840862469","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-01","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840864848.java:81: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && v[1] == 1 | 2)","ErroAnaliseNaCompilacao:                                       ^","ErroAnaliseNaCompilacao:   first type:  boolean","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-02","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840866431.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(M >> G), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840866431","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-06","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840868516.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && G | 1 == 1 | 2)","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-07","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-09","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-10","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840870446.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33 - 31), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840870446","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-12","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840861545.java:86: error: bad operand types for binary operator '<<'","ErroAnaliseNaCompilacao:      x = x + N << 7;","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao:   first type:  double","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-16","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840863021.java:67: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      x = x + v[a & 1] & 1;","ErroAnaliseNaCompilacao:                       ^","ErroAnaliseNaCompilacao:   first type:  double","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840863021.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(N ^ f(a)), \"|\");","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840863021","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"124-18","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w1' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-26","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840875570.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(31 >> 2), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840875570","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-28","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-35","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840876671.java:85: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && f(a) | v[1] == ~1)","ErroAnaliseNaCompilacao:                                  ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-38","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840880671.java:82: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c << 1), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840880671","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-39","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 2 elementos. Remova 2 elementos para corrigir o problema"]}
+{"nome":"124-40","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-43","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 3 elementos. Insira mais 2 elementos para corrigir o problema"]}
+{"nome":"124-51","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840878636.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) & f(a)), \"|\");","ErroAnaliseNaCompilacao:                 ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840878636","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840878636.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) & f(a)), \"|\");","ErroAnaliseNaCompilacao:                        ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840878636","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"124-52","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840876645.java:82: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(a | 1006979), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840876645","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-53","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840886799.java:87: error: bad operand types for binary operator '^'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && b ^ v[1] == (N % 11))","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-56","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840878688.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(~-2), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840878688","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-57","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840888629.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && v[1] << 7 == 1 | 2)","ErroAnaliseNaCompilacao:                                            ^","ErroAnaliseNaCompilacao:   first type:  boolean","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-63","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"124-72","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"124-80","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840886743.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(32751 * 33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840886743","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840886743.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(b), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840886743","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"124-81","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840898535.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(964 / 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840898535","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"124-98","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840907563.java:75: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c ^ v[a & 1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840907563","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-02","naoCompila":true,"erros":["ErroTiposIncompativeis: java.lang.UnsupportedOperationException: Esta operação ainda não foi implementada. class br.univali.portugol.nucleo.analise.semantica.erros.ErroTiposIncompativeis$ConstrutorMensagem:visitar"]}
+{"nome":"155-04","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível deslocar os bits de um valor não inteiro.  Exemplo: variavel << 2"]}
+{"nome":"155-05","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"155-10","naoCompila":true,"erros":["ErroTiposIncompativeis: java.lang.UnsupportedOperationException: Esta operação ainda não foi implementada. class br.univali.portugol.nucleo.analise.semantica.erros.ErroTiposIncompativeis$ConstrutorMensagem:visitar"]}
+{"nome":"155-14","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840910445.java:77: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(a | G), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840910445","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-17","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840912058.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33679), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840912058","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-19","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"155-22","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840913240.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840913240","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-24","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840904627.java:67: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      x = x + v[a & 1] & 1;","ErroAnaliseNaCompilacao:                       ^","ErroAnaliseNaCompilacao:   first type:  double","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840904627.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(N ^ f(a)), \"|\");","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840904627","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"155-26","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w1' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"155-34","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840915993.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(31 >> 2), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840915993","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-36","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"155-43","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840912580.java:85: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && f(a) | v[1] == ~1)","ErroAnaliseNaCompilacao:                                  ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-46","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840921038.java:82: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c << 1), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840921038","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-47","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 2 elementos. Remova 2 elementos para corrigir o problema"]}
+{"nome":"155-48","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"155-51","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 3 elementos. Insira mais 2 elementos para corrigir o problema"]}
+{"nome":"155-59","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840913951.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) & f(a)), \"|\");","ErroAnaliseNaCompilacao:                 ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840913951","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840913951.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(f(a) & f(a)), \"|\");","ErroAnaliseNaCompilacao:                        ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840913951","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"155-60","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840915013.java:82: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(a | 1006979), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840915013","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-61","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840929672.java:87: error: bad operand types for binary operator '^'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && b ^ v[1] == (N % 11))","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-64","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840916434.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(~-2), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840916434","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-65","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840931193.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && v[1] << 7 == 1 | 2)","ErroAnaliseNaCompilacao:                                            ^","ErroAnaliseNaCompilacao:   first type:  boolean","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"155-71","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"155-80","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"155-88","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840924792.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(32751 * 33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840924792","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840924792.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(b), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840924792","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"155-89","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840940727.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(964 / 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840940727","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-06","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840945636.java:90: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(31 * v[a & 1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840945636","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-19","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840935052.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(11680619 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840935052","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-30","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840954257.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(192 | c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840954257","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-33","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840956753.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840956753","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-36","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"62-39","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840943108.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(1 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840943108","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-40","naoCompila":true,"erros":["ErroTiposIncompativeis: java.lang.UnsupportedOperationException: Esta operação ainda não foi implementada. class br.univali.portugol.nucleo.analise.semantica.erros.ErroTiposIncompativeis$ConstrutorMensagem:visitar"]}
+{"nome":"62-45","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"62-49","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840961181.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(33 - N & b << c >> v[1] << v[a & 1] ^ -~f(a), \"|\");","ErroAnaliseNaCompilacao:                                                      ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840961181","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-54","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"62-58","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"62-61","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840965638.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(7 + a << 172 + ~f(a), \"|\");","ErroAnaliseNaCompilacao:                              ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840965638","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-73","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840970561.java:84: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      x = x + v[a & 1] & f(a);","ErroAnaliseNaCompilacao:                       ^","ErroAnaliseNaCompilacao:   first type:  double","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-74","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840968183.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(31 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840968183","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-76","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840954627.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[1] / 12), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840954627","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840954627.java:72: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840954627","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"62-77","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 2 elementos. Remova 2 elementos para corrigir o problema"]}
+{"nome":"62-79","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840957597.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(11), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840957597","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-84","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível atribuir uma expressão do tipo \"inteiro\" à uma expressão do tipo \"cadeia\"."]}
+{"nome":"62-86","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840972744.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840972744","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840972744.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                            ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840972744","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"62-92","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840959083.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1] >> 31), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840959083","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-93","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840976820.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && b | v[1] == a)","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-94","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840975614.java:90: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(-~f(a), \"|\");","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840975614","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-95","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840963502.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840963502","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"62-96","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"62-98","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840977125.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(-~G), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840977125","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840977125.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33 & 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840977125","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"93-04","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840962140.java:75: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(11424 | 9), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840962140","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-07","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! É necessário um valor inteiro de bits a ser deslocado. Exemplo: 7 << 2"]}
+{"nome":"93-18","naoCompila":true,"erros":["ErroTiposIncompativeis: java.lang.UnsupportedOperationException: Esta operação ainda não foi implementada. class br.univali.portugol.nucleo.analise.semantica.erros.ErroTiposIncompativeis$ConstrutorMensagem:visitar"]}
+{"nome":"93-20","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840968816.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(-172), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840968816","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840968816.java:70: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840968816","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840968816.java:72: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(1 << f(a)), \"|\");","ErroAnaliseNaCompilacao:                      ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840968816","ErroAnaliseNaCompilacao: 3 errors"]}
+{"nome":"93-22","naoCompila":true,"erros":["ErroQuantidadeElementosInicializacaoVetor: A inicialização do vetor \"w0\" deve possuir 3 elementos. Remova 2 elementos para corrigir o problema"]}
+{"nome":"93-25","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840989006.java:80: error: bad operand types for binary operator '&'","ErroAnaliseNaCompilacao:      x = x - 7 & v[1];","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao:   first type:  double","ErroAnaliseNaCompilacao:   second type: int","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-28","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840972005.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(b | 65242), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840972005","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-35","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! É necessário um valor inteiro de bits a ser deslocado. Exemplo: 2 >> 2"]}
+{"nome":"93-40","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840976587.java:77: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(15 >> 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840976587","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-42","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840990435.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                     ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840990435","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840990435.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~(~c ^ f(a) + f(a)), \"|\");","ErroAnaliseNaCompilacao:                            ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840990435","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"93-48","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840979364.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1] >> 31), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840979364","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-49","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840997589.java:72: error: bad operand types for binary operator '|'","ErroAnaliseNaCompilacao:      if(!___sw_break___1 && b | v[1] == a)","ErroAnaliseNaCompilacao:                               ^","ErroAnaliseNaCompilacao:   first type:  int","ErroAnaliseNaCompilacao:   second type: boolean","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-50","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840993339.java:90: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(-~f(a), \"|\");","ErroAnaliseNaCompilacao:                ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840993339","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-51","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840982668.java:74: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840982668","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-52","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"93-54","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840994812.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(-~G), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840994812","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840994812.java:76: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33 & 7), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840994812","ErroAnaliseNaCompilacao: 2 errors"]}
+{"nome":"93-67","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840987474.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(v[a & 1]), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840987474","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-77","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798841003368.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(11680619 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798841003368","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-88","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840993056.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(192 | c), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840993056","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-91","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798840996366.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(33), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798840996366","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-94","naoCompila":true,"erros":["ErroExpressaoTamanhoVetorMatriz: O tamanho do vetor 'w0' deve ser um valor ou uma constante do tipo inteiro e positivo \n Ex: vetor[3]"]}
+{"nome":"93-97","naoCompila":true,"erros":["ErroAnaliseNaCompilacao: Erro na compilação!","ErroAnaliseNaCompilacao: <tmp>/portugol/programas/Programa1798841007262.java:68: error: cannot find symbol","ErroAnaliseNaCompilacao:      escreva(~f(1 | a), \"|\");","ErroAnaliseNaCompilacao:               ^","ErroAnaliseNaCompilacao:   symbol:   method f(int)","ErroAnaliseNaCompilacao:   location: class Programa1798841007262","ErroAnaliseNaCompilacao: 1 error"]}
+{"nome":"93-98","naoCompila":true,"erros":["ErroTiposIncompativeis: java.lang.UnsupportedOperationException: Esta operação ainda não foi implementada. class br.univali.portugol.nucleo.analise.semantica.erros.ErroTiposIncompativeis$ConstrutorMensagem:visitar"]}
