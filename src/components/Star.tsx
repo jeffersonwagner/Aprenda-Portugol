@@ -14,7 +14,7 @@ export default function Star({ filled, label, className = "" }: { filled: boolea
           textAnchor="middle"
           fontSize={label.length > 3 ? 15 : label.length > 2 ? 18 : 22}
           fontWeight="800"
-          fill={filled ? "#10245e" : "#566488"}
+          fill={filled ? "#10245e" : "#44547f"}
         >
           {label}
         </text>

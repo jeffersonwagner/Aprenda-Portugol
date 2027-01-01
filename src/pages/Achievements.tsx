@@ -32,7 +32,7 @@ export default function Achievements() {
                   <p className="font-bold text-cobalt">Conquistada</p>
                 ) : (
                   <div className="mt-1.5 flex items-center gap-3">
-                    <ProgressBar value={count} max={target} />
+                    <ProgressBar label={title} value={count} max={target} />
                     <span className="shrink-0 text-[0.9375rem] font-semibold text-soft tabular-nums">
                       {count} de {target}
                     </span>

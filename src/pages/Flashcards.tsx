@@ -227,14 +227,9 @@ export default function Flashcards() {
 
       {/* Com key, a próxima carta já entra de frente; sem ela, a atual desviraria mostrando a resposta nova */}
       <div key={card.id} className="flip-scene mb-4 motion-safe:animate-rise">
-        <div
-          className={`flip-card cursor-pointer ${flipped ? "flipped" : ""}`}
-          onClick={flip}
-          role="button"
-          tabIndex={0}
-          aria-label="Virar carta"
-        >
-          <div className="flip-face border-t-8 border-ochre bg-white p-5">
+        {/* O toque na carta é um atalho: para teclado e leitor de tela, há o botão logo abaixo */}
+        <div className={`flip-card cursor-pointer ${flipped ? "flipped" : ""}`} onClick={flip}>
+          <div aria-hidden={flipped} className="flip-face border-t-8 border-ochre bg-white p-5">
             <div className="mb-3 flex items-start justify-between gap-3">
               <h2 className="text-2xl leading-tight font-extrabold">{card.question}</h2>
               <span className={`shrink-0 px-2 py-0.5 text-[0.9375rem] font-bold ${BADGE_CLASSES[card.level]}`}>
@@ -250,7 +245,7 @@ export default function Flashcards() {
             <p className="mt-6 text-[0.9375rem] text-muted">Toque na carta para ver a solução.</p>
           </div>
 
-          <div className="flip-face flip-face-back border-t-8 border-cobalt bg-white p-5">
+          <div aria-hidden={!flipped} className="flip-face flip-face-back border-t-8 border-cobalt bg-white p-5">
             <h2 className="mb-3 text-xl leading-tight font-extrabold">{card.answer}</h2>
             <CodeBlock code={card.solution} className="mb-3" />
             {card.explanation && <p className="leading-snug">{card.explanation}</p>}
