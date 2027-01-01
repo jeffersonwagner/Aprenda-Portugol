@@ -22,7 +22,15 @@ export interface FuncDecl {
   line: number;
 }
 
+/** `inclua biblioteca Nome --> apelido` */
+export interface Include {
+  library: string;
+  alias: string | null;
+  line: number;
+}
+
 export interface Program {
+  includes: Include[];
   /** Variáveis e constantes declaradas fora das funções, na ordem do código. */
   globals: VarDecl[];
   functions: FuncDecl[];
@@ -84,7 +92,8 @@ export type Expr =
   | { kind: "StringLit"; value: string }
   | { kind: "CharLit"; value: string }
   | { kind: "BoolLit"; value: boolean }
-  | { kind: "Var"; name: string; indices: Expr[] }
+  /** Em Var e Call, `library` é o nome ou apelido de uma biblioteca; o verificador troca pelo nome. */
+  | { kind: "Var"; name: string; indices: Expr[]; library?: string }
   | { kind: "Unary"; op: "-" | "nao"; expr: Expr }
   | {
       kind: "Binary";
@@ -100,7 +109,7 @@ export type Expr =
   | { kind: "AssignExpr"; target: LValue; value: Expr }
   /** Conversão feita no meio de uma conta: um caracter vira seu código e um real perde as casas decimais. */
   | { kind: "ToInteger"; expr: Expr }
-  | { kind: "Call"; name: string; args: Expr[] };
+  | { kind: "Call"; name: string; args: Expr[]; library?: string };
 
 /** O tipo inteiro tem 32 bits, com sinal. */
 export const INT_MAX = 2147483647;

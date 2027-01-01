@@ -6,6 +6,7 @@ import type {
   Block,
   Expr,
   FuncDecl,
+  Include,
   LValue,
   Param,
   PortugolType,
@@ -139,7 +140,8 @@ class Parser {
   parseProgram(): Program {
     this.expect("programa");
     this.expect("{");
-    while (this.at("inclua")) this.skipInclude();
+    const includes: Include[] = [];
+    while (this.at("inclua")) includes.push(this.parseInclude());
     const globals: VarDecl[] = [];
     const functions: FuncDecl[] = [];
     while (!this.at("}")) {
@@ -147,19 +149,16 @@ class Parser {
       else functions.push(this.parseFuncDecl());
     }
     this.expect("}");
-    return { globals, functions };
+    return { includes, globals, functions };
   }
 
-  /** `inclua biblioteca Nome --> alias` (ignorado — sem suporte a bibliotecas) */
-  private skipInclude() {
-    this.expect("inclua");
+  private parseInclude(): Include {
+    const { line } = this.expect("inclua");
     this.expect("biblioteca");
-    this.expectIdent();
-    if (this.at("--")) {
-      this.advance();
-      this.expect(">");
-      this.expectIdent();
-    }
+    const library = this.expectIdent();
+    if (!this.at("-->")) return { library, alias: null, line };
+    this.advance();
+    return { library, alias: this.expectIdent(), line };
   }
 
   private parseFuncDecl(): FuncDecl {
@@ -542,6 +541,13 @@ class Parser {
       return { kind: "Assign", target, value: stepOf(target, op) };
     }
     const target = this.parseLValue();
+    if (this.at(".") && target.indices.length === 0) {
+      const expr = this.parseLibraryUse(target.name);
+      if (expr.kind === "Call") return { kind: "ExprStmt", expr };
+      throw new ParseError(
+        `'${target.name}.${expr.name}' é de uma biblioteca: não pode ser alterado nem ficar sozinho (linha ${target.line})`
+      );
+    }
     const value = this.parseAssignedValue(target) ?? this.parsePostfix(target);
     if (value) return { kind: "Assign", target, value };
     if (this.at("(") && target.indices.length === 0) {
@@ -596,6 +602,15 @@ class Parser {
     return this.parsePrimary();
   }
 
+  /** O que vem depois do nome da biblioteca: `.funcao(...)` ou `.CONSTANTE`. */
+  private parseLibraryUse(library: string): Extract<Expr, { kind: "Call" | "Var" }> {
+    this.expect(".");
+    const name = this.expectIdent();
+    return this.at("(")
+      ? { kind: "Call", name, args: this.parseArgs(), library }
+      : { kind: "Var", name, indices: [], library };
+  }
+
   private parsePrimary(): Expr {
     const t = this.peek();
 
@@ -627,6 +642,7 @@ class Parser {
     }
     if (t.type === "ident" && !RESERVED.has(t.value)) {
       const target = this.parseLValue();
+      if (this.at(".") && target.indices.length === 0) return this.parseLibraryUse(target.name);
       if (this.at("(") && target.indices.length === 0) {
         return { kind: "Call", name: target.name, args: this.parseArgs() };
       }

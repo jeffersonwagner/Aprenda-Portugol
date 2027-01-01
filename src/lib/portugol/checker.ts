@@ -4,6 +4,7 @@ import type {
   Block,
   Expr,
   FuncDecl,
+  Include,
   LValue,
   Param,
   PortugolType,
@@ -14,6 +15,7 @@ import type {
 } from "./ast";
 import { checkFlow } from "./flow";
 import { group, PRECEDENCE } from "./grouping";
+import { LIBRARIES, SORTEIA, type Library, type LibraryFunction, type LibraryParam } from "./libraries";
 
 /** Erro que o Portugol Studio aponta antes de executar o programa. */
 export class SemanticError extends Error {}
@@ -98,6 +100,8 @@ class Checker {
   private program: Program;
   private functions: Map<string, FuncDecl>;
   private called = new Set<string>();
+  /** Bibliotecas incluídas, pelo nome e pelo apelido. */
+  private libraries = new Map<string, { name: string; library: Library | null }>();
   private scope = new Names();
   /** Liga cada uso de variável à sua declaração, para a análise de fluxo. */
   private declarationOf = new Map<object, Declaration>();
@@ -114,7 +118,8 @@ class Checker {
   }
 
   run() {
-    const { functions, globals } = this.program;
+    const { functions, globals, includes } = this.program;
+    for (const include of includes) this.include(include);
     for (const fn of functions) {
       this.scope.declare(
         fn.name,
@@ -137,6 +142,19 @@ class Checker {
         this.line = line;
         this.fail(message);
       });
+    }
+  }
+
+  private include({ library: name, alias, line }: Include) {
+    this.line = line;
+    const library = LIBRARIES.get(name);
+    if (library === undefined) this.fail(`A biblioteca '${name}' não existe`);
+    for (const key of alias === null ? [name] : [name, alias]) {
+      const previous = this.libraries.get(key);
+      if (previous) {
+        this.fail(key === name ? `A biblioteca '${name}' já foi incluída` : `O apelido '${key}' já é da biblioteca '${previous.name}'`);
+      }
+      this.libraries.set(key, { name, library });
     }
   }
 
@@ -350,7 +368,7 @@ class Checker {
     /** Na conta, o Portugol Studio confere com os lados trocados; por isso recusa v[5 - 2] e aceita v[2 - 5]. */
     const checked = (expr: Expr): number => {
       if (expr.kind === "NumberLit" && !expr.isReal) return expr.value;
-      if (expr.kind === "Var" && expr.indices.length === 0) {
+      if (expr.kind === "Var" && expr.indices.length === 0 && !expr.library) {
         const declaration = this.find(expr.name);
         if (declaration.constValue && declaration.type === "inteiro") return checked(declaration.constValue);
       }
@@ -517,12 +535,13 @@ class Checker {
       case "ToInteger":
         return single("inteiro");
       case "Var": {
+        if (expr.library) return single(this.checkLibraryConstant(expr));
         const declaration = this.findForReading(expr);
         this.checkIndices(expr.name, expr.indices, declaration);
         return single(declaration.type);
       }
       case "Call":
-        return single(this.checkCall(expr.name, expr.args));
+        return single(this.checkCall(expr));
       case "AssignExpr": {
         const assigned = this.checkAssign(expr.target, expr.value);
         const { type } = this.find(expr.target.name);
@@ -547,7 +566,69 @@ class Checker {
     }
   }
 
-  private checkCall(name: string, args: Expr[]): PortugolType {
+  // ── Bibliotecas ─────────────────────────────────────────────────────
+
+  /** Biblioteca usada em `expr`, que passa a guardar o nome dela no lugar do apelido. */
+  private findLibrary(expr: { name: string; library?: string }): { name: string; library: Library } {
+    const key = expr.library ?? "";
+    const found = this.libraries.get(key);
+    if (!found) this.fail(`A biblioteca '${key}' não foi incluída no programa`);
+    const { name, library } = found;
+    if (!library) this.fail(`A biblioteca '${name}' ainda não está disponível aqui; use-a no Portugol Studio`);
+    if (this.scope.find(name)) this.failIfCompiled(`'${name}' é o nome de uma biblioteca: escolha outro nome para a variável`);
+    expr.library = name;
+    return { name, library };
+  }
+
+  private checkLibraryConstant(expr: Extract<Expr, { kind: "Var" }>): PortugolType {
+    const { name, library } = this.findLibrary(expr);
+    if (!Object.hasOwn(library.constants, expr.name)) {
+      this.fail(`A constante '${expr.name}' não existe na biblioteca '${name}'`);
+    }
+    return library.constants[expr.name].type;
+  }
+
+  private checkLibraryCall(expr: Extract<Expr, { kind: "Call" }>): PortugolType {
+    const key = expr.library;
+    const { name, library } = this.findLibrary(expr);
+    if (!Object.hasOwn(library.functions, expr.name)) {
+      this.fail(`A função '${expr.name}' não existe na biblioteca '${name}'`);
+    }
+    if (this.callsAreMissed && key !== name) {
+      this.failIfCompiled(`Guarde o valor de '${key}.${expr.name}' numa variável: o Portugol Studio não aceita a chamada direto aqui`);
+    }
+    return this.checkLibraryArguments(expr, library.functions[expr.name]);
+  }
+
+  private checkLibraryArguments({ name, args }: { name: string; args: Expr[] }, fn: LibraryFunction): PortugolType {
+    this.checkArgumentCount(name, fn.params.length, args.length);
+    fn.params.forEach((param, i) => this.checkLibraryArgument(name, param, args[i]));
+    return fn.returnType;
+  }
+
+  private checkLibraryArgument(name: string, { name: paramName, type, dims, strict }: LibraryParam, arg: Expr) {
+    const what = `O parâmetro '${paramName}' da função '${name}'`;
+    if (dims > 0) {
+      const variable = arg.kind === "Var" && arg.indices.length === 0 && !arg.library ? this.findForReading(arg) : null;
+      if (variable?.dims !== dims || variable.isConst) {
+        this.fail(`${what} espera ${dims === 1 ? "um vetor" : "uma matriz"} que não seja constante`);
+      }
+    } else if (type) {
+      this.checkValue(arg, type, what);
+      if (strict && this.typeOf(arg).type !== type) this.fail(`${what} é do tipo ${type} e não aceita real`);
+    }
+  }
+
+  private checkArgumentCount(name: string, expected: number, found: number) {
+    if (found !== expected) {
+      this.fail(`A função '${name}' espera ${quantity(expected, "parâmetro")}, mas recebeu ${found}`);
+    }
+  }
+
+  private checkCall(expr: Extract<Expr, { kind: "Call" }>): PortugolType {
+    if (expr.library) return this.checkLibraryCall(expr);
+    const { name, args } = expr;
+    if (name === "sorteia") return this.checkLibraryArguments(expr, SORTEIA);
     const declaration = this.scope.find(name);
     const fn = this.functions.get(name);
     if (!declaration || !fn) {
@@ -558,10 +639,7 @@ class Checker {
     if (this.callsAreMissed && !this.called.has(name)) {
       this.failIfCompiled(`Guarde o valor de '${name}' numa variável: o Portugol Studio não aceita a chamada direto aqui`);
     }
-    const expected = fn.params.length;
-    if (args.length !== expected) {
-      this.fail(`A função '${name}' espera ${quantity(expected, "parâmetro")}, mas recebeu ${args.length}`);
-    }
+    this.checkArgumentCount(name, fn.params.length, args.length);
     fn.params.forEach((param, i) => this.checkArgument(fn, param, args[i]));
     return fn.returnType ?? "vazio";
   }
@@ -569,7 +647,7 @@ class Checker {
   private checkArgument(fn: FuncDecl, param: Param, arg: Expr) {
     const what = `O parâmetro '${param.name}' da função '${fn.name}'`;
     const shape = ["um valor", "um vetor", "uma matriz"];
-    const variable = arg.kind === "Var" && arg.indices.length === 0 ? this.findForReading(arg) : null;
+    const variable = arg.kind === "Var" && arg.indices.length === 0 && !arg.library ? this.findForReading(arg) : null;
     const byReference = param.byRef && param.dims === 0;
     if (byReference && (!variable || variable.isConst)) {
       this.fail(
@@ -752,7 +830,7 @@ function declaredNames(block: Block, deep: boolean): Set<string> {
 function collectCalls(node: unknown, called: Set<string>) {
   if (typeof node !== "object" || node === null) return;
   if ("kind" in node) {
-    if (node.kind === "Call" && "name" in node) called.add(String(node.name));
+    if (node.kind === "Call" && "name" in node && !("library" in node)) called.add(String(node.name));
     if (node.kind === "Matriz") return;
     if (node.kind === "Switch") {
       const { expr, cases } = node as Extract<Stmt, { kind: "Switch" }>;

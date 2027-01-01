@@ -16,7 +16,7 @@ export class LexError extends Error {}
 const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\\f", '"': '"', "\\": "\\" };
 
 const PUNCT_2 = ["==", "!=", "<=", ">=", "++", "--", "->", "+=", "-=", "*=", "/="];
-const PUNCT_1 = "+-*/%=<>(){}[],;:&".split("");
+const PUNCT_1 = "+-*/%=<>(){}[],;:&.".split("");
 
 export function tokenize(source: string): Token[] {
   const tokens: Token[] = [];
@@ -135,6 +135,12 @@ export function tokenize(source: string): Token[] {
     }
 
     // multi-char punctuation
+    // O Portugol Studio lê `-->` sempre como a seta de inclua, mesmo em x-->0
+    if (source.startsWith("-->", i)) {
+      tokens.push({ type: "punct", value: "-->", line });
+      i += 3;
+      continue;
+    }
     const two = source.slice(i, i + 2);
     if (PUNCT_2.includes(two)) {
       tokens.push({ type: "punct", value: two, line });

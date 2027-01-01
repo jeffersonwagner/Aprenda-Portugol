@@ -12,6 +12,7 @@ import type {
   VarDecl,
   VarDeclEntry,
 } from "./ast";
+import { LIBRARIES, SORTEIA, type Clock, type LibraryFunction } from "./libraries";
 import { Real } from "./real";
 import {
   applyBinary,
@@ -125,6 +126,14 @@ class Interpreter {
   private program: Program;
   private steps = 0;
   private inputIndex = 0;
+  private waited = 0;
+  private startedAt = Date.now();
+  private clock: Clock = {
+    wait: (milliseconds) => {
+      this.waited += milliseconds;
+    },
+    elapsed: () => Date.now() - this.startedAt + this.waited,
+  };
 
   private inputs: string[];
 
@@ -352,6 +361,7 @@ class Interpreter {
       case "BoolLit":
         return expr.value;
       case "Var": {
+        if (expr.library) return LIBRARIES.get(expr.library)!.constants[expr.name].value;
         const slot = scope.get(expr.name);
         if (expr.indices.length === 0) return slot.value;
         let value: PortugolValue = slot.value;
@@ -372,6 +382,8 @@ class Interpreter {
       case "AssignExpr":
         return this.setAt(expr.target, this.evalExpr(expr.value, scope), scope);
       case "Call": {
+        if (expr.library) return this.callLibrary(LIBRARIES.get(expr.library)!.functions[expr.name], expr.args, scope);
+        if (expr.name === "sorteia") return this.callLibrary(SORTEIA, expr.args, scope);
         const fn = this.functions.get(expr.name)!; // o verificador já conferiu o nome e os argumentos
         const args = fn.params.map(({ type, dims, byRef }, i): VarSlot => {
           const arg = expr.args[i];
@@ -385,6 +397,15 @@ class Interpreter {
         return this.callFunction(fn, slots);
       }
     }
+  }
+
+  private callLibrary({ params, run }: LibraryFunction, args: Expr[], scope: Scope): PortugolValue {
+    const values = params.map(({ name, type }, i) => {
+      const value = convert(this.evalExpr(args[i], scope), type);
+      if (value === null) throw new RuntimeError(`A cadeia passada em '${name}' ainda está sem valor`);
+      return value;
+    });
+    return run(values, this.clock);
   }
 
   private evalBinary({ op, left, right }: Extract<Expr, { kind: "Binary" }>, scope: Scope): PortugolValue {
