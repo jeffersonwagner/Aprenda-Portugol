@@ -1,0 +1,26 @@
+{"lidos":["SIM"],"nome":"txt-3-5-certa","saida":"Confirmado","erros":[]}
+{"lidos":["SIM"],"nome":"txt-3-5-errada-0","saida":"","erros":[]}
+{"lidos":["roma"],"nome":"txt-4-1","saida":"amor","erros":[]}
+{"lidos":[],"erroExecucao":"O índice do caracter (3) é maior que o número de caracteres na cadeia (3)","nome":"txt-2-3-errada-1","saida":"s-o-l-","erros":[]}
+{"lidos":[],"erroExecucao":"O índice do caracter (3) é maior que o número de caracteres na cadeia (3)","nome":"txt-2-5","saida":"","erros":[]}
+{"lidos":[],"nome":"txt-1-2","saida":"3","erros":[]}
+{"lidos":[],"nome":"txt-1-3-certa","saida":"3","erros":[]}
+{"lidos":[],"nome":"txt-1-3-errada-2","saida":"ANA","erros":[]}
+{"lidos":[],"nome":"txt-1-4","saida":"7","erros":[]}
+{"lidos":[],"nome":"txt-1-5","saida":"UVA uva","erros":[]}
+{"lidos":[],"nome":"txt-2-1","saida":"a","erros":[]}
+{"lidos":[],"nome":"txt-2-3-certa","saida":"s-o-l-","erros":[]}
+{"lidos":[],"nome":"txt-2-3-errada-2","saida":"","erros":[]}
+{"lidos":[],"nome":"txt-2-3-errada-3","saida":"","erros":[]}
+{"lidos":[],"nome":"txt-2-4","saida":"3","erros":[]}
+{"lidos":[],"nome":"txt-3-1","saida":"5","erros":[]}
+{"lidos":[],"nome":"txt-3-2","saida":"-1","erros":[]}
+{"lidos":[],"nome":"txt-3-3","saida":"guarda","erros":[]}
+{"lidos":[],"nome":"txt-3-4-certa","saida":"10-05-2027","erros":[]}
+{"lidos":[],"nome":"txt-3-4-errada-0","saida":"10/05/2027","erros":[]}
+{"nome":"txt-1-3-errada-0","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A função \"tamanho\" não existe na biblioteca \"tx\""]}
+{"nome":"txt-1-3-errada-3","naoCompila":true,"erros":["ErroSimboloNaoDeclarado: A função \"numero_elementos\" não existe na biblioteca \"tx\""]}
+{"nome":"txt-3-4-errada-1","naoCompila":true,"erros":["ErroTipoParametroIncompativel: Tipos incompatíveis! O parâmetro \"texto_pesquisa\" da função \"substituir\" espera uma expressão do tipo \"cadeia\", mas foi passada uma expressão do tipo \"caracter\"","ErroTipoParametroIncompativel: Tipos incompatíveis! O parâmetro \"texto_substituto\" da função \"substituir\" espera uma expressão do tipo \"cadeia\", mas foi passada uma expressão do tipo \"caracter\""]}
+{"nome":"txt-3-4-errada-2","naoCompila":true,"erros":["ErroParentesis: A expressão não foi iniciada corretamente. Insira o caracter '(' para corrigir o problema."]}
+{"nome":"txt-3-5-errada-1","naoCompila":true,"erros":["ErroNumeroParametrosFuncao: A função \"substituir\" espera 3 parâmetros, mas foi passado apenas 1 parâmetro."]}
+{"nome":"txt-3-5-errada-3","naoCompila":true,"erros":["ErroTiposIncompativeis: Tipos incompatíveis! Não é possível comparar a igualdade entre uma expressão do tipo \"inteiro\" e uma expressão do tipo \"cadeia\"."]}

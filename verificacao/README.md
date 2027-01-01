@@ -47,6 +47,7 @@ Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 | `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
 | `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 22 | 0 |
 | `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
+| `unidade-textos` | 26 | Trechos da unidade Textos, com as alternativas certas e as erradas | 19 | 0 |
 
 Aqui, "sem diferença" é mostrar a mesma saída ou recusar o programa junto com o
 Portugol Studio. O texto das mensagens de erro não é comparado.
