@@ -194,7 +194,12 @@ export default function Flashcards() {
           </p>
         </div>
         <div className="rounded-xl bg-white p-3 text-center shadow-sm">
-          <p className="text-lg font-black text-brand-indigo">{streak}</p>
+          <p
+            key={streak}
+            className={`text-lg font-black text-brand-indigo ${streak > 0 ? "motion-safe:animate-pop" : ""}`}
+          >
+            {streak}
+          </p>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             sequência
           </p>

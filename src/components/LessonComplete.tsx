@@ -25,7 +25,8 @@ export default function LessonComplete({
         {[1, 2, 3].map((n) => (
           <span
             key={n}
-            className={n <= stars ? "text-brand-amber" : "text-slate-200"}
+            className={n <= stars ? "text-brand-amber motion-safe:animate-pop" : "text-slate-200"}
+            style={{ animationDelay: `${n * 0.12}s` }}
           >
             ★
           </span>

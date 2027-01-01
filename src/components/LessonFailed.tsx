@@ -8,7 +8,7 @@ interface LessonFailedProps {
 export default function LessonFailed({ onRetry, onExit }: LessonFailedProps) {
   return (
     <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 px-6 text-center">
-      <p className="mb-4 text-6xl" aria-hidden>
+      <p className="mb-4 text-6xl motion-safe:animate-shake" aria-hidden>
         💔
       </p>
       <h1 className="mb-2 text-3xl font-extrabold text-slate-800">

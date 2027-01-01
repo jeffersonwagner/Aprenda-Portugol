@@ -139,41 +139,43 @@ export default function LessonPage() {
         </header>
 
         <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-32 sm:px-6">
-          {exercise.type === "multiple-choice" && (
-            <MultipleChoice
-              key={exercise.id}
-              exercise={exercise}
-              answer={typeof answer === "number" ? answer : null}
-              submitted={submitted}
-              onChange={setAnswer}
-            />
-          )}
-          {exercise.type === "fill-blank" && (
-            <FillBlank
-              key={exercise.id}
-              exercise={exercise}
-              answer={typeof answer === "string" ? answer : null}
-              submitted={submitted}
-              onChange={setAnswer}
-            />
-          )}
-          {exercise.type === "order-blocks" && (
-            <OrderBlocks
-              key={exercise.id}
-              exercise={exercise}
-              submitted={submitted}
-              onChange={setAnswer}
-            />
-          )}
-          {exercise.type === "code" && (
-            <CodeEditor
-              key={exercise.id}
-              exercise={exercise}
-              answer={typeof answer === "string" ? answer : null}
-              submitted={submitted}
-              onChange={setAnswer}
-            />
-          )}
+          <div className={submitted && !lastCorrect ? "motion-safe:animate-shake" : ""}>
+            {exercise.type === "multiple-choice" && (
+              <MultipleChoice
+                key={exercise.id}
+                exercise={exercise}
+                answer={typeof answer === "number" ? answer : null}
+                submitted={submitted}
+                onChange={setAnswer}
+              />
+            )}
+            {exercise.type === "fill-blank" && (
+              <FillBlank
+                key={exercise.id}
+                exercise={exercise}
+                answer={typeof answer === "string" ? answer : null}
+                submitted={submitted}
+                onChange={setAnswer}
+              />
+            )}
+            {exercise.type === "order-blocks" && (
+              <OrderBlocks
+                key={exercise.id}
+                exercise={exercise}
+                submitted={submitted}
+                onChange={setAnswer}
+              />
+            )}
+            {exercise.type === "code" && (
+              <CodeEditor
+                key={exercise.id}
+                exercise={exercise}
+                answer={typeof answer === "string" ? answer : null}
+                submitted={submitted}
+                onChange={setAnswer}
+              />
+            )}
+          </div>
         </main>
       </div>
 
@@ -190,13 +192,19 @@ export default function LessonPage() {
         >
           <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-4">
             {submitted ? (
-              <div className="flex-1">
+              <div className="flex-1 motion-safe:animate-rise">
                 <p
                   className={`text-lg font-extrabold ${
                     lastCorrect ? "text-green-700" : "text-red-700"
                   }`}
                 >
-                  {lastCorrect ? "Certinho! 🎉" : "Não foi dessa vez"}
+                  {lastCorrect ? (
+                    <>
+                      Certinho! <span className="inline-block motion-safe:animate-pop">🎉</span>
+                    </>
+                  ) : (
+                    "Não foi dessa vez"
+                  )}
                 </p>
                 {exercise.explanation && (
                   <p className="text-sm text-slate-500">

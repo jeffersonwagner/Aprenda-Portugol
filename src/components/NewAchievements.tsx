@@ -7,7 +7,7 @@ export default function NewAchievements({ achievements }: { achievements: Achiev
       {achievements.map(({ id, icon, title, description }) => (
         <div
           key={id}
-          className="flex items-center gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-left"
+          className="flex items-center gap-3 motion-safe:animate-rise rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-left"
         >
           <span className="text-3xl" aria-hidden>
             {icon}
