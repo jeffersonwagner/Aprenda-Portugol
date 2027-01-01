@@ -24,8 +24,14 @@ describe("atribuição composta, ++ e --", () => {
     ).toBe("15 12 24 4");
   });
 
-  test("o lado direito é calculado por inteiro antes da operação", () => {
-    expect(saida(inicio("inteiro x = 2\nx *= 3 + 4\nescreva(x)"))).toBe("14");
+  test("sem parênteses, a conta do lado direito se mistura à operação", () => {
+    // O Portugol Studio calcula x = x * 3 + 4, e não x = x * (3 + 4)
+    expect(saida(inicio("inteiro x = 2\nx *= 3 + 4\nescreva(x)"))).toBe("10");
+    expect(saida(inicio("inteiro x = 2\nx *= (3 + 4)\nescreva(x)"))).toBe("14");
+  });
+
+  test("somar a uma cadeia calcula primeiro o lado direito", () => {
+    expect(saida(inicio('cadeia s = "s"\ns += 5 - 1\nescreva(s)'))).toBe("s4");
   });
 
   test("funciona em elemento de vetor e converte para o tipo da variável", () => {

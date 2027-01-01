@@ -1,26 +1,33 @@
-import { INT_MAX, INT_MIN, testsCasesInOrder } from "./ast";
+import { testsCasesInOrder } from "./ast";
 import type {
   ArrayInit,
   Block,
   Expr,
   FuncDecl,
   LValue,
+  Param,
   PortugolType,
   Program,
   Stmt,
   VarDecl,
+  VarDeclEntry,
 } from "./ast";
 import { Real } from "./real";
-
-export class RuntimeError extends Error {}
-
-/** `inteiro` é um number comum; `real` é sempre uma instância de Real. */
-type PortugolValue = number | Real | string | boolean | PortugolArray;
-type PortugolArray = PortugolValue[];
+import {
+  applyBinary,
+  applyUnary,
+  convert,
+  defaultValue,
+  display,
+  equals,
+  RuntimeError,
+  toNumber,
+  type PortugolArray,
+  type PortugolValue,
+} from "./values";
 
 interface VarSlot {
   type: PortugolType;
-  dims: number;
   value: PortugolValue;
 }
 
@@ -56,51 +63,12 @@ class ReturnSignal {
 
 class BreakSignal {}
 
-function defaultValue(type: PortugolType): PortugolValue {
-  switch (type) {
-    case "inteiro":
-      return 0;
-    case "real":
-      return new Real(0);
-    case "logico":
-      return false;
-    default:
-      return "";
-  }
-}
-
-/** Conversão implícita entre inteiro e real ao guardar um valor num tipo declarado. */
-function convert(value: PortugolValue, type: PortugolType | null): PortugolValue {
-  if (type === "real" && typeof value === "number") {
-    return new Real(value);
-  }
-  if (type === "inteiro" && value instanceof Real) {
-    if (Number.isNaN(value.value)) return 0;
-    return Math.min(INT_MAX, Math.max(INT_MIN, Math.trunc(value.value))) + 0;
-  }
-  return value;
-}
-
 function makeArray(type: PortugolType, dims: number[]): PortugolValue {
   if (dims.length === 0) return defaultValue(type);
   const [first, ...rest] = dims;
   const arr: PortugolArray = [];
   for (let i = 0; i < first; i++) arr.push(makeArray(type, rest));
   return arr;
-}
-
-/** Tipo de um valor; null para textos cujo tipo (cadeia ou caracter) não dá para saber. */
-function typeOf(value: PortugolValue, expr: Expr): PortugolType | null {
-  if (typeof value === "number") return "inteiro";
-  if (value instanceof Real) return "real";
-  if (typeof value === "boolean") return "logico";
-  if (expr.kind === "CharLit") return "caracter";
-  if (expr.kind === "StringLit") return "cadeia";
-  return null;
-}
-
-function quantity(n: number, noun: string): string {
-  return `${n} ${noun}${n === 1 ? "" : "s"}`;
 }
 
 const MAX_STEPS = 300000;
@@ -130,6 +98,8 @@ class Interpreter {
   output = "";
   private functions = new Map<string, FuncDecl>();
   private globals = new Scope();
+  /** Variáveis que o programa inteiro divide (ver `shared` em ast.ts). */
+  private shared = new Map<VarDeclEntry | Param, VarSlot>();
   private program: Program;
   private steps = 0;
   private inputIndex = 0;
@@ -144,9 +114,7 @@ class Interpreter {
 
   run() {
     const inicio = this.functions.get("inicio");
-    if (!inicio) {
-      throw new RuntimeError("Função 'inicio' não encontrada — todo programa precisa dela.");
-    }
+    if (!inicio) return; // o verificador já recusou o programa
     for (const decl of this.program.globals) this.declare(decl, this.globals);
     this.callFunction(inicio, []);
   }
@@ -189,22 +157,31 @@ class Interpreter {
     }
   }
 
+  /** Lugar de uma variável ou parâmetro: novo a cada vez, a não ser que seja compartilhado. */
+  private slotFor(node: VarDeclEntry | Param, type: PortugolType): VarSlot {
+    const existing = this.shared.get(node);
+    if (existing) return existing;
+    const slot = { type, value: defaultValue(type) };
+    if (node.shared) this.shared.set(node, slot);
+    return slot;
+  }
+
   private declare(stmt: VarDecl, scope: Scope) {
     for (const decl of stmt.decls) {
-      const dims = decl.dims.map((d) =>
-        d === null ? null : this.toNumber(this.evalExpr(d, scope))
-      );
-      let value: PortugolValue;
-      if (decl.arrayInit) {
-        value = this.evalArrayInit(decl.name, decl.arrayInit, stmt.varType, dims, scope);
-      } else if (dims.length > 0) {
-        value = makeArray(stmt.varType, dims.map(Number));
-      } else if (decl.init) {
-        value = convert(this.evalExpr(decl.init, scope), stmt.varType);
-      } else {
-        value = defaultValue(stmt.varType);
+      const dims = decl.dims.map((d) => (d === null ? 0 : toNumber(this.evalExpr(d, scope))));
+      const negative = dims.find((size) => size < 0);
+      if (negative !== undefined) {
+        throw new RuntimeError(`O tamanho de '${decl.name}' não pode ser negativo (${negative})`);
       }
-      scope.declare(decl.name, { type: stmt.varType, dims: dims.length, value });
+      const slot = this.slotFor(decl, stmt.varType);
+      if (decl.arrayInit) {
+        slot.value = this.evalArrayInit(decl.arrayInit, scope);
+      } else if (dims.length > 0) {
+        slot.value = makeArray(stmt.varType, dims);
+      } else if (decl.init) {
+        slot.value = convert(this.evalExpr(decl.init, scope), stmt.varType);
+      }
+      scope.declare(decl.name, slot);
     }
   }
 
@@ -220,7 +197,7 @@ class Interpreter {
         return;
       }
       case "If": {
-        if (this.toBool(this.evalExpr(stmt.cond, scope))) {
+        if (this.evalExpr(stmt.cond, scope)) {
           this.execBlock(stmt.then, new Scope(scope));
         } else if (stmt.else) {
           this.execBlock(stmt.else, new Scope(scope));
@@ -228,7 +205,7 @@ class Interpreter {
         return;
       }
       case "While": {
-        while (this.toBool(this.evalExpr(stmt.cond, scope))) {
+        while (this.evalExpr(stmt.cond, scope)) {
           this.tick();
           if (!this.execBreakable(stmt.body, new Scope(scope))) break;
         }
@@ -238,13 +215,13 @@ class Interpreter {
         do {
           this.tick();
           if (!this.execBreakable(stmt.body, new Scope(scope))) break;
-        } while (this.toBool(this.evalExpr(stmt.cond, scope)));
+        } while (this.evalExpr(stmt.cond, scope));
         return;
       }
       case "For": {
         const forScope = new Scope(scope);
         if (stmt.init) this.execStmt(stmt.init, forScope);
-        while (stmt.cond === null || this.toBool(this.evalExpr(stmt.cond, forScope))) {
+        while (stmt.cond === null || this.evalExpr(stmt.cond, forScope)) {
           this.tick();
           if (!this.execBreakable(stmt.body, new Scope(forScope))) break;
           if (stmt.step) this.execStmt(stmt.step, forScope);
@@ -255,13 +232,13 @@ class Interpreter {
         const value = this.evalExpr(stmt.expr, scope);
         if (testsCasesInOrder(stmt.cases)) {
           for (const { value: caseValue, body } of stmt.cases) {
-            const matches = caseValue === null || this.equals(this.evalExpr(caseValue, scope), value);
+            const matches = caseValue === null || equals(this.evalExpr(caseValue, scope), value);
             if (matches && !this.execBreakable(body, new Scope(scope))) return;
           }
           return;
         }
         const match = stmt.cases.findIndex(
-          (c) => c.value !== null && this.equals(this.evalExpr(c.value, scope), value)
+          (c) => c.value !== null && equals(this.evalExpr(c.value, scope), value)
         );
         const first = match >= 0 ? match : stmt.cases.findIndex((c) => c.value === null);
         if (first < 0) return;
@@ -280,7 +257,7 @@ class Interpreter {
         return;
       }
       case "Escreva": {
-        this.output += stmt.args.map((a) => this.display(this.evalExpr(a, scope))).join("");
+        this.output += stmt.args.map((a) => display(this.evalExpr(a, scope))).join("");
         return;
       }
       case "Limpa": {
@@ -303,44 +280,9 @@ class Interpreter {
     }
   }
 
-  private evalArrayInit(
-    name: string,
-    init: ArrayInit,
-    type: PortugolType,
-    dims: (number | null)[],
-    scope: Scope
-  ): PortugolValue {
-    const evalItems = (items: Expr[], size: number | null, target: string) => {
-      if (size !== null && items.length !== size) {
-        throw new RuntimeError(
-          `A inicialização ${target} deve possuir ${quantity(size, "elemento")}, mas possui ${items.length}`
-        );
-      }
-      return items.map((item) => {
-        const value = this.evalExpr(item, scope);
-        const found = typeOf(value, item);
-        // Aqui o Portugol Studio não converte: um vetor real exige {1.0, 2.0}, não {1, 2}
-        if (found !== type && !(found === null && (type === "cadeia" || type === "caracter"))) {
-          throw new RuntimeError(
-            `Tipos incompatíveis na inicialização de '${name}': esperava valores do tipo ${type}${
-              found ? `, mas encontrei ${found}` : ""
-            }`
-          );
-        }
-        return value;
-      });
-    };
-
-    if (init.kind === "Vetor") return evalItems(init.items, dims[0], `do vetor '${name}'`);
-
-    const { rows } = init;
-    const [rowCount, columnCount] = dims;
-    if (rowCount !== null && rows.length !== rowCount) {
-      throw new RuntimeError(
-        `A inicialização da matriz '${name}' deve possuir ${quantity(rowCount, "linha")}, mas possui ${rows.length}`
-      );
-    }
-    return rows.map((row, i) => evalItems(row, columnCount, `da linha ${i} da matriz '${name}'`));
+  private evalArrayInit(init: ArrayInit, scope: Scope): PortugolValue {
+    const evalItems = (items: Expr[]) => items.map((item) => this.evalExpr(item, scope));
+    return init.kind === "Vetor" ? evalItems(init.items) : init.rows.map(evalItems);
   }
 
   private parseInput(raw: string, type: PortugolType): PortugolValue {
@@ -372,11 +314,11 @@ class Interpreter {
     }
     let container = slot.value as PortugolArray;
     for (let i = 0; i < target.indices.length - 1; i++) {
-      const idx = this.toNumber(this.evalExpr(target.indices[i], scope));
+      const idx = toNumber(this.evalExpr(target.indices[i], scope));
       this.checkIndex(container, idx, target.name);
       container = container[idx] as PortugolArray;
     }
-    const lastIdx = this.toNumber(
+    const lastIdx = toNumber(
       this.evalExpr(target.indices[target.indices.length - 1], scope)
     );
     this.checkIndex(container, lastIdx, target.name);
@@ -409,123 +351,47 @@ class Interpreter {
         if (expr.indices.length === 0) return slot.value;
         let value: PortugolValue = slot.value;
         for (const idxExpr of expr.indices) {
-          const idx = this.toNumber(this.evalExpr(idxExpr, scope));
+          const idx = toNumber(this.evalExpr(idxExpr, scope));
           const arr = value as PortugolArray;
           this.checkIndex(arr, idx, expr.name);
           value = arr[idx];
         }
         return value;
       }
-      case "Unary": {
-        const v = this.evalExpr(expr.expr, scope);
-        if (expr.op !== "-") return !this.toBool(v);
-        return v instanceof Real ? new Real(-v.value) : -this.toNumber(v) | 0;
-      }
+      case "Unary":
+        return applyUnary(expr.op, this.evalExpr(expr.expr, scope));
       case "Binary":
-        return this.evalBinary(expr, scope);
+        return expr.exec ? this.evalExpr(expr.exec, scope) : this.evalBinary(expr, scope);
+      case "CharCode":
+        return String(this.evalExpr(expr.expr, scope)).charCodeAt(0);
       case "AssignExpr":
         return this.setAt(expr.target, this.evalExpr(expr.value, scope), scope);
       case "Call": {
-        const fn = this.functions.get(expr.name);
-        if (!fn) throw new RuntimeError(`Função '${expr.name}' não foi declarada`);
+        const fn = this.functions.get(expr.name)!; // o verificador já conferiu o nome e os argumentos
         const args = fn.params.map(({ type, dims, byRef }, i): VarSlot => {
           const arg = expr.args[i];
           // Com &, o parâmetro é a própria variável de quem chamou
           if (byRef && dims === 0 && arg.kind === "Var") return scope.get(arg.name);
-          return { type, dims, value: convert(this.evalExpr(arg, scope), type) };
+          return { type, value: convert(this.evalExpr(arg, scope), type) };
         });
-        const result = this.callFunction(fn, args);
-        return result ?? 0;
+        const slots = fn.params.map((param, i) =>
+          param.shared ? Object.assign(this.slotFor(param, param.type), { value: args[i].value }) : args[i]
+        );
+        return this.callFunction(fn, slots);
       }
     }
   }
 
-  private evalBinary(expr: Extract<Expr, { kind: "Binary" }>, scope: Scope): PortugolValue {
-    if (expr.op === "e") {
-      return this.toBool(this.evalExpr(expr.left, scope)) && this.toBool(this.evalExpr(expr.right, scope));
+  private evalBinary({ op, left, right }: Extract<Expr, { kind: "Binary" }>, scope: Scope): PortugolValue {
+    const leftValue = this.evalExpr(left, scope);
+    if (op === "e") return leftValue && this.evalExpr(right, scope);
+    if (op === "ou") return leftValue || this.evalExpr(right, scope);
+
+    const rightValue = this.evalExpr(right, scope);
+    if (leftValue === null && (op === "==" || op === "!=")) {
+      if (left.kind === "Var" && left.indices.length > 0) return applyBinary(op, "", rightValue);
+      throw new RuntimeError("Esta cadeia ainda não tem valor e não pode ser comparada");
     }
-    if (expr.op === "ou") {
-      return this.toBool(this.evalExpr(expr.left, scope)) || this.toBool(this.evalExpr(expr.right, scope));
-    }
-
-    const left = this.evalExpr(expr.left, scope);
-    const right = this.evalExpr(expr.right, scope);
-
-    switch (expr.op) {
-      case "+":
-        if (typeof left === "string" || typeof right === "string") {
-          return this.display(left) + this.display(right);
-        }
-        return this.arithmetic(left, right, (a, b) => a + b);
-      case "-":
-        return this.arithmetic(left, right, (a, b) => a - b);
-      case "*":
-        // Math.imul: o produto de dois inteiros pode não caber com exatidão num number
-        if (typeof left === "number" && typeof right === "number") return Math.imul(left, right);
-        return this.arithmetic(left, right, (a, b) => a * b);
-      case "/": {
-        if (typeof left === "number" && typeof right === "number") {
-          if (right === 0) throw new RuntimeError("Divisão por zero");
-          return (left / right) | 0;
-        }
-        return this.arithmetic(left, right, (a, b) => a / b);
-      }
-      case "%": {
-        if (this.toNumber(right) === 0) throw new RuntimeError("Divisão por zero (módulo)");
-        return this.arithmetic(left, right, (a, b) => a % b);
-      }
-      case "==":
-        return this.equals(left, right);
-      case "!=":
-        return !this.equals(left, right);
-      case "<":
-        return this.toNumber(left) < this.toNumber(right);
-      case "<=":
-        return this.toNumber(left) <= this.toNumber(right);
-      case ">":
-        return this.toNumber(left) > this.toNumber(right);
-      case ">=":
-        return this.toNumber(left) >= this.toNumber(right);
-      default:
-        throw new RuntimeError(`Operador desconhecido '${expr.op}'`);
-    }
-  }
-
-  /** O resultado só é inteiro quando os dois operandos são inteiros; `| 0` o mantém em 32 bits, dando a volta. */
-  private arithmetic(
-    left: PortugolValue,
-    right: PortugolValue,
-    op: (a: number, b: number) => number
-  ): PortugolValue {
-    const result = op(this.toNumber(left), this.toNumber(right));
-    return typeof left === "number" && typeof right === "number" ? result | 0 : new Real(result);
-  }
-
-  private equals(a: PortugolValue, b: PortugolValue): boolean {
-    if (typeof a === "number" || typeof b === "number" || a instanceof Real || b instanceof Real) {
-      return this.toNumber(a) === this.toNumber(b);
-    }
-    return a === b;
-  }
-
-  private toNumber(v: PortugolValue): number {
-    if (typeof v === "number") return v;
-    if (v instanceof Real) return v.value;
-    if (typeof v === "boolean") return v ? 1 : 0;
-    const n = parseFloat(v as string);
-    if (Number.isNaN(n)) throw new RuntimeError(`Valor '${v}' não é um número`);
-    return n;
-  }
-
-  private toBool(v: PortugolValue): boolean {
-    if (typeof v === "boolean") return v;
-    if (typeof v === "number" || v instanceof Real) return this.toNumber(v) !== 0;
-    return Boolean(v);
-  }
-
-  private display(v: PortugolValue): string {
-    if (typeof v === "boolean") return v ? "verdadeiro" : "falso";
-    if (Array.isArray(v)) return "[vetor]";
-    return String(v);
+    return applyBinary(op, leftValue, rightValue);
   }
 }

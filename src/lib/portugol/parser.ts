@@ -1,5 +1,6 @@
 import { tokenize, type Token } from "./lexer";
 import { isLiteral } from "./ast";
+import { group, TYPE_PRECEDENCE } from "./grouping";
 import type {
   ArrayInit,
   Block,
@@ -55,45 +56,6 @@ const RESERVED = new Set<string>([
   "verdadeiro",
   "falso",
 ]);
-
-/** Ordem em que as operações são feitas: número maior, primeiro. */
-const PRECEDENCE: Record<string, number> = {
-  "*": 6, "/": 6, "%": 6,
-  "+": 5, "-": 5,
-  "<": 4, "<=": 4, ">": 4, ">=": 4,
-  "==": 3, "!=": 3,
-  e: 2,
-  ou: 1,
-};
-
-/**
- * Ordem em que o Portugol Studio agrupa a expressão para conferir os tipos. Cada operador tem a sua,
- * então `a - 1 + "x"` é conferido como `a - (1 + "x")` e recusado, embora a conta siga a ordem comum.
- */
-const TYPE_PRECEDENCE: Record<string, number> = Object.fromEntries(
-  ["ou", "e", ">=", "<=", "<", ">", "!=", "==", "-", "+", "%", "/", "*"].map((op, i) => [op, i])
-);
-
-/** Agrupa `operands[0] ops[0] operands[1] ops[1] ...`, da esquerda para a direita em caso de empate. */
-function group(operands: Expr[], ops: string[], precedence: Record<string, number>): Expr {
-  if (ops.length === 0) return operands[0];
-  let last = 0;
-  ops.forEach((op, i) => {
-    if (precedence[op] <= precedence[ops[last]]) last = i;
-  });
-  return {
-    kind: "Binary",
-    op: ops[last],
-    left: group(operands.slice(0, last + 1), ops.slice(0, last), precedence),
-    right: group(operands.slice(last + 1), ops.slice(last + 1), precedence),
-  };
-}
-
-function sameGrouping(a: Expr, b: Expr): boolean {
-  if (a === b) return true;
-  if (a.kind !== "Binary" || b.kind !== "Binary" || a.op !== b.op) return false;
-  return sameGrouping(a.left, b.left) && sameGrouping(a.right, b.right);
-}
 
 export function parse(source: string): Program {
   const tokens = tokenize(source);
@@ -328,6 +290,7 @@ class Parser {
         dims.push(this.at("]") ? null : this.parseExpr());
         this.expect("]");
       }
+      if (dims.length > 2) throw new ParseError(`Matrizes têm no máximo duas dimensões (linha ${line})`);
       let init: Expr | null = null;
       let arrayInit: ArrayInit | null = null;
       if (this.at("=")) {
@@ -344,9 +307,6 @@ class Parser {
   /** `{1, 2, 3}` para vetor ou `{{1, 2}, {3, 4}}` para matriz. */
   private parseArrayInit(dimCount: number): ArrayInit {
     if (dimCount === 1) return { kind: "Vetor", items: this.parseArrayItems() };
-    if (dimCount > 2) {
-      throw new ParseError(`Matrizes têm no máximo duas dimensões (linha ${this.peek().line})`);
-    }
     this.expect("{");
     const rows: Expr[][] = [];
     do {
@@ -607,14 +567,12 @@ class Parser {
       ops.push(this.advance().value);
       operands.push(this.parseUnary());
     }
-    const expr = group(operands, ops, PRECEDENCE);
-    const typeTree = group(operands, ops, TYPE_PRECEDENCE);
-    return expr.kind === "Binary" && !sameGrouping(expr, typeTree) ? { ...expr, typeTree } : expr;
+    return group<Expr>(operands, ops, TYPE_PRECEDENCE, (op, left, right) => ({ kind: "Binary", op, left, right }));
   }
 
   private atBinaryOperator(): boolean {
     const { type, value } = this.peek();
-    return (type === "ident" || type === "punct") && Object.hasOwn(PRECEDENCE, value);
+    return (type === "ident" || type === "punct") && Object.hasOwn(TYPE_PRECEDENCE, value);
   }
 
   private parseUnary(): Expr {
@@ -665,7 +623,7 @@ class Parser {
       this.advance();
       const e = this.parseExpr();
       this.expect(")");
-      return e;
+      return e.kind === "Binary" ? { ...e, parens: true } : e;
     }
     if (t.type === "ident" && !RESERVED.has(t.value)) {
       const target = this.parseLValue();

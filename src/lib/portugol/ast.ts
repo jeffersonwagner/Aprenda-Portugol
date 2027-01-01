@@ -11,6 +11,7 @@ export interface Param {
   byRef: boolean;
   dims: number; // 0 = scalar, 1 = vetor, 2 = matriz
   name: string;
+  shared?: boolean;
 }
 
 export interface FuncDecl {
@@ -37,6 +38,11 @@ export interface VarDeclEntry {
   /** Inicialização com chaves de vetor ou matriz. */
   arrayInit: ArrayInit | null;
   line: number;
+  /**
+   * Variável passada por & em algum lugar. O Portugol Studio guarda uma só para o programa inteiro, e não
+   * uma por chamada da função; o verificador preenche. Em Param também.
+   */
+  shared?: boolean;
 }
 
 export interface VarDecl {
@@ -85,11 +91,15 @@ export type Expr =
       op: string;
       left: Expr;
       right: Expr;
-      /** A mesma expressão agrupada como o Portugol Studio agrupa ao conferir os tipos, se for diferente. */
-      typeTree?: Expr;
+      /** Estava entre parênteses no código. */
+      parens?: boolean;
+      /** Como a expressão é de fato calculada; o verificador preenche (ver grouping.ts). */
+      exec?: Expr;
     }
   /** Atribuição no meio de uma expressão, como em v[i++] ou f(x = 2). Vale o novo valor. */
   | { kind: "AssignExpr"; target: LValue; value: Expr }
+  /** Código numérico de um caracter, que entra no lugar dele em contas e comparações de ordem. */
+  | { kind: "CharCode"; expr: Expr }
   | { kind: "Call"; name: string; args: Expr[] };
 
 /** O tipo inteiro tem 32 bits, com sinal. */

@@ -1,15 +1,42 @@
-import type { Block, Expr, FuncDecl, LValue, PortugolType, Program, Stmt, VarDecl } from "./ast";
+import { isLiteral, testsCasesInOrder } from "./ast";
+import type {
+  ArrayInit,
+  Block,
+  Expr,
+  FuncDecl,
+  LValue,
+  Param,
+  PortugolType,
+  Program,
+  Stmt,
+  VarDecl,
+  VarDeclEntry,
+} from "./ast";
+import { group, PRECEDENCE } from "./grouping";
 
 /** Erro que o Portugol Studio aponta antes de executar o programa. */
 export class SemanticError extends Error {}
 
-interface Declaration {
-  what: string;
-  isConst: boolean;
-  /** null para funções, que não têm valor próprio. */
-  type: PortugolType | null;
-  dims: number;
+/** Confere o programa e anota nele o que o interpretador precisa saber. */
+export function check(program: Program) {
+  new Checker(program).run();
 }
+
+interface Declaration {
+  what: "uma função" | "uma variável" | "um parâmetro";
+  type: PortugolType;
+  dims: number;
+  isConst: boolean;
+  /** Valor de uma constante simples, que pode dar o tamanho de um vetor. */
+  constValue: Expr | null;
+  /** Onde a variável nasce no código; null para funções. */
+  node: VarDeclEntry | Param | null;
+}
+
+/** Nomes que o Portugol Studio já usa para as próprias funções. */
+const BUILT_IN = new Set(["escreva", "leia", "limpa", "sorteia"]);
+
+const MAX_ARRAY_SIZE = 16777216;
 
 class Names {
   private names = new Map<string, Declaration>();
@@ -20,8 +47,11 @@ class Names {
 
   declare(name: string, declaration: Declaration, line: number) {
     const previous = this.findInFunction(name);
-    if (previous) {
-      throw new SemanticError(`O símbolo '${name}' já foi declarado como ${previous.what} (linha ${line})`);
+    // Por algum motivo, o Portugol Studio deixa um parâmetro se chamar leia ou escreva
+    if (previous || (BUILT_IN.has(name) && declaration.what !== "um parâmetro")) {
+      throw new SemanticError(
+        `O símbolo '${name}' já foi declarado como ${previous?.what ?? "uma função"} (linha ${line})`
+      );
     }
     this.names.set(name, declaration);
   }
@@ -39,160 +69,631 @@ class Names {
   }
 }
 
-/** Verificações feitas antes da execução. Nomes não declarados são tratados pelo interpretador. */
-export function check(program: Program) {
-  const globals = new Names();
-  const functions = new Map(program.functions.map((fn) => [fn.name, fn]));
-  for (const fn of program.functions) {
-    globals.declare(fn.name, { what: "uma função", isConst: false, type: null, dims: 0 }, fn.line);
-  }
-  for (const decl of program.globals) checkVarDecl(decl, globals, functions);
+/** Pedaço de expressão que já está pronto para entrar numa conta. */
+interface Atom {
+  expr: Expr;
+  /** Tipo que o valor tem ao executar: 'a' + 'b' é conferido como cadeia, mas calcula um inteiro. */
+  actual: PortugolType;
+  /** Valor de uma atribuição no meio da expressão (x++), que se mistura às operações seguintes. */
+  assigned?: Typed;
+}
 
-  for (const fn of program.functions) {
-    const scope = new Names(globals);
-    for (const param of fn.params) {
-      const { type, dims } = param;
-      scope.declare(param.name, { what: "um parâmetro", isConst: false, type, dims }, fn.line);
+/** Expressão já conferida, ainda como sequência plana, para ser reagrupada na ordem de execução. */
+interface Typed {
+  type: PortugolType;
+  atoms: Atom[];
+  ops: string[];
+}
+
+const isNumeric = (type: PortugolType) => type === "inteiro" || type === "real";
+
+/** Quem aceita real aceita inteiro e vice-versa, com conversão; os demais tipos não se misturam. */
+const accepts = (expected: PortugolType, found: PortugolType) =>
+  expected === found || (isNumeric(expected) && isNumeric(found));
+
+class Checker {
+  private program: Program;
+  private functions: Map<string, FuncDecl>;
+  private called = new Set<string>();
+  private scope = new Names();
+  private line = 0;
+  /** O Portugol Studio só compila as funções chamadas em algum lugar; as outras escapam de parte das regras. */
+  private compiled = true;
+
+  constructor(program: Program) {
+    this.program = program;
+    this.functions = new Map(program.functions.map((fn) => [fn.name, fn]));
+    collectCalls(program, this.called);
+  }
+
+  run() {
+    const { functions, globals } = this.program;
+    for (const fn of functions) {
+      this.scope.declare(
+        fn.name,
+        { what: "uma função", type: fn.returnType ?? "vazio", dims: 0, isConst: false, constValue: null, node: null },
+        fn.line
+      );
     }
-    checkBlock(fn.body, scope, functions);
-  }
-}
-
-type Functions = Map<string, FuncDecl>;
-
-function checkVarDecl(stmt: VarDecl, scope: Names, functions: Functions) {
-  for (const { name, dims, init, arrayInit, line } of stmt.decls) {
-    checkExprs(dims, scope, functions);
-    checkExprs([init], scope, functions);
-    if (arrayInit) {
-      checkExprs(arrayInit.kind === "Vetor" ? arrayInit.items : arrayInit.rows.flat(), scope, functions);
+    const inicio = this.functions.get("inicio");
+    if (!inicio) {
+      throw new SemanticError("Função 'inicio' não encontrada — todo programa precisa dela.");
     }
-    scope.declare(
-      name,
-      { what: "uma variável", isConst: stmt.isConst, type: stmt.varType, dims: dims.length },
-      line
-    );
+    if (inicio.params.length > 0 || (inicio.returnType ?? "vazio") !== "vazio") {
+      throw new SemanticError(`A função 'inicio' não recebe parâmetros nem devolve valor (linha ${inicio.line})`);
+    }
+    for (const decl of globals) this.checkVarDecl(decl, true);
+    for (const fn of functions) this.checkFunction(fn);
   }
-}
 
-function checkBlock(block: Block, scope: Names, functions: Functions) {
-  for (const stmt of block) checkStmt(stmt, scope, functions);
-}
-
-function checkStmt(stmt: Stmt, scope: Names, functions: Functions) {
-  switch (stmt.kind) {
-    case "VarDecl":
-      checkVarDecl(stmt, scope, functions);
-      return;
-    case "Assign":
-      checkNotConst(stmt.target, scope);
-      checkExprs([...stmt.target.indices, stmt.value], scope, functions);
-      return;
-    case "Leia":
-      // O Portugol Studio permite leia() em elemento de vetor constante
-      for (const target of stmt.targets) {
-        if (target.indices.length === 0) checkNotConst(target, scope);
-        checkExprs(target.indices, scope, functions);
+  private checkFunction(fn: FuncDecl) {
+    this.compiled = fn.name === "inicio" || this.called.has(fn.name);
+    this.line = fn.line;
+    this.nested(() => {
+      for (const param of fn.params) {
+        const { type, dims } = param;
+        this.scope.declare(
+          param.name,
+          { what: "um parâmetro", type, dims, isConst: false, constValue: null, node: param },
+          fn.line
+        );
       }
-      return;
-    case "Escreva":
-      checkExprs(stmt.args, scope, functions);
-      return;
-    case "ExprStmt":
-      checkExprs([stmt.expr], scope, functions);
-      return;
-    case "Return":
-      checkExprs([stmt.value], scope, functions);
-      return;
-    case "If":
-      checkExprs([stmt.cond], scope, functions);
-      checkBlock(stmt.then, new Names(scope), functions);
-      if (stmt.else) checkBlock(stmt.else, new Names(scope), functions);
-      return;
-    case "While":
-    case "DoWhile":
-      checkExprs([stmt.cond], scope, functions);
-      checkBlock(stmt.body, new Names(scope), functions);
-      return;
-    case "For": {
-      const forScope = new Names(scope);
-      if (stmt.init) checkStmt(stmt.init, forScope, functions);
-      checkExprs([stmt.cond], forScope, functions);
-      if (stmt.step) checkStmt(stmt.step, forScope, functions);
-      checkBlock(stmt.body, new Names(forScope), functions);
-      return;
-    }
-    case "Switch": {
-      checkExprs([stmt.expr, ...stmt.cases.map((c) => c.value)], scope, functions);
-      const casesScope = new Names(scope); // os casos compartilham o mesmo escopo
-      for (const { body } of stmt.cases) checkBlock(body, casesScope, functions);
-      return;
-    }
-  }
-}
-
-function checkExprs(exprs: (Expr | null)[], scope: Names, functions: Functions) {
-  for (const expr of exprs) {
-    switch (expr?.kind) {
-      case "Var":
-        checkExprs(expr.indices, scope, functions);
-        break;
-      case "Unary":
-        checkExprs([expr.expr], scope, functions);
-        break;
-      case "Binary":
-        checkExprs([expr.left, expr.right], scope, functions);
-        break;
-      case "AssignExpr":
-        checkNotConst(expr.target, scope);
-        checkExprs([...expr.target.indices, expr.value], scope, functions);
-        break;
-      case "Call": {
-        checkExprs(expr.args, scope, functions);
-        const fn = functions.get(expr.name);
-        if (fn) checkArguments(fn, expr.args, scope);
-        break;
-      }
-    }
-  }
-}
-
-function checkArguments(fn: FuncDecl, args: Expr[], scope: Names) {
-  const expected = fn.params.length;
-  if (args.length !== expected) {
-    throw new SemanticError(
-      `A função '${fn.name}' espera ${expected} parâmetro${expected === 1 ? "" : "s"}, mas recebeu ${args.length}`
-    );
-  }
-  fn.params.forEach((param, i) => {
-    // Vetores e matrizes são sempre passados por referência, com ou sem &
-    if (!param.byRef || param.dims > 0) return;
-    const what = `O parâmetro '${param.name}' da função '${fn.name}'`;
-    const arg = args[i];
-    const variable = arg.kind === "Var" && arg.indices.length === 0 ? scope.find(arg.name) : undefined;
-    if (variable === null) return; // nome não declarado: quem avisa é o interpretador
-    if (arg.kind !== "Var" || !variable || variable.isConst) {
+      this.checkBlock(fn.body, fn);
+    });
+    if ((fn.returnType ?? "vazio") !== "vazio" && !alwaysReturns(fn.body)) {
       throw new SemanticError(
+        `A função '${fn.name}' tem caminhos que não chegam a um 'retorne': ela precisa sempre devolver um valor (linha ${fn.line})`
+      );
+    }
+  }
+
+  private nested(body: () => void) {
+    const outer = this.scope;
+    this.scope = new Names(outer);
+    body();
+    this.scope = outer;
+  }
+
+  private fail(message: string): never {
+    throw new SemanticError(`${message} (linha ${this.line})`);
+  }
+
+  /** Recusa do compilador Java, que só olha para as funções chamadas. */
+  private failIfCompiled(message: string) {
+    if (this.compiled) this.fail(message);
+  }
+
+  // ── Comandos ────────────────────────────────────────────────────────
+
+  private checkVarDecl(stmt: VarDecl, isGlobal = false) {
+    for (const entry of stmt.decls) {
+      const { name, dims, init, arrayInit, line } = entry;
+      this.line = line;
+      const sizes = dims.map((dim) => (dim === null ? null : this.arraySize(name, dim)));
+      if (init) this.checkValue(init, stmt.varType, `a variável '${name}'`);
+      if (arrayInit) this.checkArrayInit(name, arrayInit, stmt.varType, sizes);
+      if (isGlobal && dims.includes(null) && !arrayInit) {
+        this.fail(`Informe o tamanho de '${name}' ou inicialize com valores entre chaves`);
+      }
+      this.scope.declare(
+        name,
+        {
+          what: "uma variável",
+          type: stmt.varType,
+          dims: dims.length,
+          isConst: stmt.isConst,
+          constValue: stmt.isConst ? init : null,
+          node: entry,
+        },
+        line
+      );
+    }
+  }
+
+  private checkBlock(block: Block, fn: FuncDecl) {
+    for (const stmt of block) {
+      this.line = stmt.line;
+      this.checkStmt(stmt, fn);
+    }
+  }
+
+  private checkStmt(stmt: Stmt, fn: FuncDecl) {
+    switch (stmt.kind) {
+      case "VarDecl":
+        this.checkVarDecl(stmt);
+        return;
+      case "Assign":
+        this.checkAssign(stmt.target, stmt.value);
+        return;
+      case "Leia":
+        for (const target of stmt.targets) {
+          const declaration = this.checkTarget(target);
+          // O Portugol Studio permite leia() em elemento de vetor constante
+          if (target.indices.length === 0) this.checkNotConst(target, declaration);
+        }
+        return;
+      case "Escreva":
+        for (const arg of stmt.args) this.checkShown(arg);
+        return;
+      case "ExprStmt":
+        this.typeOf(stmt.expr);
+        return;
+      case "Return":
+        this.checkReturn(stmt.value, fn);
+        return;
+      case "If":
+        this.checkCondition(stmt.cond, "se");
+        this.nested(() => this.checkBlock(stmt.then, fn));
+        this.nested(() => this.checkBlock(stmt.else ?? [], fn));
+        return;
+      case "While":
+        this.checkCondition(stmt.cond, "enquanto");
+        this.nested(() => this.checkBlock(stmt.body, fn));
+        return;
+      case "DoWhile":
+        this.nested(() => this.checkBlock(stmt.body, fn));
+        this.checkCondition(stmt.cond, "faca-enquanto");
+        return;
+      case "For":
+        this.nested(() => {
+          if (stmt.init) this.checkStmt(stmt.init, fn);
+          if (stmt.cond) this.checkCondition(stmt.cond, "para");
+          if (stmt.step) this.checkStmt(stmt.step, fn);
+          this.nested(() => this.checkBlock(stmt.body, fn));
+        });
+        return;
+      case "Switch":
+        this.checkSwitch(stmt, fn);
+        return;
+    }
+  }
+
+  private checkReturn(value: Expr | null, fn: FuncDecl) {
+    const expected = fn.returnType ?? "vazio";
+    if (expected === "vazio") {
+      if (value) this.fail(`A função '${fn.name}' não devolve valor, então 'retorne' deve vir sozinho`);
+      return;
+    }
+    if (!value) this.fail(`A função '${fn.name}' deve devolver um valor do tipo ${expected}`);
+    this.checkValue(value, expected, `o retorno da função '${fn.name}'`);
+  }
+
+  private checkCondition(cond: Expr, command: string) {
+    const { type, actual } = this.typeOf(cond);
+    if (type !== "logico") {
+      this.fail(`O comando '${command}' espera uma condição do tipo logico, mas recebeu ${type}`);
+    }
+    if (actual !== "logico") this.failIfCompiled(MIXED_COMPARISON);
+  }
+
+  private checkSwitch({ expr, cases }: Extract<Stmt, { kind: "Switch" }>, fn: FuncDecl) {
+    const { type } = this.typeOf(expr);
+    if (type !== "inteiro" && type !== "caracter") {
+      this.fail(`O comando 'escolha' só funciona com inteiro ou caracter, mas recebeu ${type}`);
+    }
+    const inOrder = testsCasesInOrder(cases);
+    if (inOrder && expr.kind === "AssignExpr") {
+      this.failIfCompiled("O comando 'escolha' não aceita ++ ou -- quando um dos casos é uma expressão");
+    }
+
+    const seen = new Set<unknown>();
+    const declaredBefore = new Set<string>();
+    for (const { value, body } of cases) {
+      if (value) {
+        const found = this.typeOf(value).type;
+        if (found !== type) this.fail(`Este 'caso' deveria ser do tipo ${type}, mas é do tipo ${found}`);
+      }
+      this.nested(() => this.checkBlock(body, fn));
+      if (inOrder) {
+        if (body.some((stmt) => stmt.kind !== "Break" && containsBreak(stmt))) {
+          this.failIfCompiled(
+            "Quando um dos casos é uma expressão, 'pare' só pode ficar direto no 'caso', e não dentro de outro comando"
+          );
+        }
+        continue;
+      }
+      const key = value && isLiteral(value) && "value" in value ? value.value : null;
+      if (seen.has(key)) {
+        this.failIfCompiled(key === null ? "O comando 'escolha' só pode ter um 'caso contrario'" : `O 'caso ${key}' aparece mais de uma vez`);
+      }
+      seen.add(key);
+      // Os casos viram um bloco só: uma variável de um caso vale como já declarada nos seguintes
+      const repeated = [...declaredNames(body, true)].find((name) => declaredBefore.has(name));
+      if (repeated) this.failIfCompiled(`O símbolo '${repeated}' já foi declarado em outro 'caso'`);
+      for (const name of declaredNames(body, false)) declaredBefore.add(name);
+    }
+  }
+
+  // ── Vetores e matrizes ──────────────────────────────────────────────
+
+  /** Tamanho de uma dimensão: um inteiro positivo, uma constante ou uma conta só entre eles. */
+  private arraySize(name: string, dim: Expr): number | null {
+    const refuse = () =>
+      this.fail(`O tamanho de '${name}' deve ser um valor ou uma constante do tipo inteiro e positivo`);
+    /** Na conta, o Portugol Studio confere com os lados trocados; por isso recusa v[5 - 2] e aceita v[2 - 5]. */
+    const checked = (expr: Expr): number => {
+      if (expr.kind === "NumberLit" && !expr.isReal) return expr.value;
+      if (expr.kind === "Var" && expr.indices.length === 0) {
+        const declaration = this.find(expr.name);
+        if (declaration.constValue && declaration.type === "inteiro") return checked(declaration.constValue);
+      }
+      if (expr.kind === "Binary") {
+        const right = checked(expr.left);
+        const left = checked(expr.right);
+        switch (expr.op) {
+          case "+":
+            return left + right;
+          case "-":
+            return left - right;
+          case "*":
+            return left * right;
+          case "/":
+            return Math.trunc(left / right);
+          case "%":
+            return left % right;
+        }
+      }
+      return refuse();
+    };
+    const size = checked(dim);
+    if (!(size > 0)) {
+      if (dim.kind !== "Binary") refuse();
+      this.fail(
+        `O Portugol Studio não aceita esta conta no tamanho de '${name}': use um número ou uma constante`
+      );
+    }
+    if (size > MAX_ARRAY_SIZE) this.fail(`O tamanho de '${name}' passa do máximo, que é ${MAX_ARRAY_SIZE}`);
+    this.typeOf(dim);
+    return dim.kind === "Binary" ? null : size;
+  }
+
+  private checkArrayInit(name: string, init: ArrayInit, type: PortugolType, sizes: (number | null)[]) {
+    const checkItems = (items: Expr[], size: number | null, target: string) => {
+      if (size !== null && items.length !== size) {
+        this.fail(`A inicialização ${target} deve possuir ${quantity(size, "elemento")}, mas possui ${items.length}`);
+      }
+      for (const item of items) {
+        const found = this.typeOf(item);
+        // Aqui o Portugol Studio não converte: um vetor real exige {1.0, 2.0}, não {1, 2}
+        if (found.type !== type || found.actual !== type) {
+          const message = `Tipos incompatíveis na inicialização de '${name}': esperava valores do tipo ${type}, mas encontrei ${found.type}`;
+          if (items.every((other) => accepts(type, this.typeOf(other).type))) this.failIfCompiled(message);
+          else this.fail(message);
+        }
+      }
+    };
+
+    if (init.kind === "Vetor") {
+      checkItems(init.items, sizes[0], `do vetor '${name}'`);
+      return;
+    }
+    const { rows } = init;
+    const [rowCount, columnCount] = sizes;
+    if (rowCount !== null && rows.length !== rowCount) {
+      this.fail(
+        `A inicialização da matriz '${name}' deve possuir ${quantity(rowCount, "linha")}, mas possui ${rows.length}`
+      );
+    }
+    rows.forEach((row, i) => checkItems(row, columnCount, `da linha ${i} da matriz '${name}'`));
+  }
+
+  // ── Variáveis ───────────────────────────────────────────────────────
+
+  private find(name: string): Declaration {
+    const declaration = this.scope.find(name);
+    if (!declaration) this.fail(`Variável '${name}' não foi declarada`);
+    if (declaration.what === "uma função") this.fail(`'${name}' é uma função e não pode ser usada como variável`);
+    return declaration;
+  }
+
+  /** Confere se o nome é usado com a quantidade certa de índices, todos inteiros. */
+  private checkIndices(name: string, indices: Expr[], { dims }: Declaration) {
+    if (indices.length !== dims) {
+      const shape = ["uma variável", "um vetor", "uma matriz"];
+      this.fail(`'${name}' é ${shape[dims]}, mas está sendo usada como ${shape[indices.length] ?? "algo com mais índices"}`);
+    }
+    for (const index of indices) {
+      const { type, actual } = this.typeOf(index);
+      if (type !== "inteiro" || actual !== "inteiro") {
+        this.fail(`O índice de '${name}' deve ser do tipo inteiro, mas é do tipo ${type}`);
+      }
+    }
+  }
+
+  private checkTarget(target: LValue): Declaration {
+    const declaration = this.find(target.name);
+    this.checkIndices(target.name, target.indices, declaration);
+    return declaration;
+  }
+
+  private checkNotConst(target: LValue, { isConst }: Declaration) {
+    if (isConst) this.fail(`'${target.name}' é uma constante e não pode ter seu valor alterado`);
+  }
+
+  private checkAssign(target: LValue, value: Expr): Typed {
+    const declaration = this.checkTarget(target);
+    this.checkNotConst(target, declaration);
+    return this.checkValue(value, declaration.type, `'${target.name}'`);
+  }
+
+  // ── Tipos das expressões ────────────────────────────────────────────
+
+  /** Confere um valor que será guardado em algo do tipo `expected`. */
+  private checkValue(expr: Expr, expected: PortugolType, where: string): Typed {
+    const { type, actual, typed } = this.typeOf(expr);
+    if (!accepts(expected, type)) {
+      this.fail(`Tipos incompatíveis: ${where} é do tipo ${expected}, mas o valor é do tipo ${type}`);
+    }
+    if (!accepts(expected, actual)) {
+      this.failIfCompiled(type === "cadeia" ? SUM_OF_CHARACTERS : MIXED_COMPARISON);
+    }
+    return typed;
+  }
+
+  /** Confere um valor que só será mostrado: serve qualquer tipo. */
+  private checkShown(expr: Expr) {
+    if (this.typeOf(expr).type === "vazio") {
+      this.fail("Esta função não devolve valor, então não há o que escrever");
+    }
+  }
+
+  /** Tipo de uma expressão completa. Anota em `exec` a ordem em que ela é calculada. */
+  private typeOf(expr: Expr): { type: PortugolType; actual: PortugolType; typed: Typed } {
+    const typed = this.analyze(expr);
+    const atom = this.assemble(typed);
+    if (expr.kind === "Binary" && atom.expr !== expr) expr.exec = atom.expr;
+    return { type: typed.type, actual: atom.actual, typed };
+  }
+
+  private analyze(expr: Expr): Typed {
+    const single = (type: PortugolType, actual = type): Typed => ({ type, atoms: [{ expr, actual }], ops: [] });
+    switch (expr.kind) {
+      case "NumberLit":
+        return single(expr.isReal ? "real" : "inteiro");
+      case "StringLit":
+        return single("cadeia");
+      case "CharLit":
+        return single("caracter");
+      case "BoolLit":
+        return single("logico");
+      case "CharCode":
+        return single("inteiro");
+      case "Var": {
+        const declaration = this.find(expr.name);
+        this.checkIndices(expr.name, expr.indices, declaration);
+        return single(declaration.type);
+      }
+      case "Call":
+        return single(this.checkCall(expr.name, expr.args));
+      case "AssignExpr": {
+        const assigned = this.checkAssign(expr.target, expr.value);
+        const { type } = this.find(expr.target.name);
+        return { type, atoms: [{ expr, actual: type, assigned }], ops: [] };
+      }
+      case "Unary": {
+        const { type, actual } = this.typeOf(expr.expr);
+        if (expr.op === "nao" ? type !== "logico" : !isNumeric(type)) {
+          const operation = expr.op === "nao" ? "'nao' espera um logico" : "O sinal de menos espera inteiro ou real";
+          this.fail(`${operation}, mas recebeu ${type}`);
+        }
+        if (expr.expr.kind === "AssignExpr") this.failIfCompiled(STEP_INSIDE_EXPRESSION);
+        return single(type, actual);
+      }
+      case "Binary": {
+        const typed = this.analyzeBinary(expr.op, this.analyze(expr.left), this.analyze(expr.right));
+        if (!expr.parens) return typed;
+        const atom = this.assemble(typed);
+        expr.exec = atom.expr;
+        return single(typed.type, atom.actual);
+      }
+    }
+  }
+
+  private checkCall(name: string, args: Expr[]): PortugolType {
+    const declaration = this.scope.find(name);
+    const fn = this.functions.get(name);
+    if (!declaration || !fn) {
+      this.fail(declaration ? `'${name}' é uma variável e não pode ser chamada como função` : `Função '${name}' não foi declarada`);
+    }
+    if (declaration.what !== "uma função") this.fail(`'${name}' é uma variável e não pode ser chamada como função`);
+
+    const expected = fn.params.length;
+    if (args.length !== expected) {
+      this.fail(`A função '${name}' espera ${quantity(expected, "parâmetro")}, mas recebeu ${args.length}`);
+    }
+    fn.params.forEach((param, i) => this.checkArgument(fn, param, args[i]));
+    return fn.returnType ?? "vazio";
+  }
+
+  private checkArgument(fn: FuncDecl, param: Param, arg: Expr) {
+    const what = `O parâmetro '${param.name}' da função '${fn.name}'`;
+    const shape = ["um valor", "um vetor", "uma matriz"];
+    const variable = arg.kind === "Var" && arg.indices.length === 0 ? this.find(arg.name) : null;
+    const byReference = param.byRef && param.dims === 0;
+    if (byReference && (!variable || variable.isConst)) {
+      this.fail(
         `${what} espera uma referência: passe uma variável, e não um valor, expressão, constante ou elemento de vetor`
       );
     }
-    if (variable.dims > 0) {
-      throw new SemanticError(
-        `${what} espera um valor, mas '${arg.name}' é ${variable.dims === 1 ? "um vetor" : "uma matriz"}`
-      );
+    if (param.dims !== (variable?.dims ?? 0)) {
+      const found = variable ? `'${(arg as { name: string }).name}' é ${shape[variable.dims]}` : "recebeu um valor";
+      this.fail(`${what} espera ${shape[param.dims]}, mas ${found}`);
     }
-    if (variable.type !== null && variable.type !== param.type) {
-      throw new SemanticError(
-        `${what} espera uma variável do tipo ${param.type}, mas '${arg.name}' é do tipo ${variable.type}`
-      );
+    if (!variable || (variable.dims === 0 && !byReference)) {
+      this.checkValue(arg, param.type, what);
+      return;
     }
+    // Aqui não há conversão: quem chama e a função usam a mesma variável
+    if (variable.type !== param.type) {
+      const message = `${what} espera uma variável do tipo ${param.type}, mas '${(arg as { name: string }).name}' é do tipo ${variable.type}`;
+      if (accepts(param.type, variable.type)) this.failIfCompiled(message);
+      else this.fail(message);
+    }
+    if (variable.dims === 0 && variable.node && !("byRef" in variable.node && variable.node.byRef)) {
+      variable.node.shared = true;
+    }
+  }
+
+  private analyzeBinary(op: string, left: Typed, right: Typed): Typed {
+    const type = resultType(op, left.type, right.type);
+    if (!type) this.fail(mismatch(op, left.type, right.type));
+
+    const isText = (side: Typed) => side.type === "cadeia" && this.assemble(side).actual === "cadeia";
+    if (op === "+" && isText(left) !== isText(right)) {
+      // Uma cadeia com outro tipo: cada lado é calculado à parte antes de juntar
+      const expr: Expr = { kind: "Binary", op, left: this.assemble(left).expr, right: this.assemble(right).expr };
+      return { type, atoms: [{ expr, actual: "cadeia" }], ops: [] };
+    }
+    if ((op === "==" || op === "!=") && isText(left) && isText(right)) {
+      // A comparação de cadeias só alcança o último pedaço do lado esquerdo: s + t == "ab" vira s + (t == "ab")
+      const before = left.atoms.slice(0, -1);
+      if (op === "!=" && before.length > 0) this.failIfCompiled(MIXED_COMPARISON);
+      const expr: Expr = { kind: "Binary", op, left: left.atoms[before.length].expr, right: this.assemble(right).expr };
+      return { type, atoms: [...before, { expr, actual: "logico" }], ops: left.ops };
+    }
+    return { type, atoms: [...left.atoms, ...right.atoms], ops: [...left.ops, op, ...right.ops] };
+  }
+
+  /** Reagrupa a sequência na ordem de execução e descobre o tipo que o valor realmente terá. */
+  private assemble({ atoms, ops }: Typed): Atom {
+    if (ops.length === 0) return atoms[0];
+    const [first, ...rest] = atoms;
+    if (rest.some(({ expr }) => expr.kind === "AssignExpr")) this.failIfCompiled(STEP_INSIDE_EXPRESSION);
+    if (first.assigned && first.expr.kind === "AssignExpr") {
+      // y = x++ + 1 é calculado como y = (x = x + 1 + 1)
+      const { assigned, expr } = first;
+      const value = this.assemble({
+        type: assigned.type,
+        atoms: [...assigned.atoms, ...rest],
+        ops: [...assigned.ops, ...ops],
+      });
+      if (value.actual !== first.actual && !(first.actual === "real" && value.actual === "inteiro")) {
+        this.failIfCompiled(STEP_INSIDE_EXPRESSION);
+      }
+      return { expr: { kind: "AssignExpr", target: expr.target, value: value.expr }, actual: first.actual };
+    }
+    return group(atoms, ops, PRECEDENCE, (op, left, right) => this.join(op, left, right));
+  }
+
+  private join(op: string, left: Atom, right: Atom): Atom {
+    const types = [left.actual, right.actual];
+    const binary = (actual: PortugolType, l = left.expr, r = right.expr): Atom => ({
+      expr: { kind: "Binary", op, left: l, right: r },
+      actual,
+    });
+    if (op === "+" && types.includes("cadeia")) return binary("cadeia");
+    if (op === "e" || op === "ou" || ((op === "==" || op === "!=") && left.actual === right.actual)) {
+      if ((op === "e" || op === "ou") && types.some((type) => type !== "logico")) this.failIfCompiled(MIXED_COMPARISON);
+      return binary("logico");
+    }
+    if (types.some((type) => type === "logico" || type === "cadeia")) {
+      this.failIfCompiled(op === "+" ? "Não é possível somar valores do tipo logico" : MIXED_COMPARISON);
+    }
+    const number = ({ expr, actual }: Atom): Expr => (actual === "caracter" ? { kind: "CharCode", expr } : expr);
+    const actual = PRECEDENCE[op] <= PRECEDENCE["<"] ? "logico" : types.includes("real") ? "real" : "inteiro";
+    return binary(actual, number(left), number(right));
+  }
+}
+
+const SUM_OF_CHARACTERS =
+  "Somar dois caracteres calcula um número, e não uma cadeia: comece com uma cadeia, como \"\" + 'a' + 'b'";
+const MIXED_COMPARISON = "Coloque entre parênteses a soma que aparece antes da comparação, como (a + b) == c";
+const STEP_INSIDE_EXPRESSION =
+  "O Portugol Studio não aceita ++, -- ou atribuição no meio desta expressão: use um comando separado";
+
+/** Tipo do resultado de uma operação, ou null se os tipos não combinam. */
+function resultType(op: string, left: PortugolType, right: PortugolType): PortugolType | null {
+  const numeric = isNumeric(left) && isNumeric(right);
+  switch (op) {
+    case "+":
+      if (left === "vazio" || right === "vazio") return null;
+      if (left === "cadeia" || right === "cadeia") return "cadeia";
+      if (left === "caracter" && right === "caracter") return "cadeia";
+      if (left === "logico" && right === "logico") return "logico";
+      break;
+    case "%":
+      return left === "inteiro" && right === "inteiro" ? "inteiro" : null;
+    case "e":
+    case "ou":
+      return left === "logico" && right === "logico" ? "logico" : null;
+    case "==":
+    case "!=":
+      return numeric || (left === right && left !== "vazio") ? "logico" : null;
+    case "<":
+    case "<=":
+    case ">":
+    case ">=":
+      return numeric || (left === "caracter" && right === "caracter") ? "logico" : null;
+  }
+  if (!numeric) return null;
+  return left === "real" || right === "real" ? "real" : "inteiro";
+}
+
+const ACTIONS: Record<string, string> = {
+  "+": "somar",
+  "-": "subtrair",
+  "*": "multiplicar",
+  "/": "dividir",
+  "%": "calcular o resto da divisão entre",
+  e: "usar 'e' entre",
+  ou: "usar 'ou' entre",
+};
+
+function mismatch(op: string, left: PortugolType, right: PortugolType): string {
+  const hint =
+    op === "%" && isNumeric(left) && isNumeric(right)
+      ? ": o % só funciona entre inteiros"
+      : ". Se a expressão mistura operadores, separe as partes com parênteses";
+  return `Tipos incompatíveis: não é possível ${ACTIONS[op] ?? "comparar"} ${left} e ${right}${hint}`;
+}
+
+/** Há um `retorne` em todos os caminhos? Laços não contam, porque podem não executar. */
+function alwaysReturns(block: Block): boolean {
+  return block.some((stmt) => {
+    if (stmt.kind === "Return") return true;
+    if (stmt.kind === "If") return stmt.else !== null && alwaysReturns(stmt.then) && alwaysReturns(stmt.else);
+    if (stmt.kind !== "Switch") return false;
+    return stmt.cases.at(-1)?.value === null && stmt.cases.every(({ body }) => alwaysReturns(body));
   });
 }
 
-function checkNotConst(target: LValue, scope: Names) {
-  if (scope.find(target.name)?.isConst) {
-    throw new SemanticError(
-      `'${target.name}' é uma constante e não pode ter seu valor alterado (linha ${target.line})`
-    );
+/** Blocos diretamente dentro de um comando. */
+function innerBlocks(stmt: Stmt): Block[] {
+  switch (stmt.kind) {
+    case "If":
+      return [stmt.then, stmt.else ?? []];
+    case "While":
+    case "DoWhile":
+      return [stmt.body];
+    case "For":
+      return [stmt.init ? [stmt.init] : [], stmt.body];
+    case "Switch":
+      return stmt.cases.map(({ body }) => body);
+    default:
+      return [];
   }
+}
+
+function containsBreak(stmt: Stmt): boolean {
+  return stmt.kind === "Break" || innerBlocks(stmt).some((block) => block.some(containsBreak));
+}
+
+function declaredNames(block: Block, deep: boolean): Set<string> {
+  const names = new Set<string>();
+  for (const stmt of block) {
+    if (stmt.kind === "VarDecl") for (const { name } of stmt.decls) names.add(name);
+    if (deep) for (const inner of innerBlocks(stmt)) for (const name of declaredNames(inner, true)) names.add(name);
+  }
+  return names;
+}
+
+/** Nomes de todas as funções chamadas em algum lugar do programa. */
+function collectCalls(node: unknown, called: Set<string>) {
+  if (typeof node !== "object" || node === null) return;
+  if ("kind" in node && node.kind === "Call" && "name" in node) called.add(String(node.name));
+  for (const child of Object.values(node)) collectCalls(child, called);
+}
+
+function quantity(n: number, noun: string): string {
+  return `${n} ${noun}${n === 1 ? "" : "s"}`;
 }
