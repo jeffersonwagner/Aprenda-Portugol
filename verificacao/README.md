@@ -40,16 +40,17 @@ resolvidas, e não é uma medida independente de fidelidade.
 
 Os outros conjuntos procuram diferenças em pontos específicos da linguagem:
 
-| Conjunto | Programas | O que testa | Diferenças em `8d45c14` | Diferenças em `f7b5e14` |
+| Conjunto | Programas | O que testa | Diferenças em `8d45c14` | Diferenças em `8bc2794` |
 |---|---|---|---|---|
 | `licoes` | 33 | Códigos que aparecem nos exercícios | 0 | 0 |
 | `referencia` | 21 | Parâmetros com `&` | 0 | 0 |
 | `sondas-1` | 205 | Reais, vetores, globais, `limpa`, `pare` e outros | 23 | 0 |
 | `sondas-2` | 82 | Combinações das correções, como constantes e conversões | 7 | 0 |
 | `sondas-3` | 280 | Tipos, inteiros de 32 bits, variável sem valor, `escolha`, tamanho de vetor | 167 | 0 |
-| `sondas-4` | 264 | Caminhos sem valor ou sem `retorne`, cadeias, caracteres, `&`, operadores compostos | 119 | 4 |
+| `sondas-4` | 264 | Caminhos sem valor ou sem `retorne`, cadeias, caracteres, `&`, operadores compostos | 119 | 0 |
 | `sondas-5` | 91 | Combinações dos itens de `sondas-3` e `sondas-4` | 31 | 0 |
 | `sondas-6` | 52 | Real em função ou global `inteiro`, chamadas dentro de `caso` | 22 | 0 |
+| `sondas-7` | 229 | Operadores bit a bit, números em hexadecimal, tamanho de vetor numa conta | 107 | 0 |
 | `bibliotecas` | 138 | `Matematica`, `Texto`, `Util` e `inclua biblioteca` | 80 | 0 |
 | `biblioteca-tipos` | 77 | `Tipos`: cada função, com textos válidos, inválidos e fora do limite | 64 | 0 |
 | `unidade-textos` | 26 | Trechos da unidade Textos, com as alternativas certas e as erradas | 19 | 0 |
@@ -60,11 +61,14 @@ Portugol Studio. O texto das mensagens de erro não é comparado.
 
 Os conjuntos de `sondas-3` em diante foram escritos para procurar diferenças e
 depois guiaram as correções. Por isso, o número alto em `8d45c14` não representa
-programas comuns, e o zero em `f7b5e14` não é uma medida independente.
+programas comuns, e o zero em `8bc2794` não é uma medida independente.
 
-As quatro diferenças que restam são os operadores bit a bit (`&`, `|`, `^`, `~`,
-`<<`, `>>`) e os números em hexadecimal (`0xFF`), que o app não tem. Estão na etapa 5 do
-[roadmap](../ROADMAP.md).
+Depois de prontos os operadores bit a bit, 500 programas aleatórios, que os misturam
+com as outras contas e comandos, também deram o mesmo resultado nos dois. Eles não
+ficam guardados aqui.
+
+Não resta diferença conhecida nestes conjuntos. As que o app ainda tem estão em
+[Limites](#limites).
 
 ### Comportamentos do Portugol Studio que surpreendem
 
@@ -76,6 +80,12 @@ O app repete estes casos de propósito, para dar o mesmo resultado:
 - `"b: " + verdadeiro` resulta em `b: true`.
 - `'\n'` é só uma barra invertida. Para pular linha, use `"\n"`.
 - `inteiro v[5 - 2]` é recusado, mas `inteiro v[5 + 2]` funciona.
+- `inteiro v[1 << 3]` cria um vetor de 8 posições, mas só aceita 6 valores entre
+  chaves, porque a conferência troca os lados da conta (`3 << 1`).
+- `a & 1 == 0` é recusado; `(a & 1) == 0` funciona.
+- Um número em hexadecimal tem no máximo 6 dígitos: `0xFFFFFF` funciona, e
+  `0xFFFFFFFF` é recusado.
+- `escreva(~f(4))` é recusado se `f` não for chamada também fora de um `~`.
 - Numa função `inteiro`, `retorne x * 3` com `x = 2.5` devolve 6, porque só o `x`
   é convertido. Para devolver 7, use `retorne (x * 3)`.
 - Uma variável passada por `&` é uma só para todas as chamadas da função, o que
