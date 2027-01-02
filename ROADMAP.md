@@ -1,14 +1,14 @@
 # Roadmap
 
 O que falta no Aprenda Portugol, na ordem sugerida. As etapas não têm prazo
-definido. Atualizado em 28/12/2026.
+definido. Atualizado em 01/01/2027.
 
 ## Já pronto
 
-- [x] Trilha com 9 unidades, 26 lições e 94 exercícios
+- [x] Mural com 11 unidades, 34 lições e 126 exercícios
 - [x] 40 flashcards na aba Praticar
-- [x] Interpretador próprio, comparado com o núcleo oficial do Portugol Studio:
-      saída idêntica em 35 exemplos oficiais, 40 flashcards e 9 desafios
+- [x] Interpretador próprio, comparado com o núcleo oficial do Portugol Studio em
+      2.102 programas, 500 deles aleatórios, sem diferença conhecida
 - [x] Scripts e programas da comparação publicados em `verificacao/`
 - [x] Parâmetros por referência (`&`) em variáveis simples
 - [x] Código de login e sincronização com o Neon
@@ -46,22 +46,29 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 - [x] Testar a versão fechada: páginas, cadastro, login e sincronização
 - [x] Ligar o projeto ao GitHub, para cada envio à `main` atualizar o site
 - [x] Publicar em produção
-- [ ] Testar o site publicado no Android, no iPhone e no computador: lição,
+- [ ] Testar o site publicado no Android, no iPhone e no computador: lição, sons,
       flashcards, cadastro, login e sincronização
 - [ ] Receber de verdade o e-mail de recuperação de senha e conferir se não cai
       no spam
-- [ ] Desligar o acesso por `localhost` no login de produção
+- [ ] Testar a caixa de entrada do e-mail de contato da página de privacidade
+- [ ] Desligar o acesso por `localhost` no login de produção, depois dos testes de
+      conta
 - [x] Colocar o link do site no README
 - [ ] Opcional: domínio próprio
 
 ## 4. Artigo
 
-- [ ] Atualizar a tabela de resultados do interpretador
-- [ ] Corrigir o trecho sobre redeclaração de variáveis e o número de exercícios
+- [ ] Conferir a tabela de resultados do interpretador: 1.602 programas e mais 500
+      aleatórios
+- [ ] Conferir o trecho sobre redeclaração de variáveis e o número de exercícios
       por lição (são 5 ou 1)
 - [ ] Definir se haverá avaliação com alunos, o que depende da etapa 3 e pode
       exigir aprovação de comitê de ética
 - [ ] Citar o link do site e a versão exata do código usada no artigo
+- [ ] Refazer as capturas de tela que mostram o menu sem o item "Sobre"
+- [ ] Criar uma cópia anonimizada do repositório e citar o link dela durante a
+      revisão
+- [ ] Depois da revisão, devolver os créditos à licença e ao README
 
 ## 5. Interpretador mais fiel ao Portugol Studio
 
@@ -82,4 +89,7 @@ No ar em [aprenda-portugol.vercel.app](https://aprenda-portugol.vercel.app).
 - [x] Conquistas
 - [x] Conquistas por sequência de dias
 - [x] Sons e animações de acerto e erro
+- [x] Identidade visual própria, baseada em azulejos
+- [x] Tela de boas-vindas, com o item "Sobre" no menu
+- [x] Auditoria automática de acessibilidade (WCAG 2.2 A e AA) sem violações
 - [ ] Login com Google (adiado)
