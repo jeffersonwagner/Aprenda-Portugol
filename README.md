@@ -250,10 +250,8 @@ exemplo:
 > **Portugol Studio**. Itajaí: UNIVALI. Disponível em:
 > <https://univali-lite.github.io/Portugol-Studio/>.
 
-Os 40 flashcards da aba Praticar têm origem no projeto
-[Portugol Flash Cards](https://github.com/jeffersonwagner/portugol-flash-cards),
-do mesmo autor deste repositório, com conteúdo revisado e integrado à
-interface e ao sistema de progresso deste app.
+Os 40 flashcards da aba Praticar vêm de um projeto anterior, com conteúdo
+revisado e integrado à interface e ao sistema de progresso deste app.
 
 ## Licença
 

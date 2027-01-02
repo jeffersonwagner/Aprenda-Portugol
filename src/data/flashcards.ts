@@ -1,8 +1,6 @@
 import type { Flashcard } from "../types";
 
-// Conteúdo originalmente criado para o projeto Portugol Flash Cards
-// (https://github.com/jeffersonwagner/portugol-flash-cards), do mesmo autor,
-// revisado e integrado a este app.
+// Conteúdo de um projeto anterior, revisado e integrado a este app.
 export const flashcards: Flashcard[] = [
   {
     id: "facil-1",
