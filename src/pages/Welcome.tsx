@@ -41,7 +41,7 @@ export default function Welcome({ firstVisit = false }: { firstVisit?: boolean }
             <Tile unitId={unit.id} state="done" turn={turn} inverted={inverted} />
           </div>
         ))}
-        <SignatureTile className="max-lg:hidden" />
+        <SignatureTile className="w-full max-lg:hidden" />
       </div>
 
       <div className="mx-auto max-w-xl px-4 pt-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-0">

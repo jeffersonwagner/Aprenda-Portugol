@@ -11,11 +11,12 @@ interface TileProps {
   state: PieceState | "wrong";
   turn?: number;
   inverted?: boolean;
+  /** O tamanho, se não for o do espaço inteiro. No Safari, um azulejo sem largura fica do tamanho da grade toda. */
   className?: string;
 }
 
 /** Um azulejo. A próxima peça ainda está em branco, com a moldura amarela. */
-export default function Tile({ unitId, state, turn = 0, inverted = false, className = "" }: TileProps) {
+export default function Tile({ unitId, state, turn = 0, inverted = false, className = "w-full" }: TileProps) {
   if (state === "next") {
     return (
       <svg viewBox="0 0 60 60" aria-hidden className={`block ${className}`}>
@@ -39,7 +40,7 @@ export default function Tile({ unitId, state, turn = 0, inverted = false, classN
 }
 
 /** A peça que assina o mural: um P de Portugol. Também é a marca do app. */
-export function SignatureTile({ className = "" }: { className?: string }) {
+export function SignatureTile({ className = "w-full" }: { className?: string }) {
   return (
     <svg viewBox="0 0 60 60" aria-hidden className={`block ${className}`}>
       <rect width="60" height="60" fill="#1d3f9e" />
