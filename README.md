@@ -196,7 +196,7 @@ Outros comandos:
 
 ```bash
 npm run build    # build de produção em dist/
-npm test         # 732 testes: interpretador, conteúdo, sincronização e boas-vindas (vitest)
+npm test         # 735 testes: interpretador, conteúdo, sincronização e boas-vindas (vitest)
 npm run lint     # oxlint
 npm run preview  # serve o build de produção localmente
 ```
